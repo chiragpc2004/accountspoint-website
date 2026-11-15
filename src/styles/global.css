@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* Design tokens. Use these names in classes (bg-brand, text-ink, border-line…), never raw hex values. */
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif;
+
+  --color-brand: #4b2fd1;
+  --color-brand-dark: #2e1a8f;
+  --color-brand-deep: #3b22b0;
+  --color-brand-tint: #eeebfc;
+  --color-brand-soft: #f5f3fd;
+
+  --color-ink: #14142b;
+  --color-body: #4a4a60;
+  --color-muted: #5a5a70;
+  --color-nav: #3a3a52;
+
+  --color-page: #fafaf7;
+  --color-night: #15132b;
+  --color-night-card: #211e3f;
+  --color-lilac: #bfb3ff;
+  --color-mist: #d4d1e6;
+
+  --color-line: #e6e4ee;
+  --color-line-soft: #efedf4;
+  --color-field: #cfcbe0;
+
+  --color-success: #17603b;
+  --color-success-bg: #e6f4ec;
+  --color-danger: #a4232e;
+  --color-danger-bg: #fdecee;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+  [id] {
+    scroll-margin-top: 88px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-[1200px] px-6;
+}
+
+@utility eyebrow {
+  @apply text-sm font-semibold tracking-[0.08em] text-brand-deep uppercase;
+}
+
+@utility heading-section {
+  @apply font-display text-[clamp(30px,3.4vw,42px)] leading-[1.15] font-extrabold tracking-[-0.01em];
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold no-underline transition-colors;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+
+@utility btn-secondary {
+  @apply btn border border-field bg-white text-ink hover:border-brand;
+}
+
+@utility btn-light {
+  @apply btn bg-white font-bold text-brand-dark hover:bg-brand-tint;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-white;
+}
+
+@utility field {
+  @apply h-12 w-full rounded-[10px] border border-field bg-white px-3.5 text-base text-ink focus:border-brand;
+}

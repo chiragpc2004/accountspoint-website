@@ -1,0 +1,15 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  dark?: boolean;
+  as?: 'h1' | 'h2';
+}
+const { eyebrow, title, dark = false, as: Tag = 'h2' } = Astro.props;
+---
+
+<div class="flex max-w-2xl flex-col gap-3">
+  <p class:list={['eyebrow', dark && 'text-lilac']}>{eyebrow}</p>
+  <Tag class="heading-section">{title}</Tag>
+  <slot />
+</div>

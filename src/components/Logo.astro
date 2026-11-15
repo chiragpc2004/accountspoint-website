@@ -1,0 +1,20 @@
+---
+// Placeholder: the logo from the previous site. Swap for the SVG when it arrives
+// (replace src/assets/brand/logo.png, or point this import at logo.svg).
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+
+interface Props {
+  height?: number;
+}
+const { height = 40 } = Astro.props;
+---
+
+<Image
+  src={logo}
+  alt="Accounts Point"
+  height={height}
+  width={Math.round((logo.width / logo.height) * height)}
+  densities={[1, 2]}
+  loading="eager"
+/>

@@ -1,0 +1,32 @@
+---
+import { company } from '../data/company';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Ready to hand over the numbers?',
+  text = `Tell us about your business. We’ll reply ${company.replyPromise} with a plan and a price.`,
+} = Astro.props;
+---
+
+<section class="container-site pb-24">
+  <div class="flex flex-wrap items-center justify-between gap-8 rounded-3xl bg-brand px-8 py-12 text-white sm:px-14">
+    <div class="flex max-w-xl min-w-0 flex-[1_1_420px] flex-col gap-3">
+      <h2 class="font-display text-[clamp(26px,3vw,38px)] leading-tight font-extrabold">{title}</h2>
+      <p class="text-[17px] leading-relaxed text-[#E5E0FF]">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/contact" class="btn-light">
+        Book a free consultation
+      </a>
+      <a
+        href={`mailto:${company.email}`}
+        class="btn border border-[#9C8BFF] text-white hover:bg-white/10"
+      >
+        {company.email}
+      </a>
+    </div>
+  </div>
+</section>

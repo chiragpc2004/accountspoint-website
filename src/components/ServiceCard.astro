@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+}
+const { href, title, summary } = Astro.props;
+---
+
+<a
+  href={href}
+  class="card group flex flex-col gap-3.5 p-7 text-ink no-underline transition-colors hover:border-brand"
+>
+  <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand">
+    <slot name="icon" />
+  </span>
+  <span class="font-display text-xl font-bold">{title}</span>
+  <span class="text-base leading-relaxed text-body">{summary}</span>
+  <span class="mt-auto pt-1 text-[15px] font-semibold text-brand group-hover:underline">
+    Learn more <span aria-hidden="true">→</span>
+  </span>
+</a>

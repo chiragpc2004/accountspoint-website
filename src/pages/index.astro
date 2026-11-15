@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import LogoWall from '../components/LogoWall.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { company } from '../data/company';
+import { testimonials } from '../data/testimonials';
+import { toolLogos, clientLogos } from '../data/logos';
+
+const { stats, pricing: p } = company;
+const statList = [
+  { value: stats.clients, label: 'Happy clients' },
+  { value: stats.projects, label: 'Projects delivered' },
+  { value: stats.years, label: 'Years of experience' },
+  { value: stats.tools, label: 'Accounting tools' },
+  { value: stats.countries, label: 'Countries served' },
+];
+
+const highlights = [
+  {
+    href: '/services/accounting-bookkeeping',
+    icon: 'book',
+    title: 'Accounting & bookkeeping',
+    summary:
+      'Organised books and accurate records, updated continuously so you can make decisions on real numbers.',
+  },
+  {
+    href: '/services/payroll-processing',
+    icon: 'payroll',
+    title: 'Payroll & superannuation',
+    summary:
+      'Accurate, on-time salary runs and retirement contributions that meet every legal requirement.',
+  },
+  {
+    href: '/services/income-tax-returns',
+    icon: 'receipt',
+    title: 'BAS & tax returns',
+    summary:
+      'Periodic BAS and annual returns for individuals, companies and trusts, prepared accurately and lodged on time.',
+  },
+  {
+    href: '/services/bank-reconciliations',
+    icon: 'bank',
+    title: 'Reconciliations',
+    summary:
+      'Bank, month-end and year-end reconciliations that make sure every transaction is accounted for.',
+  },
+  {
+    href: '/services/receivables-payables',
+    icon: 'list',
+    title: 'Invoices, payables & receivables',
+    summary: 'Invoices raised, bills paid and collections chased, so your cash flow stays healthy.',
+  },
+  {
+    href: '/services/budgeting-forecasting',
+    icon: 'chart',
+    title: 'Budgeting & reporting',
+    summary:
+      'Clear monthly reports, budgets and forecasts that show where the business is heading.',
+  },
+] as const;
+
+const steps = [
+  {
+    title: 'Send your documents',
+    body: 'We share a simple checklist of what we need. You upload it; we take it from there.',
+  },
+  {
+    title: 'We process everything',
+    body: 'Documents are securely stored, organised and entered into your accounting software.',
+  },
+  {
+    title: 'Review and reporting',
+    body: 'We check every figure and turn it into reports that are easy to read.',
+  },
+  {
+    title: 'Tax and compliance',
+    body: 'Year-end financials are prepared to meet the tax rules where you operate.',
+  },
+  {
+    title: 'Delivered to you',
+    body: 'Final reports arrive on schedule, with time to walk you through them.',
+  },
+];
+
+const checklist = [
+  { label: 'Bank reconciliation', status: 'Done', state: 'done' },
+  { label: 'Payroll processed', status: 'Done', state: 'done' },
+  { label: 'Payables & receivables', status: 'Done', state: 'done' },
+  { label: 'BAS preparation', status: 'In review', state: 'review' },
+  { label: 'Management report', status: 'Next', state: 'next' },
+] as const;
+
+const featured = testimonials.filter((t) => t.featured);
+---
+
+<BaseLayout
+  title="Accounts Point | Outsourced Accounting, Bookkeeping & Tax"
+  fullTitle
+  description={`Bengaluru-based accounting team with ${stats.years} years of experience. Bookkeeping, payroll, BAS, tax returns and reporting for businesses in ${stats.countries} countries.`}
+>
+  <!-- Hero -->
+  <section class="container-site flex flex-wrap items-center gap-14 pt-16 pb-16 sm:pt-22">
+    <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
+      <p class="self-start rounded-full bg-brand-tint px-3 py-1.5 text-sm font-semibold text-brand-deep">
+        {company.tagline}
+      </p>
+      <h1 class="text-[clamp(40px,5.2vw,64px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
+        Your books, closed on time. Every month.
+      </h1>
+      <p class="max-w-[560px] text-[19px] leading-relaxed text-body">
+        Accounts Point is a Bengaluru-based finance team with {stats.years} years of experience. We
+        handle bookkeeping, payroll, tax and reporting for businesses in Australia, the US, the UK,
+        Singapore and beyond, so you can focus on running yours.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/contact" class="btn-primary">
+          Book a free consultation <Icon name="arrow" size={18} strokeWidth={2} />
+        </a>
+        <a href="/services" class="btn-secondary">
+          See our services
+        </a>
+      </div>
+      <ul class="mt-2 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] text-body">
+        <li class="flex items-center gap-2">
+          <Icon name="check" size={18} strokeWidth={2.2} class="text-success" />
+          Bookkeeping from {p.currency}
+          {p.bookkeepingFrom}/hr
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon name="check" size={18} strokeWidth={2.2} class="text-success" />
+          Tax returns from {p.currency}
+          {p.taxReturnsFrom}/hr
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon name="check" size={18} strokeWidth={2.2} class="text-success" />
+          No hidden charges
+        </li>
+      </ul>
+    </div>
+
+    <div class="mx-auto w-full max-w-[480px] min-w-0 flex-[1_1_400px]">
+      <div class="card flex flex-col gap-4 p-7 shadow-[0_24px_48px_-24px_rgba(30,20,90,0.25)]">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <span class="text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
+              Example
+            </span>
+            <span class="font-display text-xl font-bold">Month-end close</span>
+          </div>
+          <span class="rounded-full bg-success-bg px-2.5 py-1.5 text-[13px] font-semibold text-success">
+            On track
+          </span>
+        </div>
+        <ul class="border-t border-line-soft">
+          {checklist.map((c) => (
+            <li class="flex items-center justify-between gap-3 border-b border-line-soft py-3.5 last:border-0">
+              <span
+                class:list={[
+                  'flex items-center gap-3 text-[15px]',
+                  c.state === 'next' && 'text-muted',
+                ]}
+              >
+                <Icon
+                  name={
+                    c.state === 'done' ? 'check-circle' : c.state === 'review' ? 'clock' : 'circle'
+                  }
+                  size={22}
+                  strokeWidth={2}
+                  class={
+                    c.state === 'done'
+                      ? 'text-success'
+                      : c.state === 'review'
+                        ? 'text-brand'
+                        : 'text-[#8A8AA0]'
+                  }
+                />
+                {c.label}
+              </span>
+              <span
+                class:list={[
+                  'text-sm font-semibold',
+                  c.state === 'done' && 'text-success',
+                  c.state === 'review' && 'text-brand-deep',
+                  c.state === 'next' && 'font-medium text-muted',
+                ]}
+              >
+                {c.status}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div class="flex items-center gap-3 rounded-xl bg-brand-soft px-4 py-3.5 text-sm text-nav">
+          <Icon name="mail" size={20} strokeWidth={2} class="shrink-0 text-brand" />
+          Reports land in your inbox, with a plain-English summary.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section aria-label="Accounts Point in numbers" class="border-y border-line bg-white">
+    <dl class="container-site grid grid-cols-2 gap-6 py-10 sm:grid-cols-3 lg:grid-cols-5">
+      {statList.map((s) => (
+        <div class="flex flex-col-reverse gap-1">
+          <dt class="text-[15px] text-body">{s.label}</dt>
+          <dd class="font-display text-[40px] font-extrabold tracking-[-0.02em] tabular-nums">
+            {s.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- Services -->
+  <section class="container-site flex flex-col gap-10 pt-24 pb-12">
+    <div class="flex flex-wrap items-end justify-between gap-5">
+      <SectionHeading
+        eyebrow="Services"
+        title="Everything your finance function needs, under one roof"
+      />
+      <a href="/services" class="inline-flex items-center gap-2 py-3 font-semibold no-underline">
+        View all 10 services <Icon name="arrow" size={18} strokeWidth={2} />
+      </a>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {highlights.map((h) => (
+        <ServiceCard href={h.href} title={h.title} summary={h.summary}>
+          <Icon slot="icon" name={h.icon} />
+        </ServiceCard>
+      ))}
+    </div>
+  </section>
+
+  <!-- Software -->
+  <section class="container-site flex flex-col gap-8 py-12">
+    <SectionHeading eyebrow="Software" title="We work in the tools you already use">
+      <p class="text-[17px] leading-relaxed text-body">
+        No need to switch systems. Our team is fluent in {stats.tools} accounting platforms.
+      </p>
+    </SectionHeading>
+    <LogoWall logos={toolLogos} />
+  </section>
+
+  <!-- How it works -->
+  <section class="container-site flex flex-col gap-10 pt-16 pb-24">
+    <SectionHeading eyebrow="How it works" title="Five steps from shoebox to finished report" />
+    <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      {steps.map((s, i) => (
+        <li class="flex flex-col gap-3 border-t-2 border-brand pt-6">
+          <span class="font-display text-[15px] font-extrabold text-brand-deep tabular-nums">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="font-display text-lg font-bold">{s.title}</span>
+          <span class="text-[15px] leading-relaxed text-body">{s.body}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Why us -->
+  <section class="bg-night text-white">
+    <div class="container-site flex flex-col gap-12 py-24">
+      <SectionHeading
+        eyebrow="Why Accounts Point"
+        title="We manage your accounts like they’re our own"
+        dark
+      />
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="flex flex-col gap-3.5 rounded-2xl bg-night-card p-7">
+          <Icon name="shield" size={28} class="text-lilac" />
+          <h3 class="text-xl font-bold">Your data stays private</h3>
+          <p class="leading-relaxed text-mist">
+            Encryption, multi-layered protection and strict privacy practices for every document you
+            share with us.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3.5 rounded-2xl bg-night-card p-7">
+          <Icon name="server" size={28} class="text-lilac" />
+          <h3 class="text-xl font-bold">Modern tools, real people</h3>
+          <p class="leading-relaxed text-mist">
+            Secure cloud infrastructure and {stats.tools} accounting platforms, and you can always
+            reach the person doing your books.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3.5 rounded-2xl bg-night-card p-7">
+          <Icon name="tag" size={28} class="text-lilac" />
+          <h3 class="text-xl font-bold">Fair, transparent pricing</h3>
+          <p class="leading-relaxed text-mist">
+            Bookkeeping from {p.currency}
+            {p.bookkeepingFrom}/hr and tax returns from {p.currency}
+            {p.taxReturnsFrom}/hr. You see the price before we start.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countries -->
+  <section class="container-site flex flex-wrap items-center gap-12 pt-24 pb-12">
+    <div class="min-w-0 flex-[1_1_420px]">
+      <SectionHeading eyebrow="Where we work" title="Global reach, local compliance">
+        <p class="text-[17px] leading-relaxed text-body">
+          We serve businesses in {stats.countries} countries and keep up with each one’s rules, from
+          Australian BAS and superannuation to US and UK year-end reporting.
+        </p>
+      </SectionHeading>
+    </div>
+    <ul class="flex min-w-0 flex-[1_1_420px] flex-wrap gap-3">
+      {company.countries.map((c) => (
+        <li class="flex items-center gap-2.5 rounded-full border border-line bg-white px-4.5 py-3 font-medium">
+          <Icon name="globe" size={18} class="text-brand" />
+          {c}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Clients -->
+  <section class="container-site flex flex-col gap-8 py-12">
+    <SectionHeading eyebrow="Clients" title="Trusted by businesses around the world" />
+    <LogoWall logos={clientLogos} />
+  </section>
+
+  <!-- Testimonials -->
+  <section class="container-site flex flex-col gap-10 pt-12 pb-24">
+    <SectionHeading eyebrow="Client feedback" title="What our clients say" />
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {featured.map((t) => (
+        <figure class="card flex flex-col justify-between gap-6 p-7">
+          <blockquote class="text-[17px] leading-relaxed text-[#24243A]">“{t.quote}”</blockquote>
+          <figcaption class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint text-[15px] font-bold text-brand-deep"
+            >
+              {t.name.charAt(0)}
+            </span>
+            <span class="flex flex-col">
+              <span class="text-[15px] font-semibold">{t.name}</span>
+              <span class="text-sm text-muted">{t.org}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

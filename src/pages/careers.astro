@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/company';
+
+// Add open roles here. When the list is empty, the page invites general applications.
+const openings: { title: string; location: string; type: string }[] = [];
+
+const perks = [
+  'Flexible work environment',
+  'Continuous learning opportunities',
+  'Recognition for your work',
+  `Exposure to clients in ${company.stats.countries} countries`,
+];
+const applyHref = `mailto:${company.email}?subject=${encodeURIComponent('Job application')}`;
+---
+
+<BaseLayout
+  title="Careers"
+  description="Build your accounting career at Accounts Point in Bengaluru. Work with international clients in a supportive, flexible team."
+>
+  <section class="container-site flex flex-wrap items-start gap-14 pt-20 pb-24">
+    <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-5">
+      <p class="eyebrow">Careers</p>
+      <h1 class="text-[clamp(36px,4.6vw,56px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
+        Build your career with Accounts Point
+      </h1>
+      <p class="text-[17px] leading-[1.7] text-body">
+        We value fresh ideas and hard work. Join a supportive team where you’ll work with
+        international clients and keep growing your skills.
+      </p>
+      <ul class="mt-2 flex flex-col gap-3.5">
+        {perks.map((p) => (
+          <li class="flex items-center gap-3 text-base">
+            <Icon name="check" size={20} strokeWidth={2.2} class="text-brand" />
+            {p}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5 rounded-2xl bg-night p-8 text-white">
+      <h2 class="text-2xl font-bold">Open roles</h2>
+      {openings.length > 0 ? (
+        <ul class="flex flex-col divide-y divide-white/10">
+          {openings.map((o) => (
+            <li class="flex flex-col gap-1 py-4">
+              <span class="text-lg font-semibold">{o.title}</span>
+              <span class="text-sm text-mist">
+                {o.location} · {o.type}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="leading-relaxed text-mist">
+          There are no open roles right now, but we’re always happy to hear from good accountants.
+          Send us your CV and LinkedIn profile and we’ll keep you in mind.
+        </p>
+      )}
+      <a href={applyHref} class="btn-light self-start">
+        Apply by email
+      </a>
+    </div>
+  </section>
+</BaseLayout>
