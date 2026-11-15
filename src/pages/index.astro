@@ -1,382 +1,644 @@
 ---
-import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import LogoWall from '../components/LogoWall.astro';
-import CtaBand from '../components/CtaBand.astro';
-import CloseChecklist from '../components/visuals/CloseChecklist.astro';
-import ReportCard from '../components/visuals/ReportCard.astro';
-import Reconciliation from '../components/visuals/Reconciliation.astro';
-import { company } from '../data/company';
+/*
+  type: service (site-kind other)
+  deal: hero word, nav nav-split, close close-type, footer footer-visit, rhythm dark-band,
+        buttons tonal, mark dots (unused: the client's own logo), palette cool-white-slate, type red-hat
+  moments: pinned-chapters (#how), word-highlight (#proof)
+  screens: hero 1, services 1, how 2, team 1, proof 1, questions 1, consult 1, footer 1
+*/
+import Page from '../layouts/Page.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { company, services, team } from '../data/company';
 import { testimonials } from '../data/testimonials';
 import { toolLogos, clientLogos } from '../data/logos';
 
-const { stats, pricing: p } = company;
-const price = (n: number) => `From ${p.currency}${n}/hr`;
-
-const statList = [
-  { value: stats.clients, label: 'Happy clients' },
-  { value: stats.projects, label: 'Projects delivered' },
-  { value: stats.years, label: 'Years of experience' },
-  { value: stats.countries, label: 'Countries served' },
-];
-
-const steps = [
-  {
-    title: 'Send your documents',
-    body: 'A simple checklist of what we need. Upload it and we take it from there.',
-  },
-  {
-    title: 'We do the books',
-    body: 'Everything is recorded, categorised and reconciled in your software.',
-  },
-  {
-    title: 'We check every figure',
-    body: 'A second accountant reviews the numbers before anything goes out.',
-  },
-  {
-    title: 'Tax and compliance',
-    body: 'BAS, payroll and year-end prepared for the rules where you operate.',
-  },
-  {
-    title: 'Reports in your inbox',
-    body: 'On schedule, with a plain-English summary and time to talk it through.',
-  },
-];
-
-const [lead, ...others] = testimonials.filter((t) => t.featured);
+const lead = testimonials[0];
+const quotes = testimonials.slice(1, 4);
+const p = company.pricing;
 ---
 
-<BaseLayout
-  title="Accounts Point | Outsourced Accounting, Bookkeeping & Tax"
-  fullTitle
-  description={`Bengaluru-based accounting team with ${stats.years} years of experience. Bookkeeping, payroll, BAS, tax returns and reporting for businesses in ${stats.countries} countries.`}
+<Page
+  title="Accounts Point: outsourced bookkeeping, payroll and tax from Bengaluru"
+  description={`Bookkeeping from ${p.currency}${p.bookkeepingFrom} an hour, payroll, BAS and tax returns for ${company.stats.clients} clients in ${company.stats.countries} countries, in Xero, QuickBooks, MYOB and seven more.`}
+  moments={['pinned-chapters', 'word-highlight']}
 >
-  <!-- Hero -->
-  <section class="container-site grid items-center gap-12 pt-14 pb-20 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28">
-    <div class="flex min-w-0 flex-col gap-7" data-reveal>
-      <p class="eyebrow">{company.tagline}</p>
-      <h1 class="display-xl">
-        Your books, closed <span class="mark-saffron">on time.</span>{' '}
-        <span class="text-ink-muted">Every month.</span>
-      </h1>
-      <p class="max-w-[540px] text-[19px] leading-relaxed text-ink-muted">
-        A Bengaluru-based finance team with {stats.years} years of experience. We handle
-        bookkeeping, payroll, tax and reporting for businesses in Australia, the US, the UK,
-        Singapore and beyond.
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <a href="/contact" class="btn-primary">
-          Book a free consultation <Icon name="arrow" size={18} strokeWidth={2} />
-        </a>
-        <a href="/services" class="btn-secondary">
-          See our services
-        </a>
-      </div>
-      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-muted">
-        <li class="flex items-center gap-2">
-          <Icon name="check" size={18} strokeWidth={2.2} class="text-positive" />
-          Bookkeeping from
-          <span class="figure text-ink">
-            {p.currency}
-            {p.bookkeepingFrom}/hr
-          </span>
-        </li>
-        <li class="flex items-center gap-2">
-          <Icon name="check" size={18} strokeWidth={2.2} class="text-positive" />
-          No hidden charges
-        </li>
-      </ul>
-    </div>
+  <style slot="head" is:inline>
+    .brand-logo {
+      display: block;
+      height: 32px;
+      width: auto;
+    }
+    /* the software we work in: each real logo on its own white tile, full colour */
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: minmax(72px, 1fr);
+      gap: 12px;
+      padding: 32px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      height: 100%;
+    }
+    .tools > li {
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .tools img {
+      max-height: 40px;
+      max-width: 120px;
+      width: auto;
+      height: auto;
+    }
+    /* the drawn pages of the handover: plain white sheets on the dark band */
+    .sheet {
+      background: #fff;
+      color: #1f3038;
+      border-radius: 14px;
+      padding: 28px 32px;
+      width: min(440px, 88%);
+      font: 400 15px/1.45 var(--font-text);
+      box-shadow: 0 1px 0 rgb(0 0 0 / 0.04);
+    }
+    .sheet__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .sheet__head b {
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .sheet__sub {
+      color: #5d6b72;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .sheet__ln {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid #e3e8eb;
+      font-size: 14.5px;
+    }
+    .sheet__ln b {
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .sheet__ln--sum {
+      font-weight: 600;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #e1f1f2;
+      color: #0b5f69;
+      white-space: nowrap;
+    }
+    .chip::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .mo-pc__visual {
+      display: grid;
+      place-items: center;
+      background: var(--p-inv-surface);
+      border-radius: var(--r-lg);
+      min-height: 100%;
+    }
+    @media (max-width: 639px) {
+      #how .mo-pc__visual {
+        padding: 52px 0;
+      }
+    }
+    /* the partners: initials stand in for portraits until the client sends them */
+    .initials {
+      display: grid;
+      place-items: center;
+      height: 100%;
+      font: 400 64px/1 var(--font-display);
+      letter-spacing: -0.02em;
+      color: var(--p-accent);
+    }
+    .team .tile {
+      --tile-ratio: 3 / 2;
+    }
+    .team .tile .t-card {
+      font-weight: 500;
+    }
+    .hero--word .ly-word {
+      padding-top: 0.3em;
+      margin-top: -0.3em;
+    }
+    /* the clients whose books we keep, small and in their own colours */
+    .clients {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 40px;
+    }
+    .clients img {
+      height: 36px;
+      width: auto;
+    }
+    .proof {
+      display: grid;
+      gap: var(--s-8);
+      align-content: center;
+      height: 100%;
+    }
+    .proof .quote {
+      display: grid;
+      gap: var(--s-6);
+    }
+    .proof .mo-wh__text {
+      font: var(--display-weight) clamp(30px, 3.4vw, 50px)/1.15 var(--font-display);
+      letter-spacing: var(--display-tracking);
+      max-width: 30ch;
+    }
+    .quotes blockquote {
+      font: 400 var(--t-body)/1.5 var(--font-text);
+    }
+    .rows__name small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: var(--t-small);
+    }
+    @media (max-width: 639px) {
+      #services .rows__name small {
+        display: none;
+      }
+      .tools {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-auto-rows: 56px;
+        gap: 8px;
+        padding: 16px;
+      }
+      .tools img {
+        max-height: 24px;
+        max-width: 80%;
+      }
+    }
+    .reach {
+      display: grid;
+      gap: var(--s-2);
+    }
+    .reach a {
+      font-weight: 500;
+    }
+    .form {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 48px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      align-content: start;
+    }
+    .form .field:has(textarea),
+    .form > .btn-row,
+    .form > .form__status {
+      grid-column: 1 / -1;
+    }
+    @media (max-width: 639px) {
+      .form {
+        padding: 24px;
+      }
+    }
+    .hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  </style>
 
-    <div class="panel dot-grid relative min-w-0 p-6 sm:p-10" data-reveal style="--reveal-i:2">
-      <div class="mx-auto max-w-[440px]">
-        <CloseChecklist />
-      </div>
-      <div class="absolute -bottom-6 left-4 hidden items-center gap-3 rounded-xl bg-night px-4 py-3 text-sm text-on-night shadow-float sm:flex">
-        <Icon name="mail" size={18} class="text-saffron" />
-        Report delivered to your inbox
-      </div>
-    </div>
-  </section>
+  <Nav />
 
-  <!-- Client logos -->
-  <section class="container-site pb-6" aria-labelledby="clients-heading">
-    <p
-      id="clients-heading"
-      class="mb-6 text-center font-mono text-xs tracking-[0.08em] text-ink-subtle uppercase"
-    >
-      Trusted by businesses in {stats.countries} countries
-    </p>
-    <ul class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14">
-      {clientLogos.map((l) => (
-        <li>
-          <Image
-            src={l.src}
-            alt={l.name}
-            height={Math.min(40, l.src.height)}
-            class="h-auto max-h-10 w-auto opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
-            densities={[1, 2]}
-          />
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- Stats -->
-  <section class="container-site pt-16 pb-8" aria-label="Accounts Point in numbers">
-    <dl class="grid grid-cols-2 border-t border-line lg:grid-cols-4">
-      {statList.map((s, i) => (
-        <div
-          class:list={[
-            'flex flex-col-reverse gap-2 border-line py-8 pr-6',
-            i % 2 === 0 && 'border-r',
-            'lg:border-r lg:last:border-r-0 lg:pl-6 lg:first:pl-0',
-            i > 0 && 'pl-6',
-          ]}
-          data-reveal
-          style={`--reveal-i:${i}`}
-        >
-          <dt class="text-[15px] text-ink-muted">{s.label}</dt>
-          <dd class="figure text-[clamp(36px,4vw,48px)] leading-none font-medium tracking-[-0.03em]">
-            {s.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <!-- Services bento -->
-  <section class="container-site flex flex-col gap-12 py-20 sm:py-28">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <SectionHeading
-        eyebrow="Services"
-        title="Everything your finance function needs."
-        muted="Under one roof, priced by the hour."
-      />
-      <a href="/services" class="inline-flex items-center gap-2 py-3 font-medium no-underline">
-        All 10 services <Icon name="arrow" size={18} strokeWidth={2} />
-      </a>
-    </div>
-    <div class="grid gap-4 md:grid-cols-3">
-      <ServiceCard
-        wide
-        index={0}
-        href="/services/accounting-bookkeeping"
-        title="Accounting & bookkeeping"
-        summary="Organised books and accurate records, updated continuously so you make decisions on real numbers, in the software you already use."
-        price={price(p.bookkeepingFrom)}
-      >
-        <Icon slot="icon" name="book" />
-      </ServiceCard>
-      <ServiceCard
-        index={1}
-        href="/services/payroll-processing"
-        title="Payroll & super"
-        summary="On-time pay runs, payslips and retirement contributions."
-      >
-        <Icon slot="icon" name="payroll" />
-      </ServiceCard>
-      <ServiceCard
-        index={2}
-        href="/services/bas-preparation"
-        title="BAS & GST"
-        summary="Monthly or quarterly BAS, reconciled before lodgement."
-      >
-        <Icon slot="icon" name="receipt" />
-      </ServiceCard>
-      <ServiceCard
-        index={3}
-        href="/services/bank-reconciliations"
-        title="Reconciliations"
-        summary="Bank, month-end and year-end, every transaction accounted for."
-      >
-        <Icon slot="icon" name="bank" />
-      </ServiceCard>
-      <ServiceCard
-        index={4}
-        href="/services/income-tax-returns"
-        title="Tax returns"
-        summary="Individuals, companies and trusts, every deduction claimed."
-        price={price(p.taxReturnsFrom)}
-      >
-        <Icon slot="icon" name="chart" />
-      </ServiceCard>
-    </div>
-  </section>
-
-  <!-- What you get -->
-  <section class="container-site pb-20 sm:pb-28">
-    <div class="panel overflow-hidden p-6 sm:p-12 lg:p-16">
-      <div class="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <SectionHeading
-          eyebrow="What you get"
-          title="Clear numbers every month."
-          muted="Not a pile of spreadsheets."
-        >
-          <p class="max-w-md text-[17px] leading-relaxed text-ink-muted">
-            Every month you get reconciled books, a short report with what changed and why, and a
-            heads-up on anything that needs your attention.
-          </p>
-          <ul class="mt-2 flex flex-col gap-3 text-[15px]">
-            <li class="flex items-center gap-3">
-              <Icon name="check" size={20} strokeWidth={2} class="text-brand" />
-              Reconciled bank and card accounts
-            </li>
-            <li class="flex items-center gap-3">
-              <Icon name="check" size={20} strokeWidth={2} class="text-brand" />
-              Profit and loss, balance sheet and cash flow
-            </li>
-            <li class="flex items-center gap-3">
-              <Icon name="check" size={20} strokeWidth={2} class="text-brand" />A plain-English
-              summary
-            </li>
-          </ul>
-        </SectionHeading>
-        <div
-          class="dot-grid relative flex flex-col gap-5 rounded-2xl p-2 sm:p-6"
-          data-reveal
-          style="--reveal-i:2"
-        >
-          <div class="w-full sm:w-[86%]">
-            <ReportCard />
-          </div>
-          <div class="relative z-10 w-full self-end sm:-mt-8 sm:w-[78%]">
-            <Reconciliation />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="container-site flex flex-col gap-12 pb-20 sm:pb-28">
-    <SectionHeading
-      eyebrow="How it works"
-      title="From shoebox to finished report."
-      muted="Five steps, every month."
-    />
-    <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
-      {steps.map((s, i) => (
-        <li class="flex flex-col gap-3 bg-surface p-6" data-reveal style={`--reveal-i:${i}`}>
-          <span class="figure text-sm text-brand">{String(i + 1).padStart(2, '0')}</span>
-          <span class="text-lg font-semibold tracking-[-0.01em]">{s.title}</span>
-          <span class="text-[15px] leading-relaxed text-ink-muted">{s.body}</span>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <!-- Why us (night) -->
-  <section class="bg-night text-on-night">
-    <div class="container-site grid gap-14 py-24 sm:py-32 lg:grid-cols-[0.9fr_1.1fr]">
-      <SectionHeading
-        eyebrow="Why Accounts Point"
-        title="We manage your accounts like they’re our own."
-        muted="Real accountants, modern tools, honest prices."
-        dark
-      />
-      <div class="grid gap-4 sm:grid-cols-2">
-        <div class="flex flex-col gap-3 rounded-2xl bg-night-raised p-7" data-reveal>
-          <Icon name="shield" size={26} class="text-saffron" />
-          <h3 class="text-lg">Your data stays private</h3>
-          <p class="leading-relaxed text-on-night-muted">
-            Encryption, layered protection and strict privacy practices for every document.
-          </p>
-        </div>
-        <div
-          class="flex flex-col gap-3 rounded-2xl bg-night-raised p-7"
-          data-reveal
-          style="--reveal-i:1"
-        >
-          <Icon name="server" size={26} class="text-saffron" />
-          <h3 class="text-lg">A person, not a portal</h3>
-          <p class="leading-relaxed text-on-night-muted">
-            A named accountant who knows your business and answers when you call.
-          </p>
-        </div>
-        <div
-          class="flex flex-col gap-3 rounded-2xl bg-night-raised p-7"
-          data-reveal
-          style="--reveal-i:2"
-        >
-          <Icon name="tag" size={26} class="text-saffron" />
-          <h3 class="text-lg">Transparent pricing</h3>
-          <p class="leading-relaxed text-on-night-muted">
-            Bookkeeping from{' '}
-            <span class="figure text-on-night">
-              {p.currency}
-              {p.bookkeepingFrom}/hr
+  <main id="top">
+    <section class="hero hero--word" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-text hero__in">
+          <h1 id="hero-h" data-ly-letters>
+            Bookkeeping for{' '}
+            <span class="ly-word" data-ly-word='["agencies.","clubs.","shops."]'>
+              clinics.
             </span>
-            . You see the price before we start.
-          </p>
-        </div>
-        <div
-          class="flex flex-col gap-3 rounded-2xl bg-night-raised p-7"
-          data-reveal
-          style="--reveal-i:3"
-        >
-          <Icon name="globe" size={26} class="text-saffron" />
-          <h3 class="text-lg">Local rules, global reach</h3>
-          <p class="leading-relaxed text-on-night-muted">
-            From Australian BAS to US and UK year-ends, across {stats.countries} countries.
-          </p>
+          </h1>
+          <div class="grid hero__foot">
+            <div class="span-6">
+              <p class="hero__lead">
+                We keep the books, run payroll and file tax returns from Bengaluru for{' '}
+                {company.stats.clients} clients in seven countries, in the software you already use.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="#consult">
+                  Book a free call
+                  <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                    <path class="m-arrow__stem" d="M1 6h8"></path>
+                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+                  </svg>
+                </a>
+                <a class="btn btn--secondary" href="#services">
+                  See the services
+                </a>
+              </div>
+            </div>
+            <dl class="hero__facts hero__facts--col span-6 start-7">
+              <div>
+                <dt>Bookkeeping</dt>
+                <dd>
+                  from {p.currency}
+                  {p.bookkeepingFrom} an hour
+                </dd>
+              </div>
+              <div>
+                <dt>Clients</dt>
+                <dd>{company.stats.clients}</dd>
+              </div>
+              <div>
+                <dt>Countries</dt>
+                <dd>{company.stats.countries}</dd>
+              </div>
+              <div>
+                <dt>Replies</dt>
+                <dd>{company.replyPromise}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Software -->
-  <section class="container-site flex flex-col gap-12 py-20 sm:py-28">
-    <SectionHeading
-      eyebrow="Software"
-      title="We work in the tools you already use."
-      muted={`Fluent in ${stats.tools} accounting platforms.`}
-    />
-    <LogoWall logos={toolLogos} />
-  </section>
-
-  <!-- Testimonials -->
-  <section class="container-site flex flex-col gap-12 pb-20 sm:pb-28">
-    <SectionHeading eyebrow="Client feedback" title="What our clients say." />
-    <div class="grid gap-4 lg:grid-cols-3">
-      <figure
-        class="card flex flex-col justify-between gap-8 p-8 sm:p-10 lg:col-span-2 lg:row-span-2"
-        data-reveal
-      >
-        <blockquote class="text-[clamp(22px,2.4vw,30px)] leading-[1.35] font-medium tracking-[-0.015em]">
-          “{lead.quote}”
-        </blockquote>
-        <figcaption class="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-tint font-semibold text-brand"
+    <section class="section" id="services" aria-labelledby="services-h">
+      <div class="wrap grid grid--top">
+        <div class="span-6">
+          <div class="section-head">
+            <h2 id="services-h">Services for your books, payroll and tax</h2>
+          </div>
+          <ul class="rows">
+            {services.map((s) => (
+              <li>
+                <span class="rows__name">
+                  {s.name}
+                  <small>{s.line}</small>
+                </span>
+                <span class="rows__value">{s.value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <ul
+            class="tools"
+            role="img"
+            aria-label="Accounting software we work in: Xero, QuickBooks, MYOB, Sage, Zoho Books, FreshBooks, Odoo, Wave, Saasu and Access"
           >
-            {lead.name.charAt(0)}
-          </span>
-          <span class="flex flex-col">
-            <span class="font-medium">{lead.name}</span>
-            <span class="text-sm text-ink-subtle">{lead.org}</span>
-          </span>
-        </figcaption>
-      </figure>
-      {others.slice(0, 2).map((t, i) => (
-        <figure
-          class="card flex flex-col justify-between gap-6 p-7"
-          data-reveal
-          style={`--reveal-i:${i + 1}`}
-        >
-          <blockquote class="leading-relaxed text-ink-muted">“{t.quote}”</blockquote>
-          <figcaption class="flex flex-col">
-            <span class="font-medium">{t.name}</span>
-            <span class="text-sm text-ink-subtle">{t.org}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
+            {toolLogos.map((l) => (
+              <li>
+                <img
+                  src={l.src.src}
+                  width={l.src.width}
+                  height={l.src.height}
+                  alt={l.name}
+                  loading="lazy"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
 
-  <CtaBand />
-</BaseLayout>
+    <section
+      class="section ground-inverse"
+      id="how"
+      style="--h: 2; --hm: 2"
+      data-moment="pinned-chapters"
+      aria-labelledby="how-h"
+    >
+      <div class="wrap mo-pc__grid">
+        <div class="mo-pc__text">
+          <h2 id="how-h">How the handover works in 3 steps</h2>
+          <ol class="mo-pc__steps">
+            <li class="mo-pc__step">
+              <h3>Access to your Xero or QuickBooks</h3>
+              <p>
+                You invite us as a user in Xero, QuickBooks or MYOB. There is nothing to install.
+              </p>
+              <figure class="mo-pc__visual">
+                <div
+                  class="sheet"
+                  role="img"
+                  aria-label="An example invitation: Accounts Point added as an adviser in Xero, status active"
+                >
+                  <div class="sheet__head" aria-hidden="true">
+                    <b>Users</b>
+                    <span class="chip">Active</span>
+                  </div>
+                  <p class="sheet__sub" aria-hidden="true">
+                    Invitation accepted
+                  </p>
+                  <div class="sheet__ln" aria-hidden="true">
+                    <span>User</span>
+                    <b>Accounts Point</b>
+                  </div>
+                  <div class="sheet__ln" aria-hidden="true">
+                    <span>Software</span>
+                    <b>Xero</b>
+                  </div>
+                  <div class="sheet__ln" aria-hidden="true">
+                    <span>Role</span>
+                    <b>Adviser</b>
+                  </div>
+                </div>
+              </figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Bookkeeping and bank reconciliation</h3>
+              <p>
+                Bills, sales and expenses go in, and every bank line is matched to its statement.
+              </p>
+              <figure class="mo-pc__visual">
+                <div
+                  class="sheet"
+                  role="img"
+                  aria-label="An example bank reconciliation for March: statement and ledger balances agree, no lines unmatched"
+                >
+                  <div class="sheet__head" aria-hidden="true">
+                    <b>Bank reconciliation</b>
+                    <span class="chip">Balanced</span>
+                  </div>
+                  <p class="sheet__sub" aria-hidden="true">
+                    Business account, March
+                  </p>
+                  <div class="sheet__ln" aria-hidden="true">
+                    <span>Statement balance</span>
+                    <b>48,210.40</b>
+                  </div>
+                  <div class="sheet__ln" aria-hidden="true">
+                    <span>Ledger balance</span>
+                    <b>48,210.40</b>
+                  </div>
+                  <div class="sheet__ln sheet__ln--sum" aria-hidden="true">
+                    <span>Unmatched lines</span>
+                    <b>0</b>
+                  </div>
+                </div>
+              </figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Profit and loss, balance sheet and cash</h3>
+              <p>A profit and loss, a balance sheet and a cash summary arrive after each close.</p>
+              <figure class="mo-pc__visual">
+                <div
+                  class="sheet"
+                  role="img"
+                  aria-label="An example month-end pack for March: profit and loss, balance sheet and cash summary, all ready"
+                >
+                  <div class="sheet__head" aria-hidden="true">
+                    <b>Month-end pack</b>
+                    <span class="chip">Sent</span>
+                  </div>
+                  <p class="sheet__sub" aria-hidden="true">
+                    March
+                  </p>
+                  <div class="sheet__ln" aria-hidden="true">
+                    <span>Profit and loss</span>
+                    <b>Ready</b>
+                  </div>
+                  <div class="sheet__ln" aria-hidden="true">
+                    <span>Balance sheet</span>
+                    <b>Ready</b>
+                  </div>
+                  <div class="sheet__ln" aria-hidden="true">
+                    <span>Cash summary</span>
+                    <b>Ready</b>
+                  </div>
+                </div>
+              </figure>
+            </li>
+          </ol>
+        </div>
+        <div class="mo-pc__visuals frame"></div>
+      </div>
+    </section>
+
+    <section class="section team" id="team" aria-labelledby="team-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="team-h">The partners who look after your books</h2>
+        </div>
+        <div class="grid">
+          {team.map((m) => (
+            <article class="tile span-4">
+              <div class="tile__media" data-source="stand-in" data-subject="portrait">
+                <span class="initials" aria-hidden="true">
+                  {m.initials}
+                </span>
+              </div>
+              <p class="t-card">{m.name}</p>
+              <p class="muted">
+                {m.years}. {m.line}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="proof" aria-labelledby="proof-h">
+      <div class="wrap proof">
+        <h2 id="proof-h" class="t-label muted">
+          Clients on the work
+        </h2>
+        <figure class="quote" data-moment="word-highlight">
+          <blockquote class="mo-wh__text">
+            We were very happy with Accounts Point’s responsiveness,{' '}
+            <strong>speed and accuracy</strong>. They are a pleasure to work with and come highly
+            recommended.
+          </blockquote>
+          <div class="person">
+            <span class="avatar" aria-hidden="true">
+              MA
+            </span>
+            <span>
+              <span class="person__name">{lead.name}</span>
+              <span class="person__role">{lead.org}</span>
+            </span>
+          </div>
+        </figure>
+        <div class="grid quotes">
+          {quotes.map((q) => (
+            <figure class="span-4 stack-4">
+              <blockquote>“{q.quote}”</blockquote>
+              <p class="t-small muted">
+                {q.name}, {q.org}
+              </p>
+            </figure>
+          ))}
+        </div>
+        <ul class="clients" aria-label="Some of the clients whose books we keep">
+          {clientLogos.map((l) => (
+            <li>
+              <img
+                src={l.src.src}
+                width={l.src.width}
+                height={l.src.height}
+                alt={l.name}
+                loading="lazy"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="questions-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="questions-h">Questions before you hand over</h2>
+          <p class="muted">Anything else, ask on the free call.</p>
+          <p>
+            <a class="link" href="#consult">
+              Ask a question
+            </a>
+          </p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item">
+            <h3>What does bookkeeping cost?</h3>
+            <p>
+              Bookkeeping from {p.currency}
+              {p.bookkeepingFrom} an hour, tax returns from {p.currency}
+              {p.taxReturnsFrom} an hour.
+            </p>
+          </div>
+          <div class="faq__item">
+            <h3>Which accounting software do you use?</h3>
+            <p>{toolLogos.map((l) => l.name).join(', ')}.</p>
+          </div>
+          <div class="faq__item">
+            <h3>Which countries do you cover?</h3>
+            <p>{company.countries.join(', ')}.</p>
+          </div>
+          <div class="faq__item">
+            <h3>Do you prepare BAS and superannuation?</h3>
+            <p>Yes. BAS monthly or quarterly, and super through clearing houses.</p>
+          </div>
+          <div class="faq__item">
+            <h3>How fast does the team reply?</h3>
+            <p>Within one working day, by email or phone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consult" aria-labelledby="consult-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="consult-h">Book a free call</h2>
+          <p class="t-lead">Tell us what you need. We reply {company.replyPromise}.</p>
+          <div class="reach">
+            {company.phones.map((ph) => (
+              <p>
+                <span class="muted">{ph.label}</span> <a href={`tel:${ph.tel}`}>{ph.display}</a>
+              </p>
+            ))}
+            <p>
+              <a href={`mailto:${company.email}`}>{company.email}</a>
+            </p>
+          </div>
+          <address class="muted">14th Main Road, {company.address.locality}, Bengaluru</address>
+        </div>
+        <form
+          class="form span-6 start-7"
+          action={`mailto:${company.email}`}
+          method="post"
+          enctype="text/plain"
+          data-endpoint="/api/contact"
+          data-sent="Your call request is in. We reply within one working day."
+          data-failed="It did not send. Write to info@accountspoint.com and we reply within one working day."
+          novalidate
+        >
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input
+              id="f-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="f-name-err"
+            />
+            <p class="field__error" id="f-name-err" hidden>
+              Write your name.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input
+              id="f-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-describedby="f-email-err"
+            />
+            <p class="field__error" id="f-email-err" hidden>
+              Write an email address with an @, like name@company.com.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="f-service">What you need</label>
+            <select id="f-service" name="service" required aria-describedby="f-service-err">
+              <option value="">Choose a service</option>
+              {services.map((s) => (
+                <option>{s.name}</option>
+              ))}
+              <option>Something else</option>
+            </select>
+            <p class="field__error" id="f-service-err" hidden>
+              Choose the service you need.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-message">About your books</label>
+            <textarea id="f-message" name="message" rows="3"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Website</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">
+              Book a free call
+            </button>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Page>

@@ -2,3 +2,5 @@ dist
 .astro
 .vercel
 pnpm-lock.yaml
+public/assets
+.taste-skill

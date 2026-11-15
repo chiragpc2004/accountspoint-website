@@ -1,86 +1,92 @@
 ---
-import Logo from './Logo.astro';
-import Icon from './Icon.astro';
+// footer.closing: close-type (row 1), then footer-visit (row 2): where the office is, set large.
 import { company } from '../data/company';
 
-const year = new Date().getFullYear();
-const a = company.address;
+interface Props {
+  base?: string;
+}
+const { base = '' } = Astro.props;
+const at = (id: string) => `${base}#${id}`;
+const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
+  `14th Main Road, ${company.address.locality}, ${company.address.city}`,
+)}`;
 ---
 
-<footer class="border-t border-line bg-surface">
-  <div class="container-site grid gap-10 pt-14 pb-8 sm:grid-cols-2 lg:grid-cols-4">
-    <div class="flex flex-col gap-4">
-      <Logo height={40} />
-      <address class="text-[15px] leading-relaxed text-ink-muted not-italic">
-        {a.street}, {a.locality}, {a.city}, {a.region}, {a.country}
-      </address>
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Book a free call</h2>
+        <p class="t-small muted">We reply {company.replyPromise}, from India or Australia.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href={at('consult')}>
+        Book a free call
+        <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+          <path class="m-arrow__stem" d="M1 6h8"></path>
+          <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+        </svg>
+      </a>
     </div>
-
-    <nav aria-label="Footer" class="flex flex-col gap-1">
-      <span class="mb-1.5 text-[15px] font-semibold">Company</span>
-      <a href="/services" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
-        Services
-      </a>
-      <a href="/about" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
-        About us
-      </a>
-      <a href="/careers" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
-        Careers
-      </a>
-      <a href="/contact" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
-        Contact
-      </a>
-      <a href="/privacy" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
-        Privacy policy
-      </a>
-    </nav>
-
-    <div class="flex flex-col gap-1">
-      <span class="mb-1.5 text-[15px] font-semibold">Get in touch</span>
-      <a
-        href={`mailto:${company.email}`}
-        class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink"
-      >
-        {company.email}
-      </a>
-      {company.phones.map((p) => (
-        <a
-          href={`tel:${p.tel}`}
-          class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink"
-        >
-          {p.label}: {p.display}
-        </a>
-      ))}
-    </div>
-
-    <div class="flex flex-col gap-2.5">
-      <span class="text-[15px] font-semibold">Follow us</span>
-      <div class="flex gap-2">
-        <a
-          href={company.social.linkedin}
-          aria-label="Accounts Point on LinkedIn"
-          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink-muted hover:text-brand"
-        >
-          <Icon name="linkedin" size={20} />
-        </a>
-        <a
-          href={company.social.instagram}
-          aria-label="Accounts Point on Instagram"
-          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink-muted hover:text-brand"
-        >
-          <Icon name="instagram" size={20} />
-        </a>
-        <a
-          href={company.social.facebook}
-          aria-label="Accounts Point on Facebook"
-          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink-muted hover:text-brand"
-        >
-          <Icon name="facebook" size={20} />
-        </a>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">
+            14th Main Road,
+            <br />
+            {company.address.locality}
+          </address>
+          <p class="t-small muted">Bengaluru, near Shankar Mutt Road.</p>
+          <p>
+            <a class="link" href={area}>
+              Get directions
+            </a>
+          </p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>Call or write</h3>
+          <ul>
+            {company.phones.map((p) => (
+              <li>
+                <span class="muted">{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a>
+              </li>
+            ))}
+            <li>
+              <a href={`mailto:${company.email}`}>{company.email}</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href={at('services')}>Services</a>
+        <a href={at('how')}>How it works</a>
+        <a href={at('team')}>Team</a>
+        <a href={at('questions')}>Questions</a>
+        <a href={at('consult')}>Contact</a>
+        <span class="social-links">
+          <a href={company.social.linkedin}>LinkedIn</a>
+          <a href={company.social.instagram}>Instagram</a>
+          <a href={company.social.facebook}>Facebook</a>
+        </span>
+      </nav>
+      <div class="footer__legal">
+        <span>
+          &copy; 2026 {company.name} &nbsp; <a href="/privacy">Privacy</a> &nbsp;{' '}
+          <a href="/terms">Terms</a>
+        </span>
       </div>
     </div>
   </div>
-  <div class="container-site border-t border-line pt-5 pb-8 text-sm text-ink-subtle">
-    © {year} {company.name}. All rights reserved.
-  </div>
 </footer>
+
+<style>
+  .social-links {
+    margin-left: auto;
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0 var(--s-5);
+  }
+  .footer__nav a {
+    flex-shrink: 0;
+  }
+</style>

@@ -1,6 +1,6 @@
 # Accounts Point website
 
-Marketing site for [Accounts Point](https://accountspoint.com), built with Astro, TypeScript and Tailwind CSS, and hosted on Vercel.
+Marketing site for [Accounts Point](https://accountspoint.com), built with Astro and TypeScript on the taste-skill design kit, and hosted on Vercel. The site is one page (`/`) with small Privacy and Terms pages; old URLs redirect to its sections (`astro.config.mjs`).
 
 ## Run it locally
 
@@ -15,24 +15,23 @@ Requires Node 22+ and pnpm.
 
 ## Where things live
 
-| What                                                       | Where                                                            |
-| ---------------------------------------------------------- | ---------------------------------------------------------------- |
-| Company facts (phones, address, stats, prices, countries)  | `src/data/company.ts`                                            |
-| Services (one Markdown file each; the filename is the URL) | `src/content/services/*.md`                                      |
-| Team bios                                                  | `src/content/team/*.md`                                          |
-| Testimonials                                               | `src/data/testimonials.ts`                                       |
-| Software and client logos                                  | `src/assets/logos/` + `src/data/logos.ts`                        |
-| Company logo (placeholder)                                 | `src/assets/brand/logo.png`, used by `src/components/Logo.astro` |
-| Design tokens (colours, fonts)                             | `src/styles/global.css` (`@theme` block)                         |
-| Open job roles                                             | `openings` list at the top of `src/pages/careers.astro`          |
-| Contact form handler                                       | `src/pages/api/contact.ts`                                       |
-| Redirects from old URLs                                    | `astro.config.mjs`                                               |
+| What                                                      | Where                                                           |
+| --------------------------------------------------------- | --------------------------------------------------------------- |
+| Company facts (phones, address, stats, prices, countries) | `src/data/company.ts`                                           |
+| Services list and partners                                | `services` and `team` in `src/data/company.ts`                  |
+| Testimonials                                              | `src/data/testimonials.ts`                                      |
+| Software and client logos                                 | `src/assets/logos/` + `src/data/logos.ts`                       |
+| Company logo (placeholder)                                | `src/assets/brand/logo.png`, used by `src/components/Nav.astro` |
+| The home page                                             | `src/pages/index.astro`                                         |
+| Palette and fonts                                         | the `:root` block in `src/layouts/Page.astro`                   |
+| Design kit (do not edit; copied from taste-skill)         | `public/assets/`                                                |
+| Contact form handler                                      | `src/pages/api/contact.ts`                                      |
 
 ### Common edits
 
-- **Add a service:** copy a file in `src/content/services/`, rename it (the name becomes `/services/<name>`), and edit the front matter. The build fails if a required field is missing.
-- **Change a number** (years, clients, prices): edit `src/data/company.ts` once and every page updates.
-- **Swap in the new logo:** add `logo.svg` to `src/assets/brand/` and change the import in `src/components/Logo.astro`.
+- **Change a number** (clients, prices, reply time): edit `src/data/company.ts` once and the page updates.
+- **Swap in the new logo:** add `logo.svg` to `src/assets/brand/` and change the import in `src/components/Nav.astro`.
+- **Add partner portraits:** replace the initials block in the `#team` section of `src/pages/index.astro` with an `<img>` (4:5).
 
 ## Environment variables (Vercel → Settings → Environment Variables)
 

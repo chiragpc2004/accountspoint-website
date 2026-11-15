@@ -1,0 +1,32 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { company } from '../data/company';
+// DRAFT: to be reviewed and approved before the site moves to accountspoint.com.
+---
+
+<Doc
+  title="Terms of use: Accounts Point"
+  description="The terms for using the Accounts Point website."
+  heading="Terms of use"
+  note="Last updated November 2026"
+>
+  <h2>This website</h2>
+  <p>
+    This website describes the services of {company.name}. Its content is general information, not
+    accounting or tax advice for your situation.
+  </p>
+  <h2>Prices</h2>
+  <p>
+    Prices shown are starting rates. The work and the fee for your books are agreed in writing
+    before we start.
+  </p>
+  <h2>Logos and names</h2>
+  <p>
+    Software names and logos belong to their owners and show the software we work in. Client logos
+    and quotes are shown with the clients' permission.
+  </p>
+  <h2>Contact</h2>
+  <p>
+    Questions about these terms: <a href={`mailto:${company.email}`}>{company.email}</a>.
+  </p>
+</Doc>

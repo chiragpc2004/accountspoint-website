@@ -1,0 +1,50 @@
+---
+// A small inner page (Privacy, Terms, 404) on the same kit, nav and footer as the home page.
+import Page from './Page.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  note?: string;
+}
+const { title, description, heading, note } = Astro.props;
+---
+
+<Page title={title} description={description}>
+  <style slot="head" is:inline>
+    .brand-logo {
+      display: block;
+      height: 32px;
+      width: auto;
+    }
+    .doc {
+      max-width: 68ch;
+    }
+    .doc h2 {
+      font-size: var(--t-h3);
+      margin-top: var(--s-7);
+    }
+    .doc p {
+      margin-top: var(--s-3);
+      color: var(--muted);
+    }
+  </style>
+  <Nav base="/" />
+  <main id="main">
+    <section class="section" aria-labelledby="doc-h">
+      <div class="wrap">
+        <div class="doc">
+          <h1 id="doc-h" class="t-h2">
+            {heading}
+          </h1>
+          {note && <p class="t-small">{note}</p>}
+          <slot />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer base="/" />
+</Page>
