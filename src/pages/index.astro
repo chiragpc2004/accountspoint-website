@@ -261,10 +261,7 @@ const p = company.pricing;
             <dl class="hero__facts hero__facts--col span-6 start-7">
               <div>
                 <dt>Bookkeeping</dt>
-                <dd>
-                  from {p.currency}
-                  {p.bookkeepingFrom} an hour
-                </dd>
+                <dd>{`from ${p.currency}${p.bookkeepingFrom} an hour`}</dd>
               </div>
               <div>
                 <dt>Clients</dt>
@@ -523,8 +520,8 @@ const p = company.pricing;
           <div class="faq__item">
             <h3>What does bookkeeping cost?</h3>
             <p>
-              Bookkeeping from {p.currency}
-              {p.bookkeepingFrom} an hour, tax returns from {p.currency}
+              Bookkeeping {`from ${p.currency}${p.bookkeepingFrom} an hour`}, tax returns from{' '}
+              {p.currency}
               {p.taxReturnsFrom} an hour.
             </p>
           </div>
