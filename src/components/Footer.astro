@@ -7,30 +7,30 @@ const year = new Date().getFullYear();
 const a = company.address;
 ---
 
-<footer class="border-t border-line bg-white">
+<footer class="border-t border-line bg-surface">
   <div class="container-site grid gap-10 pt-14 pb-8 sm:grid-cols-2 lg:grid-cols-4">
     <div class="flex flex-col gap-4">
       <Logo height={40} />
-      <address class="text-[15px] leading-relaxed text-body not-italic">
+      <address class="text-[15px] leading-relaxed text-ink-muted not-italic">
         {a.street}, {a.locality}, {a.city}, {a.region}, {a.country}
       </address>
     </div>
 
     <nav aria-label="Footer" class="flex flex-col gap-1">
       <span class="mb-1.5 text-[15px] font-semibold">Company</span>
-      <a href="/services" class="py-1.5 text-[15px] text-body no-underline hover:text-ink">
+      <a href="/services" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
         Services
       </a>
-      <a href="/about" class="py-1.5 text-[15px] text-body no-underline hover:text-ink">
+      <a href="/about" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
         About us
       </a>
-      <a href="/careers" class="py-1.5 text-[15px] text-body no-underline hover:text-ink">
+      <a href="/careers" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
         Careers
       </a>
-      <a href="/contact" class="py-1.5 text-[15px] text-body no-underline hover:text-ink">
+      <a href="/contact" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
         Contact
       </a>
-      <a href="/privacy" class="py-1.5 text-[15px] text-body no-underline hover:text-ink">
+      <a href="/privacy" class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink">
         Privacy policy
       </a>
     </nav>
@@ -39,12 +39,15 @@ const a = company.address;
       <span class="mb-1.5 text-[15px] font-semibold">Get in touch</span>
       <a
         href={`mailto:${company.email}`}
-        class="py-1.5 text-[15px] text-body no-underline hover:text-ink"
+        class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink"
       >
         {company.email}
       </a>
       {company.phones.map((p) => (
-        <a href={`tel:${p.tel}`} class="py-1.5 text-[15px] text-body no-underline hover:text-ink">
+        <a
+          href={`tel:${p.tel}`}
+          class="py-1.5 text-[15px] text-ink-muted no-underline hover:text-ink"
+        >
           {p.label}: {p.display}
         </a>
       ))}
@@ -56,28 +59,28 @@ const a = company.address;
         <a
           href={company.social.linkedin}
           aria-label="Accounts Point on LinkedIn"
-          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-nav hover:text-brand"
+          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink-muted hover:text-brand"
         >
           <Icon name="linkedin" size={20} />
         </a>
         <a
           href={company.social.instagram}
           aria-label="Accounts Point on Instagram"
-          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-nav hover:text-brand"
+          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink-muted hover:text-brand"
         >
           <Icon name="instagram" size={20} />
         </a>
         <a
           href={company.social.facebook}
           aria-label="Accounts Point on Facebook"
-          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-nav hover:text-brand"
+          class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink-muted hover:text-brand"
         >
           <Icon name="facebook" size={20} />
         </a>
       </div>
     </div>
   </div>
-  <div class="container-site border-t border-line-soft pt-5 pb-8 text-sm text-muted">
+  <div class="container-site border-t border-line pt-5 pb-8 text-sm text-ink-subtle">
     © {year} {company.name}. All rights reserved.
   </div>
 </footer>

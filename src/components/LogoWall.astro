@@ -6,19 +6,25 @@ interface Props {
   logos: Logo[];
   /** Max logo height in px. */
   height?: number;
+  columns?: 4 | 5;
 }
-const { logos, height = 44 } = Astro.props;
-const maxH = height > 44 ? 'max-h-14' : 'max-h-11';
+const { logos, height = 40, columns = 5 } = Astro.props;
 ---
 
-<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+<ul
+  class:list={[
+    'grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3',
+    columns === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4',
+  ]}
+>
   {logos.map((l) => (
-    <li class="card flex h-24 items-center justify-center px-5">
+    <li class="flex h-28 items-center justify-center bg-surface px-6">
       <Image
         src={l.src}
         alt={l.name}
         height={Math.min(height, l.src.height)}
-        class={`${maxH} w-auto max-w-full object-contain`}
+        style={`max-height:${height}px`}
+        class="w-auto max-w-full object-contain"
         densities={[1, 2]}
       />
     </li>

@@ -21,10 +21,10 @@ const p = company.pricing;
 >
   <section class="container-site flex flex-col gap-5 pt-20 pb-14">
     <p class="eyebrow">Services</p>
-    <h1 class="max-w-[820px] text-[clamp(36px,4.6vw,56px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
+    <h1 class="max-w-[820px] text-[clamp(36px,4.6vw,56px)] leading-[1.08] font-semibold tracking-[-0.02em]">
       Accounting, payroll and tax, handled end to end
     </h1>
-    <p class="max-w-[680px] text-[19px] leading-relaxed text-body">
+    <p class="max-w-[680px] text-[19px] leading-relaxed text-ink-muted">
       Pick the pieces you need or hand us the whole finance function. Every service comes with a
       named point of contact and regular updates.
     </p>
@@ -32,14 +32,14 @@ const p = company.pricing;
       {groups.map((g) => (
         <a
           href={`#${g.key}`}
-          class="rounded-full border border-field bg-white px-4 py-3 text-[15px] font-medium text-ink no-underline hover:border-brand"
+          class="rounded-full border border-line-strong bg-surface px-4 py-3 text-[15px] font-medium text-ink no-underline hover:border-brand"
         >
           {g.title}
         </a>
       ))}
       <a
         href="#pricing"
-        class="rounded-full border border-field bg-white px-4 py-3 text-[15px] font-medium text-ink no-underline hover:border-brand"
+        class="rounded-full border border-line-strong bg-surface px-4 py-3 text-[15px] font-medium text-ink no-underline hover:border-brand"
       >
         Pricing
       </a>
@@ -56,9 +56,9 @@ const p = company.pricing;
       ]}
     >
       <div class="flex min-w-0 flex-[1_1_280px] flex-col gap-2.5">
-        <span class="font-display text-[15px] font-extrabold text-brand-deep">{g.n}</span>
-        <h2 class="text-[28px] leading-tight font-extrabold">{g.title}</h2>
-        <p class="leading-relaxed text-body">{g.intro}</p>
+        <span class="font-display text-[15px] font-semibold text-brand">{g.n}</span>
+        <h2 class="text-[28px] leading-tight font-semibold">{g.title}</h2>
+        <p class="leading-relaxed text-ink-muted">{g.intro}</p>
       </div>
       <ul class="grid min-w-0 flex-[999_1_640px] gap-4 sm:grid-cols-2">
         {g.items.map((s) => (
@@ -67,8 +67,8 @@ const p = company.pricing;
               href={`/services/${s.id}`}
               class="card flex h-full flex-col gap-2.5 p-6 text-ink no-underline hover:border-brand"
             >
-              <span class="font-display text-lg font-bold">{s.data.title}</span>
-              <span class="text-[15px] leading-relaxed text-body">{s.data.summary}</span>
+              <span class="font-display text-lg font-semibold">{s.data.title}</span>
+              <span class="text-[15px] leading-relaxed text-ink-muted">{s.data.summary}</span>
               <span class="mt-auto pt-1 text-[15px] font-semibold text-brand">
                 Learn more <span aria-hidden="true">→</span>
               </span>
@@ -83,38 +83,38 @@ const p = company.pricing;
     <div class="container-site flex flex-col gap-10 py-22">
       <SectionHeading eyebrow="Pricing" title="Simple hourly rates. No hidden charges." dark />
       <div class="grid gap-5 md:grid-cols-3">
-        <div class="flex flex-col gap-3 rounded-2xl bg-night-card p-8">
-          <span class="text-mist">Bookkeeping</span>
+        <div class="flex flex-col gap-3 rounded-2xl bg-night-raised p-8">
+          <span class="text-on-night-muted">Bookkeeping</span>
           <span class="flex items-baseline gap-1.5">
-            <span class="text-[15px] text-mist">from</span>
-            <span class="font-display text-5xl font-extrabold tabular-nums">
+            <span class="text-[15px] text-on-night-muted">from</span>
+            <span class="font-display text-5xl font-semibold tabular-nums">
               {p.currency}
               {p.bookkeepingFrom}
             </span>
-            <span class="text-mist">/ hour</span>
+            <span class="text-on-night-muted">/ hour</span>
           </span>
-          <span class="text-[15px] leading-relaxed text-mist">
+          <span class="text-[15px] leading-relaxed text-on-night-muted">
             Daily records, reconciliations, payables and receivables.
           </span>
         </div>
-        <div class="flex flex-col gap-3 rounded-2xl bg-night-card p-8">
-          <span class="text-mist">Tax returns</span>
+        <div class="flex flex-col gap-3 rounded-2xl bg-night-raised p-8">
+          <span class="text-on-night-muted">Tax returns</span>
           <span class="flex items-baseline gap-1.5">
-            <span class="text-[15px] text-mist">from</span>
-            <span class="font-display text-5xl font-extrabold tabular-nums">
+            <span class="text-[15px] text-on-night-muted">from</span>
+            <span class="font-display text-5xl font-semibold tabular-nums">
               {p.currency}
               {p.taxReturnsFrom}
             </span>
-            <span class="text-mist">/ hour</span>
+            <span class="text-on-night-muted">/ hour</span>
           </span>
-          <span class="text-[15px] leading-relaxed text-mist">
+          <span class="text-[15px] leading-relaxed text-on-night-muted">
             BAS and annual returns for individuals, companies and trusts.
           </span>
         </div>
-        <div class="flex flex-col gap-3 rounded-2xl bg-white p-8 text-ink">
-          <span class="text-body">Full finance function</span>
-          <span class="font-display text-4xl leading-tight font-extrabold">Custom quote</span>
-          <span class="text-[15px] leading-relaxed text-body">
+        <div class="flex flex-col gap-3 rounded-2xl bg-surface p-8 text-ink">
+          <span class="text-ink-muted">Full finance function</span>
+          <span class="font-display text-4xl leading-tight font-semibold">Custom quote</span>
+          <span class="text-[15px] leading-relaxed text-ink-muted">
             A package built around your volume and the countries you operate in.
           </span>
           <a href="/contact" class="btn-primary mt-1 self-start">

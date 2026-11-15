@@ -3,20 +3,33 @@ interface Props {
   href: string;
   title: string;
   summary: string;
+  /** e.g. "From $10/hr". Shown in mono at the foot instead of "Learn more". */
+  price?: string;
+  wide?: boolean;
+  index?: number;
 }
-const { href, title, summary } = Astro.props;
+const { href, title, summary, price, wide = false, index = 0 } = Astro.props;
 ---
 
 <a
   href={href}
-  class="card group flex flex-col gap-3.5 p-7 text-ink no-underline transition-colors hover:border-brand"
+  class:list={['card-link group flex flex-col gap-4 p-7 sm:p-8', wide && 'md:col-span-2']}
+  data-reveal
+  style={`--reveal-i:${index}`}
 >
-  <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand">
+  <span class="flex h-11 w-11 items-center justify-center rounded-[10px] bg-brand-tint text-brand">
     <slot name="icon" />
   </span>
-  <span class="font-display text-xl font-bold">{title}</span>
-  <span class="text-base leading-relaxed text-body">{summary}</span>
-  <span class="mt-auto pt-1 text-[15px] font-semibold text-brand group-hover:underline">
-    Learn more <span aria-hidden="true">→</span>
+  <span class:list={['font-semibold tracking-[-0.01em]', wide ? 'text-2xl' : 'text-xl']}>
+    {title}
+  </span>
+  <span class:list={['leading-relaxed text-ink-muted', wide && 'max-w-md text-[17px]']}>
+    {summary}
+  </span>
+  <span class="mt-auto flex items-center justify-between pt-2 text-[15px] font-medium text-brand">
+    {price ? <span class="figure text-ink">{price}</span> : <span>Learn more</span>}
+    <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
+      →
+    </span>
   </span>
 </a>

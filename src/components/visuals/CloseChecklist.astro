@@ -1,0 +1,64 @@
+---
+// Product visual: an example month-end close checklist. Illustrative, labelled "Example".
+import Icon from '../Icon.astro';
+
+const items = [
+  { label: 'Bank reconciliation', status: 'Done', state: 'done' },
+  { label: 'Payroll processed', status: 'Done', state: 'done' },
+  { label: 'Payables & receivables', status: 'Done', state: 'done' },
+  { label: 'BAS preparation', status: 'In review', state: 'review' },
+  { label: 'Management report', status: 'Next', state: 'next' },
+] as const;
+---
+
+<div
+  class="rounded-2xl bg-surface p-6 shadow-float"
+  role="img"
+  aria-label="Example month-end close checklist: four of five tasks done or in review"
+>
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="font-mono text-[11px] tracking-[0.08em] text-ink-subtle uppercase">
+        Example · October
+      </p>
+      <p class="mt-1 text-lg font-semibold">Month-end close</p>
+    </div>
+    <span class="rounded-md bg-positive-tint px-2 py-1 font-mono text-xs text-positive">
+      On track
+    </span>
+  </div>
+  <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-panel">
+    <div class="h-full w-[72%] rounded-full bg-brand"></div>
+  </div>
+  <ul class="mt-4">
+    {items.map((c) => (
+      <li class="flex items-center justify-between gap-3 border-t border-line py-3 text-[15px]">
+        <span class:list={['flex items-center gap-3', c.state === 'next' && 'text-ink-subtle']}>
+          <Icon
+            name={c.state === 'done' ? 'check-circle' : c.state === 'review' ? 'clock' : 'circle'}
+            size={20}
+            strokeWidth={2}
+            class={
+              c.state === 'done'
+                ? 'text-positive'
+                : c.state === 'review'
+                  ? 'text-brand'
+                  : 'text-ink-subtle'
+            }
+          />
+          {c.label}
+        </span>
+        <span
+          class:list={[
+            'font-mono text-xs',
+            c.state === 'done' && 'text-positive',
+            c.state === 'review' && 'text-brand',
+            c.state === 'next' && 'text-ink-subtle',
+          ]}
+        >
+          {c.status}
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>

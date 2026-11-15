@@ -48,15 +48,15 @@ const schema = [
 <BaseLayout title={d.seoTitle} description={d.seoDescription} schema={schema}>
   <section class="container-site pt-10 pb-6">
     <nav aria-label="Breadcrumb">
-      <ol class="flex flex-wrap items-center gap-2 text-sm text-muted">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-ink-subtle">
         <li>
-          <a href="/services" class="text-muted hover:text-ink">
+          <a href="/services" class="text-ink-subtle hover:text-ink">
             Services
           </a>
         </li>
         <li aria-hidden="true">/</li>
         <li>
-          <a href={`/services#${d.group}`} class="text-muted hover:text-ink">
+          <a href={`/services#${d.group}`} class="text-ink-subtle hover:text-ink">
             {group.title}
           </a>
         </li>
@@ -66,11 +66,11 @@ const schema = [
 
   <section class="container-site flex flex-wrap gap-14 pb-20">
     <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-      <h1 class="text-[clamp(36px,4.6vw,54px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
+      <h1 class="text-[clamp(36px,4.6vw,54px)] leading-[1.08] font-semibold tracking-[-0.02em]">
         {d.title}
       </h1>
-      <p class="text-[19px] leading-relaxed text-body">{d.summary}</p>
-      <div class="prose-service flex flex-col gap-4 text-[17px] leading-relaxed text-nav">
+      <p class="text-[19px] leading-relaxed text-ink-muted">{d.summary}</p>
+      <div class="prose-service flex flex-col gap-4 text-[17px] leading-relaxed text-ink-muted">
         <Content />
       </div>
       <div class="flex flex-wrap gap-3 pt-2">
@@ -85,7 +85,7 @@ const schema = [
 
     <aside class="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
       <div class="card flex flex-col gap-4 p-7">
-        <h2 class="text-xl font-bold">What’s included</h2>
+        <h2 class="text-xl font-semibold">What’s included</h2>
         <ul class="flex flex-col gap-3">
           {d.includes.map((item) => (
             <li class="flex gap-3 text-[15px] leading-relaxed">
@@ -95,17 +95,17 @@ const schema = [
           ))}
         </ul>
       </div>
-      <div class="flex flex-col gap-2 rounded-2xl bg-brand-soft p-7">
-        <span class="text-sm font-semibold text-brand-deep">Pricing</span>
+      <div class="flex flex-col gap-2 rounded-2xl bg-panel p-7">
+        <span class="text-sm font-semibold text-brand">Pricing</span>
         {d.priceFrom ? (
-          <span class="font-display text-3xl font-extrabold">
+          <span class="font-display text-3xl font-semibold">
             {`from ${company.pricing.currency}${d.priceFrom}`}
-            <span class="font-sans text-base font-normal text-body"> / hour</span>
+            <span class="font-sans text-base font-normal text-ink-muted"> / hour</span>
           </span>
         ) : (
-          <span class="font-display text-2xl font-extrabold">Quoted for your volume</span>
+          <span class="font-display text-2xl font-semibold">Quoted for your volume</span>
         )}
-        <span class="text-[15px] text-body">
+        <span class="text-[15px] text-ink-muted">
           No hidden charges. You see the price before we start.
         </span>
       </div>
@@ -114,7 +114,7 @@ const schema = [
 
   {related.length > 0 && (
     <section class="container-site flex flex-col gap-6 border-t border-line pt-16 pb-20">
-      <h2 class="text-2xl font-extrabold">Related services</h2>
+      <h2 class="text-2xl font-semibold">Related services</h2>
       <ul class="grid gap-4 md:grid-cols-3">
         {related.map((s) => (
           <li>
@@ -122,8 +122,8 @@ const schema = [
               href={`/services/${s.id}`}
               class="card flex h-full flex-col gap-2 p-6 text-ink no-underline hover:border-brand"
             >
-              <span class="font-display text-lg font-bold">{s.data.title}</span>
-              <span class="text-[15px] leading-relaxed text-body">{s.data.summary}</span>
+              <span class="font-display text-lg font-semibold">{s.data.title}</span>
+              <span class="text-[15px] leading-relaxed text-ink-muted">{s.data.summary}</span>
             </a>
           </li>
         ))}

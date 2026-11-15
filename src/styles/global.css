@@ -1,37 +1,51 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
-/* Design tokens. Use these names in classes (bg-brand, text-ink, border-line…), never raw hex values. */
+/*
+  Design tokens — mirror the "Accounts Point" design system
+  (https://claude.ai/artifact/TVzaGurKXZ5TSkZ11wH3UF).
+  Use these names in classes (bg-paper, text-ink, border-line…), never raw hex values.
+*/
 @theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-display: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 
+  /* Grounds */
+  --color-paper: #faf9f6;
+  --color-panel: #f2f1ec;
+  --color-surface: #ffffff;
+  --color-night: #120f2e;
+  --color-night-raised: #1f1b4a;
+
+  /* Text */
+  --color-ink: #0f0d26;
+  --color-ink-muted: #55546b;
+  --color-ink-subtle: #6b6a80;
+  --color-on-night: #f4f3ff;
+  --color-on-night-muted: #c4c1e0;
+
+  /* Brand and accent */
   --color-brand: #4b2fd1;
-  --color-brand-dark: #2e1a8f;
-  --color-brand-deep: #3b22b0;
-  --color-brand-tint: #eeebfc;
-  --color-brand-soft: #f5f3fd;
+  --color-brand-hover: #3a20b8;
+  --color-brand-tint: #efecfd;
+  --color-saffron: #f6b93b;
+  --color-saffron-hover: #e9a71c;
 
-  --color-ink: #14142b;
-  --color-body: #4a4a60;
-  --color-muted: #5a5a70;
-  --color-nav: #3a3a52;
+  /* Money and state */
+  --color-positive: #0e7a4d;
+  --color-positive-tint: #e3f4ec;
+  --color-negative: #b4232f;
+  --color-negative-tint: #fbe9ea;
 
-  --color-page: #fafaf7;
-  --color-night: #15132b;
-  --color-night-card: #211e3f;
-  --color-lilac: #bfb3ff;
-  --color-mist: #d4d1e6;
+  /* Lines */
+  --color-line: #e5e3dc;
+  --color-line-strong: #8a867c;
 
-  --color-line: #e6e4ee;
-  --color-line-soft: #efedf4;
-  --color-field: #cfcbe0;
-
-  --color-success: #17603b;
-  --color-success-bg: #e6f4ec;
-  --color-danger: #a4232e;
-  --color-danger-bg: #fdecee;
+  --radius-panel: 28px;
+  --shadow-card: 0 1px 2px rgba(15, 13, 38, 0.06), 0 8px 24px -12px rgba(15, 13, 38, 0.12);
+  --shadow-float: 0 2px 4px rgba(15, 13, 38, 0.06), 0 32px 64px -24px rgba(15, 13, 38, 0.28);
 }
 
 @layer base {
@@ -39,12 +53,12 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-page font-sans text-ink antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-display text-balance;
+    @apply font-display font-semibold text-balance;
   }
   [id] {
     scroll-margin-top: 88px;
@@ -53,40 +67,110 @@
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
+  ::selection {
+    background: var(--color-brand-tint);
+  }
+  a {
+    color: var(--color-brand);
+  }
+  a:hover {
+    color: var(--color-brand-hover);
+  }
 }
 
 @utility container-site {
   @apply mx-auto w-full max-w-[1200px] px-6;
 }
 
+/* Mono eyebrow above section headings, with a small brand square. */
 @utility eyebrow {
-  @apply text-sm font-semibold tracking-[0.08em] text-brand-deep uppercase;
+  @apply inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.08em] text-ink-subtle uppercase;
+  &::before {
+    content: '';
+    @apply h-1.5 w-1.5 rounded-[2px] bg-brand;
+  }
+}
+
+@utility display-xl {
+  @apply text-[clamp(44px,6.2vw,76px)] leading-[1.02] font-semibold tracking-[-0.035em];
+}
+
+@utility display {
+  @apply text-[clamp(38px,5vw,56px)] leading-[1.05] font-semibold tracking-[-0.03em];
 }
 
 @utility heading-section {
-  @apply font-display text-[clamp(30px,3.4vw,42px)] leading-[1.15] font-extrabold tracking-[-0.01em];
+  @apply text-[clamp(32px,3.8vw,44px)] leading-[1.1] font-semibold tracking-[-0.025em];
+}
+
+@utility figure {
+  @apply font-mono tabular-nums;
+}
+
+/* Saffron highlight under one key phrase per page. */
+@utility mark-saffron {
+  background-image: linear-gradient(
+    transparent 62%,
+    var(--color-saffron) 62%,
+    var(--color-saffron) 92%,
+    transparent 92%
+  );
 }
 
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold no-underline transition-colors;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-5 py-3 text-base font-medium no-underline transition-colors;
 }
 
 @utility btn-primary {
-  @apply btn bg-brand text-white hover:bg-brand-dark;
+  @apply btn bg-brand text-white hover:bg-brand-hover hover:text-white;
 }
 
 @utility btn-secondary {
-  @apply btn border border-field bg-white text-ink hover:border-brand;
+  @apply btn border border-line-strong bg-surface text-ink hover:border-ink hover:text-ink;
 }
 
-@utility btn-light {
-  @apply btn bg-white font-bold text-brand-dark hover:bg-brand-tint;
+@utility btn-accent {
+  @apply btn bg-saffron text-ink hover:bg-saffron-hover hover:text-ink;
+}
+
+@utility btn-ghost-night {
+  @apply btn border border-white/25 text-on-night hover:bg-white/10 hover:text-on-night;
 }
 
 @utility card {
-  @apply rounded-2xl border border-line bg-white;
+  @apply rounded-2xl border border-line bg-surface;
+}
+
+@utility card-link {
+  @apply card text-ink no-underline transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:shadow-card;
+}
+
+@utility panel {
+  @apply rounded-[28px] bg-panel;
+}
+
+/* Faint dot grid behind product visuals only. */
+@utility dot-grid {
+  background-image: radial-gradient(var(--color-line-strong) 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
 }
 
 @utility field {
-  @apply h-12 w-full rounded-[10px] border border-field bg-white px-3.5 text-base text-ink focus:border-brand;
+  @apply h-12 w-full rounded-[10px] border border-line-strong bg-surface px-3.5 text-base text-ink focus:border-brand;
+}
+
+/* Fade-up on scroll (see BaseLayout). Respects reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.4s ease-out,
+      transform 0.4s ease-out;
+    transition-delay: calc(var(--reveal-i, 0) * 60ms);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }

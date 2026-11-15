@@ -7,7 +7,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-page/95 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
   <div class="container-site flex h-[72px] items-center justify-between gap-4">
     <a href="/" class="flex shrink-0 items-center" aria-label="Accounts Point home">
       <Logo height={40} />
@@ -22,7 +22,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             'rounded-lg px-3.5 py-3 text-[15px] no-underline',
             isActive(item.href)
               ? 'font-semibold text-brand'
-              : 'font-medium text-nav hover:text-ink',
+              : 'font-medium text-ink-muted hover:text-ink',
           ]}
         >
           {item.label}
@@ -30,7 +30,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       ))}
       <a
         href="/contact"
-        class="ml-2 rounded-[10px] bg-brand px-[18px] py-3 text-[15px] font-semibold text-white no-underline hover:bg-brand-dark"
+        class="ml-2 rounded-[10px] bg-brand px-[18px] py-3 text-[15px] font-semibold text-white no-underline hover:bg-brand-hover"
       >
         Book a free consultation
       </a>
@@ -39,7 +39,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <!-- Mobile menu: works without JavaScript -->
     <details class="group md:hidden">
       <summary
-        class="flex h-12 w-12 cursor-pointer list-none items-center justify-center rounded-lg border border-line bg-white [&::-webkit-details-marker]:hidden"
+        class="flex h-12 w-12 cursor-pointer list-none items-center justify-center rounded-lg border border-line bg-surface [&::-webkit-details-marker]:hidden"
         aria-label="Open menu"
       >
         <Icon name="menu" class="group-open:hidden" />
@@ -47,7 +47,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </summary>
       <nav
         aria-label="Mobile"
-        class="absolute inset-x-0 top-[72px] border-b border-line bg-page px-6 pt-2 pb-6 shadow-lg"
+        class="absolute inset-x-0 top-[72px] border-b border-line bg-paper px-6 pt-2 pb-6 shadow-lg"
       >
         <ul class="flex flex-col">
           {nav.map((item) => (
@@ -56,7 +56,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 class:list={[
-                  'block border-b border-line-soft py-4 text-lg no-underline',
+                  'block border-b border-line py-4 text-lg no-underline',
                   isActive(item.href) ? 'font-semibold text-brand' : 'font-medium text-ink',
                 ]}
               >
