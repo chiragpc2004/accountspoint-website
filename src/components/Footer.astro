@@ -1,5 +1,7 @@
 ---
 // footer.closing: close-type (row 1), then footer-visit (row 2): where the office is, set large.
+import { getImage } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
 import { company } from '../data/company';
 
 interface Props {
@@ -7,71 +9,97 @@ interface Props {
 }
 const { base = '' } = Astro.props;
 const at = (id: string) => `${base}#${id}`;
+const logoImg = await getImage({ src: logo, width: 292 });
 const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
   `14th Main Road, ${company.address.locality}, ${company.address.city}`,
 )}`;
 ---
 
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Book a free call</h2>
-        <p class="t-small muted">We reply {company.replyPromise}, from India or Australia.</p>
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Book a free call</h2>
+          <p class="t-lead">We reply {company.replyPromise}, from India or Australia.</p>
+        </div>
+        <a class="btn btn--primary" href={at('consult')}>
+          Book a free call
+          <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+            <path class="m-arrow__stem" d="M1 6h8"></path>
+            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+          </svg>
+        </a>
       </div>
-      <a class="btn btn--primary btn--xl" href={at('consult')}>
-        Book a free call
-        <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-          <path class="m-arrow__stem" d="M1 6h8"></path>
-          <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
-        </svg>
-      </a>
+      <p class="close__word" aria-hidden="true">
+        Accounts Point
+      </p>
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-4">
-          <address class="footer__address">
-            14th Main Road,
-            <br />
-            {company.address.locality}
-          </address>
-          <p class="t-small muted">Bengaluru, near Shankar Mutt Road.</p>
-          <p>
-            <a class="link" href={area}>
-              Get directions
-            </a>
-          </p>
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href={base ? '/' : '#top'}>
+            <img
+              class="brand-logo"
+              src={logoImg.src}
+              width="146"
+              height="48"
+              alt="Accounts Point"
+            />
+          </a>
+          <p class="footer__lede">Bookkeeping, payroll and tax from Bengaluru.</p>
         </div>
-        <div class="span-6 start-7 stack-4">
-          <h3>Call or write</h3>
+        <div class="span-2 footer__col">
+          <h3>Services</h3>
           <ul>
-            {company.phones.map((p) => (
-              <li>
-                <span class="muted">{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a>
-              </li>
-            ))}
+            <li>
+              <a href={at('services')}>Bookkeeping</a>
+            </li>
+            <li>
+              <a href={at('services')}>Payroll</a>
+            </li>
+            <li>
+              <a href={at('services')}>Tax returns</a>
+            </li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Company</h3>
+          <ul>
+            <li>
+              <a href={at('how')}>How it works</a>
+            </li>
+            <li>
+              <a href={at('team')}>Team</a>
+            </li>
+            <li>
+              <a href={at('questions')}>Questions</a>
+            </li>
+          </ul>
+        </div>
+        <div class="span-4 footer__col">
+          <h3>Contact</h3>
+          <ul>
             <li>
               <a href={`mailto:${company.email}`}>{company.email}</a>
+            </li>
+            <li>14th Main Road, {company.address.locality}</li>
+            <li>
+              <a href={area}>Get directions</a>
             </li>
           </ul>
         </div>
       </div>
-      <nav class="footer__nav" aria-label="Footer">
-        <a href={at('services')}>Services</a>
-        <a href={at('how')}>How it works</a>
-        <a href={at('team')}>Team</a>
-        <a href={at('questions')}>Questions</a>
-        <a href={at('consult')}>Contact</a>
+      <div class="footer__legal">
+        <span class="legal-links">
+          <span>&copy; 2026 {company.name}</span>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </span>
         <span class="social-links">
           <a href={company.social.linkedin}>LinkedIn</a>
           <a href={company.social.instagram}>Instagram</a>
           <a href={company.social.facebook}>Facebook</a>
-        </span>
-      </nav>
-      <div class="footer__legal">
-        <span>
-          &copy; 2026 {company.name} &nbsp; <a href="/privacy">Privacy</a> &nbsp;{' '}
-          <a href="/terms">Terms</a>
         </span>
       </div>
     </div>
@@ -79,6 +107,27 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
 </footer>
 
 <style>
+  /* the name across the container, in the logo's own blue */
+  .close__word {
+    color: var(--brand-blue);
+    padding-block: 0.12em;
+    /* "Accounts Point" is longer than the kit's sample name: sized so it always fits the container */
+    font-size: min(13.2vw, 200px);
+  }
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--s-5);
+  }
+  @media (max-width: 639px) {
+    .close__word {
+      font-size: 12.4vw;
+    }
+    .legal-links > span:first-child {
+      flex-basis: 100%;
+    }
+  }
   .social-links {
     margin-left: auto;
     display: flex;
@@ -86,7 +135,12 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
     flex-wrap: wrap;
     gap: 0 var(--s-5);
   }
-  .footer__nav a {
+  .social-links a {
     flex-shrink: 0;
+  }
+  .brand-logo {
+    display: block;
+    height: 40px;
+    width: auto;
   }
 </style>
