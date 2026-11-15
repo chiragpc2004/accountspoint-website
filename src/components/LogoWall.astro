@@ -8,6 +8,7 @@ interface Props {
   height?: number;
 }
 const { logos, height = 44 } = Astro.props;
+const maxH = height > 44 ? 'max-h-14' : 'max-h-11';
 ---
 
 <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -17,7 +18,7 @@ const { logos, height = 44 } = Astro.props;
         src={l.src}
         alt={l.name}
         height={Math.min(height, l.src.height)}
-        class="max-h-11 w-auto max-w-full object-contain"
+        class={`${maxH} w-auto max-w-full object-contain`}
         densities={[1, 2]}
       />
     </li>
