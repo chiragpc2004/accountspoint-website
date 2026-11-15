@@ -18,8 +18,8 @@ const { eyebrow, title, muted, dark = false, center = false, as: Tag = 'h2' } = 
 >
   <p class:list={['eyebrow', dark && 'text-on-night-muted before:bg-saffron']}>{eyebrow}</p>
   <Tag class:list={['heading-section', dark && 'text-on-night']}>
-    {title}
-    {muted && <span class:list={[dark ? 'text-on-night-muted' : 'text-ink-muted']}> {muted}</span>}
+    {title}{' '}
+    {muted && <span class:list={[dark ? 'text-on-night-muted' : 'text-ink-muted']}>{muted}</span>}
   </Tag>
   <slot />
 </div>
