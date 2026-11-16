@@ -44,6 +44,41 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     body > footer {
       scroll-snap-align: start;
     }
+    /* equal space above and below: every section pads the same under the nav bar as at its foot,
+       and content shorter than the screen sits in the middle of the room the bar leaves */
+    html:root {
+      --padb: calc(var(--padt) - var(--nav));
+      --hpadb: var(--hgap);
+    }
+    main > section:not(.hero) > .wrap:not(.grid) {
+      justify-content: center;
+    }
+    main > section:not(.hero) > .wrap.grid {
+      align-content: center;
+    }
+    /* on a wide but short screen a section grows with its content, as it already does on tablets,
+       so the content never runs under the bar or over the next section */
+    @media (min-width: 1280px) {
+      main > section:not(.hero, [data-moment]) {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: calc(var(--h, 1) * 100svh);
+      }
+      main > section:not(.hero, [data-moment]) > .wrap {
+        flex: 1 0 auto;
+        height: auto;
+        min-height: 0;
+      }
+    }
+    /* How it works: while it is pinned its screen stays one screen tall (it must not stretch to the
+       section's two); stacked, its rows sit in the middle like every other section */
+    #how.is-live > .mo-pc__grid {
+      flex: none;
+    }
+    #how:not(.is-live) > .mo-pc__grid {
+      align-content: center;
+    }
     /* the hero: navy with one soft glow, a serif headline on span-7, the client quote and three
        figures on span-4 start-9. The software logos live in the services section only. */
     .hero--navy {
@@ -533,6 +568,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     @media (max-width: 639px) {
       #how .mo-pc__visual {
         padding: 52px 0;
+        min-height: 0;
       }
     }
     /* the partners: initials stand in for portraits until the client sends them */
@@ -563,9 +599,18 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     }
     .proof {
       display: grid;
-      gap: var(--s-8);
+      /* the gaps ease on a shorter screen so the section still fits one */
+      gap: clamp(var(--s-7), 6.4svh, var(--s-8));
       align-content: center;
       height: 100%;
+    }
+    @media (min-width: 1024px) {
+      #questions .faq > .faq__item {
+        padding-block: clamp(var(--s-4), 2.4svh, var(--s-5));
+      }
+      #questions .faq > .faq__item:first-child {
+        padding-top: 0;
+      }
     }
     .proof .quote {
       display: grid;
