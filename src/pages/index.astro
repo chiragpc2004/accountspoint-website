@@ -636,4 +636,33 @@ const p = company.pricing;
   </main>
 
   <Footer />
+
+  <!--
+    The live word in the hero. The kit holds it on its first word on service pages (site-kind other);
+    the client wants it to cycle, so it turns here every 2.4 s, using the spans layout.js builds.
+    It holds still under reduced motion, and pauses while the hero is off screen or the tab is hidden.
+  -->
+  <script slot="end" is:inline type="module">
+    const slot = document.querySelector('.hero--word .ly-word');
+    const spans = slot ? [...slot.children] : [];
+    if (spans.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let at = 0;
+      let inView = true;
+      new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(slot);
+      setInterval(() => {
+        if (!inView || document.hidden) return;
+        const cur = at;
+        const next = (at + 1) % spans.length;
+        spans[cur].className = 'is-out';
+        spans[next].className = '';
+        at = next;
+        setTimeout(() => {
+          spans[cur].style.transition = 'none';
+          spans[cur].className = 'is-next';
+          void spans[cur].offsetWidth;
+          spans[cur].style.transition = '';
+        }, 620);
+      }, 2400);
+    }
+  </script>
 </Page>
