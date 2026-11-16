@@ -15,12 +15,11 @@ import { toolLogos, clientLogos } from '../data/logos';
 
 const lead = testimonials[0];
 const quotes = testimonials.slice(1, 4);
-const p = company.pricing;
 ---
 
 <Page
   title="Accounts Point: outsourced bookkeeping, payroll and tax from Bengaluru"
-  description={`Bookkeeping from ${p.currency}${p.bookkeepingFrom} an hour, payroll, BAS and tax returns for ${company.stats.clients} clients in ${company.stats.countries} countries, in Xero, QuickBooks, MYOB and seven more.`}
+  description={`Outsourced bookkeeping, payroll, BAS and tax returns from Bengaluru for ${company.stats.clients} clients in ${company.stats.countries} countries, in Xero, QuickBooks, MYOB and seven more.`}
   moments={['pinned-chapters', 'word-highlight']}
 >
   <style slot="head" is:inline>
@@ -270,8 +269,8 @@ const p = company.pricing;
             </div>
             <dl class="hero__facts hero__facts--col span-6 start-7">
               <div>
-                <dt>Bookkeeping</dt>
-                <dd>{`from ${p.currency}${p.bookkeepingFrom} an hour`}</dd>
+                <dt>Experience</dt>
+                <dd>{`${company.stats.years} years`}</dd>
               </div>
               <div>
                 <dt>Clients</dt>
@@ -304,7 +303,6 @@ const p = company.pricing;
                   {s.name}
                   <small>{s.line}</small>
                 </span>
-                <span class="rows__value">{s.value}</span>
               </li>
             ))}
           </ul>
@@ -519,18 +517,21 @@ const p = company.pricing;
       <div class="wrap grid grid--top">
         <div class="span-5 stack-4">
           <h2 id="questions-h">Questions before you hand over</h2>
-          <p class="muted">Anything else, ask on the free call.</p>
-          <p>
-            <a class="link" href="#consult">
-              Ask a question
-            </a>
-          </p>
+          <p class="muted">Anything else, ask us in the form below.</p>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item">
-            <h3>What does bookkeeping cost?</h3>
+            <h3>How does the work start?</h3>
             <p>
-              {`Bookkeeping from ${p.currency}${p.bookkeepingFrom} an hour, tax returns from ${p.currency}${p.taxReturnsFrom} an hour.`}
+              Tell us about your books in the form below. We reply within one working day to set up
+              a free call.
+            </p>
+          </div>
+          <div class="faq__item">
+            <h3>Which services can we hand over?</h3>
+            <p>
+              Bookkeeping, bank reconciliations, month and year-end close, payables and receivables,
+              payroll and superannuation, BAS and GST, and income tax returns. One, or all seven.
             </p>
           </div>
           <div class="faq__item">
@@ -556,8 +557,8 @@ const p = company.pricing;
     <section class="section" id="consult" aria-labelledby="consult-h">
       <div class="wrap grid grid--top">
         <div class="span-5 stack-5">
-          <h2 id="consult-h">Book a free call</h2>
-          <p class="t-lead">Tell us what you need. We reply {company.replyPromise}.</p>
+          <h2 id="consult-h">Tell us about your books</h2>
+          <p class="t-lead">The call is free. We reply {company.replyPromise}.</p>
           <div class="reach">
             {company.phones.map((ph) => (
               <p>
@@ -652,6 +653,14 @@ const p = company.pricing;
     the client wants it to cycle, so it turns here every 2.4 s, using the spans layout.js builds.
     It holds still under reduced motion, and pauses while the hero is off screen or the tab is hidden.
   -->
+  <!-- Every "Book a free call" link lands with the cursor in the form's first field. -->
+  <script slot="end" is:inline type="module">
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href$="#consult"]');
+      if (!a) return;
+      setTimeout(() => document.getElementById('f-name')?.focus({ preventScroll: true }), 450);
+    });
+  </script>
   <script slot="end" is:inline type="module">
     const slot = document.querySelector('.hero--word .ly-word');
     const spans = slot ? [...slot.children] : [];
