@@ -87,31 +87,21 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
 </footer>
 
 <style>
-  /* as tall as its content, with the same space above the name as under the legal row; when it is
-     taller than the screen it stops under the nav bar */
+  /* the footer keeps its own foot padding (the page's sections pad less at their foot) */
   footer.closing {
-    height: auto;
-    min-height: 0;
-    padding-top: var(--padb);
-    border-top: 1px solid var(--line);
-    scroll-margin-top: var(--nav);
+    --padb: 72px;
+  }
+  @media (max-width: 639px) {
+    footer.closing {
+      --padb: 48px;
+    }
   }
   /* the name across the container, in the logo's own blue */
   .close__word {
     color: var(--brand-blue);
     padding-block: 0.12em;
-    /* the letters start about 0.15em below the top of their box: pull the box up by that much so
-       the space above the name matches the space under the legal row */
-    margin-top: -0.15em;
     /* "Accounts Point" is longer than the kit's sample name: sized so it always fits the container */
     font-size: min(calc((100vw - 2 * var(--gut, 80px)) / 6.8), 188px);
-  }
-  /* a phone: the last row's links are 44px tap targets, so their text ends about 14px above the
-     row's foot; the name starts that much lower to match */
-  @media (max-width: 639px) {
-    .close__word {
-      margin-top: 0.12em;
-    }
   }
   .legal-links {
     display: flex;
