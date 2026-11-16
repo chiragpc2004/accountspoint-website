@@ -24,8 +24,8 @@ const icon = (name: string) => iconFiles[`../assets/icons/${name}.svg`] ?? '';
 const [coreService, ...otherServices] = services;
 
 // the proof section leads with Yee Meng Kum David's quote
-// the headline plays through kinds of business the firm really looks after (its clients include a
-// vet clinic, a jeweller, a media studio, a sports club and consultancies), then rests on the reader's
+// kinds of business the firm really looks after, from its own clients (a vet clinic, a jeweller,
+// a media studio, a sports club and consultancies), named quietly under the hero's buttons
 const heroWho = ['vet clinics', 'jewellers', 'media studios', 'sports clubs', 'consultancies'];
 const lead = testimonials[1];
 const quotes = [testimonials[2], testimonials[3], testimonials[5]];
@@ -102,20 +102,13 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       display: block;
       white-space: nowrap;
     }
-    .hero__who {
-      display: inline-block;
-      transition:
-        opacity 0.32s ease,
-        transform 0.32s ease;
-    }
-    .hero__who.is-out {
-      opacity: 0;
-      transform: translateY(0.18em);
-    }
-    .hero__who.is-in {
-      opacity: 0;
-      transform: translateY(-0.18em);
-      transition: none;
+    /* a quiet line under the buttons: the kinds of business the firm looks after */
+    .hero--navy .hero__who {
+      margin-top: var(--s-5);
+      max-width: 34em;
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgb(255 255 255 / 0.55);
     }
     .hero--navy h1 em {
       font-style: italic;
@@ -393,6 +386,17 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     }
     /* a phone: the map as a strip under the buttons, then the figures on glass */
     @media (max-width: 639px) {
+      .hero--navy .hero__lead {
+        margin-top: var(--s-5);
+        font-size: 18px;
+      }
+      .hero--navy .btn-row {
+        margin-top: var(--s-5);
+      }
+      .hero--navy .hero__who {
+        margin-top: var(--s-4);
+        font-size: 13px;
+      }
       .hero--navy h1 {
         font-size: min(40px, 10.8vw);
       }
@@ -930,7 +934,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         <div class="hero-text grid">
           <div class="hero__text span-6">
             <!-- prettier-ignore -->
-            <h1 id="hero-h"><a class="hero__word" href="#services" data-flash="Bookkeeping">Bookkeeping</a>, <a class="hero__word" href="#services" data-flash="Payroll and superannuation">payroll</a> and <a class="hero__word" href="#services" data-flash="BAS and GST|Income tax returns">tax</a> <span class="hero__for">for <span class="sr-only">your business.</span><em class="hero__who" aria-hidden="true" data-who={heroWho.join('|')}>your business.</em></span></h1>
+            <h1 id="hero-h"><a class="hero__word" href="#services" data-flash="Bookkeeping">Bookkeeping</a>, <a class="hero__word" href="#services" data-flash="Payroll and superannuation">payroll</a> and <a class="hero__word" href="#services" data-flash="BAS and GST|Income tax returns">tax</a> <span class="hero__for">for <em>your business.</em></span></h1>
             <p class="hero__lead">
               An accounts team in Bengaluru that works in the software you already use and replies
               within one working day.
@@ -947,6 +951,9 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
                 See the services
               </a>
             </div>
+            <p class="hero__who">
+              Looking after {heroWho.slice(0, -1).join(', ')} and {heroWho.at(-1)}, among others.
+            </p>
           </div>
           <div class="hero__side span-6 start-7">
             <HeroMap />
@@ -1379,40 +1386,20 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // the headline's service words: once Services is in view, their cards light up for a moment
-    document.querySelectorAll('.hero__word').forEach((word) => {
-      word.addEventListener('click', () => {
-        const names = word.dataset.flash.split('|');
-        const cards = [...document.querySelectorAll('.svc-card[data-service]')].filter((c) =>
-          names.includes(c.dataset.service),
-        );
-        setTimeout(() => {
-          cards.forEach((c) => c.classList.add('is-flash'));
-          setTimeout(() => cards.forEach((c) => c.classList.remove('is-flash')), 1600);
-        }, 600);
-      });
+    // the headline's service words: once Services is in view, their cards light up for a moment.
+    // One listener on the page, because the hero's entrance briefly swaps the headline for a copy
+    document.addEventListener('click', (e) => {
+      const word = e.target.closest('.hero__word');
+      if (!word) return;
+      const names = word.dataset.flash.split('|');
+      const cards = [...document.querySelectorAll('.svc-card[data-service]')].filter((c) =>
+        names.includes(c.dataset.service),
+      );
+      setTimeout(() => {
+        cards.forEach((c) => c.classList.add('is-flash'));
+        setTimeout(() => cards.forEach((c) => c.classList.remove('is-flash')), 1600);
+      }, 600);
     });
-
-    // the headline plays once through the kinds of business, then rests on "your business."
-    const who = document.querySelector('.hero__who');
-    if (who && !still) {
-      const words = [...who.dataset.who.split('|'), who.textContent];
-      who.textContent = words[0];
-      let n = 0;
-      const next = () => {
-        n += 1;
-        if (n >= words.length) return;
-        who.classList.add('is-out');
-        setTimeout(() => {
-          who.textContent = words[n];
-          who.classList.replace('is-out', 'is-in');
-          void who.offsetWidth;
-          who.classList.remove('is-in');
-          setTimeout(next, n === words.length - 1 ? 0 : 1200);
-        }, 320);
-      };
-      setTimeout(next, 1700);
-    }
 
     // the figures count up once, after the hero has risen in
     document.querySelectorAll('.hero [data-count]').forEach((el) => {
