@@ -106,6 +106,13 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
     /* "Accounts Point" is longer than the kit's sample name: sized so it always fits the container */
     font-size: min(calc((100vw - 2 * var(--gut, 80px)) / 6.8), 188px);
   }
+  /* a phone: the last row's links are 44px tap targets, so their text ends about 14px above the
+     row's foot; the name starts that much lower to match */
+  @media (max-width: 639px) {
+    .close__word {
+      margin-top: 0.12em;
+    }
+  }
   .legal-links {
     display: flex;
     flex-wrap: wrap;
