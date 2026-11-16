@@ -33,83 +33,130 @@ const quotes = testimonials.slice(1, 4);
     body > footer {
       scroll-snap-align: start;
     }
-    /* the hero: words on span-5, two drawn pages of the work on span-6 start-7, a strip at the foot */
-    .hero--split h1 {
-      max-width: 11ch;
-      font-size: clamp(44px, 5.8vw, 84px);
-      line-height: 1;
+    /* the hero: navy, a serif headline on span-7, three figures on span-4 start-9, software on white
+       chips in a strip at the foot */
+    .hero--navy {
+      background:
+        radial-gradient(900px 520px at 85% 15%, rgb(29 146 196 / 0.22), transparent 60%),
+        linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 100% 80px,
+        var(--bg);
     }
-    .hero__work .sheet {
-      position: absolute;
-      width: min(400px, 66%);
-      border: 1px solid #dfe6ec;
+    .hero--navy .hero-text {
+      align-items: center;
+      height: 100%;
     }
-    .hero__work .sheet--back {
-      top: 11%;
-      left: 8%;
+    .hero__eyebrow {
+      font: 500 13px/1 var(--font-text);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7fc4e3;
     }
-    .hero__work .sheet--front {
-      right: 8%;
-      bottom: 11%;
+    .hero--navy h1 {
+      margin-top: var(--s-5);
+      font: 400 clamp(44px, 5.4vw, 80px) / 1.04 var(--font-display);
+      letter-spacing: -0.015em;
+      max-width: 15em;
     }
-    .hero__work .tick {
-      color: #145f86;
+    .hero--navy h1 em {
+      font-style: italic;
+      color: #9fd6ee;
     }
-    @media (max-width: 639px) {
-      .hero__work {
-        display: grid;
-        place-items: center;
-        padding: var(--s-5);
-      }
-      .hero__work .sheet--back {
-        display: none;
-      }
-      .hero__work .sheet--front {
-        position: static;
-        width: min(400px, 100%);
-      }
+    .hero--navy .hero__lead {
+      margin-top: var(--s-6);
+      max-width: 34em;
+      font-size: 20px;
+      line-height: 1.55;
+      color: rgb(255 255 255 / 0.78);
     }
-    .hero__facts-line {
-      display: none;
-      color: var(--muted);
-      font-size: var(--t-small);
+    .hero--navy .btn-row {
+      margin-top: var(--s-7);
+    }
+    .btn--outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgb(255 255 255 / 0.32);
+    }
+    .btn--outline:hover {
+      border-color: rgb(255 255 255 / 0.6);
+    }
+    .hero__figures {
+      display: grid;
+      margin: 0;
+    }
+    .hero__figures > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--s-4);
+      padding: var(--s-5) 0;
+      border-top: 1px solid rgb(255 255 255 / 0.14);
+    }
+    .hero__figures > div:last-child {
+      border-bottom: 1px solid rgb(255 255 255 / 0.14);
+    }
+    .hero__figures dt {
+      font-size: 15px;
+      color: rgb(255 255 255 / 0.65);
+    }
+    .hero__figures dd {
+      margin: 0;
+      font: 400 56px/1 var(--font-display);
+      letter-spacing: -0.01em;
     }
     .hero-strip {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--s-3) var(--s-6);
-      padding-top: var(--s-5);
-      border-top: 1px solid var(--line);
-    }
-    .hero-strip__facts {
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .hero-strip__tools > span {
-      white-space: nowrap;
-    }
-    .hero-strip__tools {
-      display: flex;
       align-items: center;
       gap: var(--s-5);
-      font-size: var(--t-small);
+      padding-top: var(--s-5);
+      border-top: 1px solid rgb(255 255 255 / 0.1);
+    }
+    .hero-strip__label {
+      font-size: 13px;
+      color: rgb(255 255 255 / 0.6);
+      white-space: nowrap;
     }
     .hero-strip__logos {
       display: flex;
-      align-items: center;
-      gap: var(--s-5);
+      flex-wrap: wrap;
+      gap: var(--s-3);
     }
-    .hero-strip__tools img {
-      height: 28px;
+    .chip-logo {
+      display: grid;
+      place-items: center;
+      width: 116px;
+      height: 52px;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .chip-logo img {
+      max-height: 28px;
+      max-width: 84px;
       width: auto;
-      max-width: 96px;
-      object-fit: contain;
+      height: auto;
+    }
+    @media (max-width: 1023px) {
+      .hero__figures dd {
+        font-size: 40px;
+      }
     }
     @media (max-width: 639px) {
-      .hero__facts-line {
-        display: block;
+      .hero__figures {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--s-4);
+        margin-top: var(--s-7);
+      }
+      .hero__figures > div {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: var(--s-1);
+        padding: var(--s-4) 0 0;
+        border-bottom: 0 !important;
+      }
+      .hero__figures dt {
+        font-size: 13px;
+      }
+      .hero__figures dd {
+        font-size: 32px;
       }
     }
     /* the software we work in: each real logo on its own white tile, full colour */
@@ -223,10 +270,6 @@ const quotes = testimonials.slice(1, 4);
     .team .tile .t-card {
       font-weight: 500;
     }
-    .hero--word .ly-word {
-      padding-top: 0.3em;
-      margin-top: -0.3em;
-    }
     /* the clients whose books we keep, small and in their own colours */
     .clients {
       display: flex;
@@ -313,22 +356,17 @@ const quotes = testimonials.slice(1, 4);
   <Nav />
 
   <main id="top">
-    <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <section class="hero hero--navy ground-inverse" data-enter aria-labelledby="hero-h">
       <div class="wrap">
-        <div class="hero-text grid hero__grid">
-          <div class="hero__text span-5">
-            <p class="hero__kicker">
-              <span class="dot" aria-hidden="true"></span>Outsourced accounting from Bengaluru
-            </p>
+        <div class="hero-text grid">
+          <div class="hero__text span-7">
+            <p class="hero__eyebrow">Outsourced accounting · Bengaluru</p>
             <h1 id="hero-h">
-              Bookkeeping for{' '}
-              <span class="ly-word" data-ly-word='["agencies.","clubs.","shops."]'>
-                clinics.
-              </span>
+              Bookkeeping, payroll and tax, <em>handled.</em>
             </h1>
             <p class="hero__lead">
-              We keep the books, run payroll and file tax returns for {company.stats.clients}{' '}
-              clients in seven countries, in the software you already use.
+              Accountants who keep your books, run payroll and file your returns, in the software
+              you already use.
             </p>
             <div class="btn-row">
               <a class="btn btn--primary" href="#consult">
@@ -338,71 +376,34 @@ const quotes = testimonials.slice(1, 4);
                   <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
                 </svg>
               </a>
-              <a class="btn btn--secondary" href="#services">
+              <a class="btn btn--outline" href="#services">
                 See the services
               </a>
             </div>
-            <p class="hero__facts-line">
-              {`${company.stats.years} years · ${company.stats.clients} clients · ${company.stats.countries} countries`}
-            </p>
           </div>
-          <div
-            class="hero__media hero__work span-6 start-7"
-            role="img"
-            aria-label="Two example pages of the work: an April payroll run, paid, and an April month-end close with the bank reconciled, bills and invoices posted and reports sent"
-          >
-            <div class="sheet sheet--back" aria-hidden="true">
-              <div class="sheet__head">
-                <b>Payroll run</b>
-                <span class="chip">Paid</span>
-              </div>
-              <p class="sheet__sub">April</p>
-              <div class="sheet__ln">
-                <span>Employees</span>
-                <b>14</b>
-              </div>
-              <div class="sheet__ln">
-                <span>Payslips sent</span>
-                <b>14</b>
-              </div>
-              <div class="sheet__ln">
-                <span>Super lodged</span>
-                <b>Yes</b>
-              </div>
+          <dl class="hero__figures span-4 start-9">
+            <div>
+              <dt>Years in practice</dt>
+              <dd>{company.stats.years}</dd>
             </div>
-            <div class="sheet sheet--front" aria-hidden="true">
-              <div class="sheet__head">
-                <b>Month-end close</b>
-                <span class="chip">Closed</span>
-              </div>
-              <p class="sheet__sub">April</p>
-              <div class="sheet__ln">
-                <span>Bank reconciled</span>
-                <b class="tick">Done</b>
-              </div>
-              <div class="sheet__ln">
-                <span>Bills and invoices posted</span>
-                <b class="tick">Done</b>
-              </div>
-              <div class="sheet__ln">
-                <span>Reports sent</span>
-                <b class="tick">Done</b>
-              </div>
+            <div>
+              <dt>Clients</dt>
+              <dd>{company.stats.clients}</dd>
             </div>
-          </div>
+            <div>
+              <dt>Countries served</dt>
+              <dd>{company.stats.countries}</dd>
+            </div>
+          </dl>
         </div>
         <div class="hero-strip">
-          <p class="hero-strip__facts">
-            {`${company.stats.years} years · ${company.stats.clients} clients · ${company.stats.countries} countries`}
-          </p>
-          <div class="hero-strip__tools">
-            <span class="muted">Works in</span>
-            <div class="hero-strip__logos" role="group" aria-label="Accounting software we work in">
-              {toolLogos.slice(0, 5).map((l) => (
+          <span class="hero-strip__label">Works in</span>
+          <div class="hero-strip__logos" role="group" aria-label="Accounting software we work in">
+            {toolLogos.slice(0, 7).map((l) => (
+              <span class="chip-logo">
                 <img src={l.src.src} width={l.src.width} height={l.src.height} alt={l.name} />
-              ))}
-            </div>
-            <span class="muted">and five more</span>
+              </span>
+            ))}
           </div>
         </div>
       </div>
@@ -766,11 +767,6 @@ const quotes = testimonials.slice(1, 4);
 
   <Footer />
 
-  <!--
-    The live word in the hero. The kit holds it on its first word on service pages (site-kind other);
-    the client wants it to cycle, so it turns here every 2.4 s, using the spans layout.js builds.
-    It holds still under reduced motion, and pauses while the hero is off screen or the tab is hidden.
-  -->
   <!-- Every "Book a free call" link lands with the cursor in the form's first field. -->
   <script slot="end" is:inline type="module">
     document.addEventListener('click', (e) => {
@@ -778,28 +774,5 @@ const quotes = testimonials.slice(1, 4);
       if (!a) return;
       setTimeout(() => document.getElementById('f-name')?.focus({ preventScroll: true }), 450);
     });
-  </script>
-  <script slot="end" is:inline type="module">
-    const slot = document.querySelector('.hero .ly-word');
-    const spans = slot ? [...slot.children] : [];
-    if (spans.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let at = 0;
-      let inView = true;
-      new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(slot);
-      setInterval(() => {
-        if (!inView || document.hidden) return;
-        const cur = at;
-        const next = (at + 1) % spans.length;
-        spans[cur].className = 'is-out';
-        spans[next].className = '';
-        at = next;
-        setTimeout(() => {
-          spans[cur].style.transition = 'none';
-          spans[cur].className = 'is-next';
-          void spans[cur].offsetWidth;
-          spans[cur].style.transition = '';
-        }, 620);
-      }, 2400);
-    }
   </script>
 </Page>

@@ -92,7 +92,7 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
     color: var(--brand-blue);
     padding-block: 0.12em;
     /* "Accounts Point" is longer than the kit's sample name: sized so it always fits the container */
-    font-size: min(13.2vw, 200px);
+    font-size: min(calc((100vw - 2 * var(--gut, 80px)) / 6.8), 188px);
   }
   .legal-links {
     display: flex;
@@ -101,9 +101,6 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
     gap: 0 var(--s-5);
   }
   @media (max-width: 639px) {
-    .close__word {
-      font-size: 12.4vw;
-    }
     .legal-links > span:first-child {
       flex-basis: 100%;
     }
