@@ -1,0 +1,88 @@
+---
+// The hero's world map: land in fine dots (scripts/world-dots.mjs), Bengaluru as home, and an arc
+// out to each country the firm has clients in. Pins and names are HTML over the dots, placed in
+// percent, so they stay crisp at every size.
+import map from '../data/world-dots.json';
+import { company } from '../data/company';
+
+const home = { name: 'Bengaluru, India', lon: 77.6, lat: 13 };
+
+// where each country's pin sits, and which side its name goes so no two names meet
+// (wide: the side from 1280, where the card sits beside New Zealand rather than under the map)
+const places: Record<
+  string,
+  { lon: number; lat: number; side: 'left' | 'right' | 'below'; wide?: 'below' }
+> = {
+  'United States': { lon: -98, lat: 39, side: 'right' },
+  'United Kingdom': { lon: -2, lat: 53.5, side: 'right' },
+  UAE: { lon: 54.4, lat: 24.4, side: 'left' },
+  Singapore: { lon: 103.8, lat: 1.35, side: 'right' },
+  Australia: { lon: 134, lat: -25, side: 'right' },
+  'New Zealand': { lon: 174.8, lat: -41.3, side: 'left', wide: 'below' },
+};
+
+const toX = (lon: number) => (lon - map.west) / map.pitch;
+const toY = (lat: number) => (map.north - lat) / map.pitch;
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+
+const hx = toX(home.lon);
+const hy = toY(home.lat);
+
+const pins = company.countries
+  .filter((c) => c in places)
+  .map((name, i) => {
+    const p = places[name];
+    const x = toX(p.lon);
+    const y = toY(p.lat);
+    // a gentle arc that lifts in proportion to the distance it covers
+    const mx = (hx + x) / 2;
+    const dist = Math.hypot(x - hx, y - hy);
+    const my = Math.max(1, (hy + y) / 2 - dist * 0.32);
+    return {
+      name,
+      side: p.side,
+      wide: p.wide,
+      x,
+      y,
+      i,
+      arc: `M${hx.toFixed(1)} ${hy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`,
+    };
+  });
+
+const label = `A map of the countries Accounts Point has clients in: ${company.countries.join(', ')}. The team works from Bengaluru.`;
+---
+
+<div class="hero-map" id="hero-map" role="img" aria-label={label}>
+  <svg
+    class="hero-map__svg"
+    viewBox={`0 0 ${map.cols} ${map.rows}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path class="hero-map__land" d={map.d}></path>
+    <g class="hero-map__arcs">
+      {pins.map((p) => (
+        <path d={p.arc} pathLength="1" style={`--i:${p.i}`} />
+      ))}
+    </g>
+  </svg>
+  <span
+    class="hero-map__pin hero-map__pin--home"
+    data-side="below"
+    style={`left:${pct(hx, map.cols)};top:${pct(hy, map.rows)}`}
+    aria-hidden="true"
+  >
+    <span class="hero-map__name">{home.name}</span>
+  </span>
+  {pins.map((p) => (
+    <span
+      class="hero-map__pin"
+      data-side={p.side}
+      data-wide={p.wide}
+      style={`left:${pct(p.x, map.cols)};top:${pct(p.y, map.rows)};--i:${p.i}`}
+      aria-hidden="true"
+    >
+      <span class="hero-map__name">{p.name}</span>
+    </span>
+  ))}
+</div>

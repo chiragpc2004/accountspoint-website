@@ -4,3 +4,4 @@ dist
 pnpm-lock.yaml
 public/assets
 .taste-skill
+src/data/world-dots.json
