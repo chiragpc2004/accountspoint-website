@@ -8,17 +8,13 @@ import { company } from '../data/company';
 const home = { name: 'Bengaluru, India', lon: 77.6, lat: 13 };
 
 // where each country's pin sits, and which side its name goes so no two names meet
-// (wide: the side from 1280, where the card sits beside New Zealand rather than under the map)
-const places: Record<
-  string,
-  { lon: number; lat: number; side: 'left' | 'right' | 'below'; wide?: 'below' }
-> = {
+const places: Record<string, { lon: number; lat: number; side: 'left' | 'right' | 'below' }> = {
   'United States': { lon: -98, lat: 39, side: 'right' },
   'United Kingdom': { lon: -2, lat: 53.5, side: 'right' },
   UAE: { lon: 54.4, lat: 24.4, side: 'left' },
   Singapore: { lon: 103.8, lat: 1.35, side: 'right' },
   Australia: { lon: 134, lat: -25, side: 'right' },
-  'New Zealand': { lon: 174.8, lat: -41.3, side: 'left', wide: 'below' },
+  'New Zealand': { lon: 174.8, lat: -41.3, side: 'left' },
 };
 
 const toX = (lon: number) => (lon - map.west) / map.pitch;
@@ -41,7 +37,6 @@ const pins = company.countries
     return {
       name,
       side: p.side,
-      wide: p.wide,
       x,
       y,
       i,
@@ -78,7 +73,6 @@ const label = `A map of the countries Accounts Point has clients in: ${company.c
     <span
       class="hero-map__pin"
       data-side={p.side}
-      data-wide={p.wide}
       style={`left:${pct(p.x, map.cols)};top:${pct(p.y, map.rows)};--i:${p.i}`}
       aria-hidden="true"
     >
