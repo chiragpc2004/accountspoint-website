@@ -1,6 +1,6 @@
 ---
-// nav-split: three words on the left, the logo on the centre line, the main action on the right.
-import { getImage } from 'astro:assets';
+// The bar: the client's logo on the left (52px tall, the largest copy they have: 198x71),
+// the four section links, then the main action on the right.
 import logo from '../assets/brand/logo.png';
 import { services } from '../data/company';
 
@@ -9,14 +9,16 @@ interface Props {
   base?: string;
 }
 const { base = '' } = Astro.props;
-const logoImg = await getImage({ src: logo, width: 292 });
 const at = (id: string) => `${base}#${id}`;
 ---
 
-<header class="nav nav--split">
+<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href={base ? '#main' : '#top'}>
       Skip to content
+    </a>
+    <a class="nav__logo" href={base ? '/' : '#top'}>
+      <img class="brand-logo" src={logo.src} width="198" height="71" alt="Accounts Point" />
     </a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
@@ -72,9 +74,6 @@ const at = (id: string) => `${base}#${id}`;
         </a>
       </div>
     </nav>
-    <a class="nav__logo" href={base ? '/' : '#top'}>
-      <img class="brand-logo" src={logoImg.src} width="146" height="48" alt="Accounts Point" />
-    </a>
     <div class="nav__actions">
       <a class="btn btn--primary" href={at('consult')}>
         Book a free call
@@ -92,3 +91,16 @@ const at = (id: string) => `${base}#${id}`;
     </button>
   </div>
 </header>
+
+<style>
+  .brand-logo {
+    display: block;
+    height: 52px;
+    width: auto;
+  }
+  @media (max-width: 639px) {
+    .brand-logo {
+      height: 40px;
+    }
+  }
+</style>

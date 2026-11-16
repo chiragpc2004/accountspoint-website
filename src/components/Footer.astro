@@ -1,7 +1,6 @@
 ---
 // The footer: the name across the page in the logo blue, then link columns and the legal row.
 // No call to action here: the booking form sits directly above it.
-import { getImage } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import { company } from '../data/company';
 
@@ -10,7 +9,6 @@ interface Props {
 }
 const { base = '' } = Astro.props;
 const at = (id: string) => `${base}#${id}`;
-const logoImg = await getImage({ src: logo, width: 292 });
 const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
   `14th Main Road, ${company.address.locality}, ${company.address.city}`,
 )}`;
@@ -27,13 +25,7 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href={base ? '/' : '#top'}>
-            <img
-              class="brand-logo"
-              src={logoImg.src}
-              width="146"
-              height="48"
-              alt="Accounts Point"
-            />
+            <img class="brand-logo" src={logo.src} width="198" height="71" alt="Accounts Point" />
           </a>
           <p class="footer__lede">Bookkeeping, payroll and tax from Bengaluru.</p>
         </div>
@@ -128,7 +120,7 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
   }
   .brand-logo {
     display: block;
-    height: 40px;
+    height: 48px;
     width: auto;
   }
 </style>
