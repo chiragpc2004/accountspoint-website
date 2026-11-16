@@ -24,6 +24,16 @@ const p = company.pricing;
   moments={['pinned-chapters', 'word-highlight']}
 >
   <style slot="head" is:inline>
+    /* scroll lock: each section settles flush with the top of the screen. A section taller than the
+       screen (How it works holds two screens; some sections on phones) scrolls freely inside itself
+       before the next one locks. */
+    html {
+      scroll-snap-type: y mandatory;
+    }
+    main > section,
+    body > footer {
+      scroll-snap-align: start;
+    }
     .brand-logo {
       display: block;
       height: 40px;
