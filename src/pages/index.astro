@@ -35,13 +35,11 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     body > footer {
       scroll-snap-align: start;
     }
-    /* the hero: navy, a serif headline on span-7, three figures on span-4 start-9, software on white
-       chips in a strip at the foot */
+    /* the hero: navy with one soft glow, a serif headline on span-7, the client quote and three
+       figures on span-4 start-9. The software logos live in the services section only. */
     .hero--navy {
       background:
-        radial-gradient(900px 520px at 85% 15%, rgb(20 108 152 / 0.28), transparent 60%),
-        linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 100% 80px,
-        var(--bg);
+        radial-gradient(900px 520px at 85% 15%, rgb(15 86 121 / 0.3), transparent 60%), var(--bg);
     }
     .hero--navy .hero-text {
       align-items: center;
@@ -51,7 +49,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       font: 500 13px/1 var(--font-text);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #5aa9cf;
+      color: #4f91b6;
     }
     .hero--navy h1 {
       margin-top: var(--s-5);
@@ -61,7 +59,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     }
     .hero--navy h1 em {
       font-style: italic;
-      color: #6fb6d9;
+      color: #5a9fc4;
     }
     .hero--navy .hero__lead {
       margin-top: var(--s-6);
@@ -101,9 +99,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--s-4);
-      margin: var(--s-5) 0 0;
-      padding-top: var(--s-5);
-      border-top: 1px solid rgb(255 255 255 / 0.14);
+      margin: var(--s-6) 0 0;
     }
     .hero__figures > div {
       display: flex;
@@ -119,37 +115,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       font: 400 36px/1 var(--font-display);
       letter-spacing: -0.01em;
     }
-    .hero-strip {
-      display: flex;
-      align-items: center;
-      gap: var(--s-5);
-      padding-top: var(--s-5);
-      border-top: 1px solid rgb(255 255 255 / 0.1);
-    }
-    .hero-strip__label {
-      font-size: 13px;
-      color: rgb(255 255 255 / 0.6);
-      white-space: nowrap;
-    }
-    .hero-strip__logos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--s-3);
-    }
-    .chip-logo {
-      display: grid;
-      place-items: center;
-      width: 116px;
-      height: 52px;
-      border-radius: 10px;
-      background: #fff;
-    }
-    .chip-logo img {
-      max-height: 28px;
-      max-width: 84px;
-      width: auto;
-      height: auto;
-    }
     @media (max-width: 1279px) {
       .hero__quote {
         padding: var(--s-5);
@@ -159,9 +124,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       }
       .hero__figures dd {
         font-size: 28px;
-      }
-      .chip-logo:nth-child(n + 6) {
-        display: none;
       }
     }
     @media (min-width: 1024px) and (max-width: 1279px) {
@@ -265,7 +227,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       font-size: 13px;
       font-weight: 500;
       background: #e1eef5;
-      color: #0f5c84;
+      color: #0a4a6b;
       white-space: nowrap;
     }
     .chip::before {
@@ -434,16 +396,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
                 <dd>{company.stats.countries}</dd>
               </div>
             </dl>
-          </div>
-        </div>
-        <div class="hero-strip">
-          <span class="hero-strip__label">Works in</span>
-          <div class="hero-strip__logos" role="group" aria-label="Accounting software we work in">
-            {toolLogos.slice(0, 7).map((l) => (
-              <span class="chip-logo">
-                <img src={l.src.src} width={l.src.width} height={l.src.height} alt={l.name} />
-              </span>
-            ))}
           </div>
         </div>
       </div>
