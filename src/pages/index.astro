@@ -13,8 +13,10 @@ import { company, services, team } from '../data/company';
 import { testimonials } from '../data/testimonials';
 import { toolLogos, clientLogos } from '../data/logos';
 
-const lead = testimonials[0];
-const quotes = testimonials.slice(1, 4);
+// Maja Antonic's quote sits in the hero; the proof section leads with Yee Meng Kum David's.
+const heroQuote = testimonials[0];
+const lead = testimonials[1];
+const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 ---
 
 <Page
@@ -37,7 +39,7 @@ const quotes = testimonials.slice(1, 4);
        chips in a strip at the foot */
     .hero--navy {
       background:
-        radial-gradient(900px 520px at 85% 15%, rgb(29 146 196 / 0.22), transparent 60%),
+        radial-gradient(900px 520px at 85% 15%, rgb(20 108 152 / 0.28), transparent 60%),
         linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 100% 80px,
         var(--bg);
     }
@@ -49,7 +51,7 @@ const quotes = testimonials.slice(1, 4);
       font: 500 13px/1 var(--font-text);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #7fc4e3;
+      color: #5aa9cf;
     }
     .hero--navy h1 {
       margin-top: var(--s-5);
@@ -59,7 +61,7 @@ const quotes = testimonials.slice(1, 4);
     }
     .hero--navy h1 em {
       font-style: italic;
-      color: #9fd6ee;
+      color: #6fb6d9;
     }
     .hero--navy .hero__lead {
       margin-top: var(--s-6);
@@ -79,28 +81,42 @@ const quotes = testimonials.slice(1, 4);
     .btn--outline:hover {
       border-color: rgb(255 255 255 / 0.6);
     }
+    .hero__quote {
+      margin: 0;
+      padding: var(--s-6);
+      border-radius: 16px;
+      background: rgb(255 255 255 / 0.06);
+      border: 1px solid rgb(255 255 255 / 0.12);
+    }
+    .hero__quote blockquote {
+      margin: 0;
+      font: 400 21px/1.45 var(--font-display);
+    }
+    .hero__quote figcaption {
+      margin-top: var(--s-4);
+      font-size: 14px;
+      color: rgb(255 255 255 / 0.65);
+    }
     .hero__figures {
       display: grid;
-      margin: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-4);
+      margin: var(--s-5) 0 0;
+      padding-top: var(--s-5);
+      border-top: 1px solid rgb(255 255 255 / 0.14);
     }
     .hero__figures > div {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--s-4);
-      padding: var(--s-5) 0;
-      border-top: 1px solid rgb(255 255 255 / 0.14);
-    }
-    .hero__figures > div:last-child {
-      border-bottom: 1px solid rgb(255 255 255 / 0.14);
+      flex-direction: column-reverse;
+      gap: var(--s-1);
     }
     .hero__figures dt {
-      font-size: 15px;
-      color: rgb(255 255 255 / 0.65);
+      font-size: 13px;
+      color: rgb(255 255 255 / 0.62);
     }
     .hero__figures dd {
       margin: 0;
-      font: 400 56px/1 var(--font-display);
+      font: 400 36px/1 var(--font-display);
       letter-spacing: -0.01em;
     }
     .hero-strip {
@@ -134,29 +150,45 @@ const quotes = testimonials.slice(1, 4);
       width: auto;
       height: auto;
     }
-    @media (max-width: 1023px) {
+    @media (max-width: 1279px) {
+      .hero__quote {
+        padding: var(--s-5);
+      }
+      .hero__quote blockquote {
+        font-size: 17px;
+      }
       .hero__figures dd {
-        font-size: 40px;
+        font-size: 28px;
+      }
+      .chip-logo:nth-child(n + 6) {
+        display: none;
+      }
+    }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .hero__text {
+        grid-column: span 7;
+      }
+      .hero__side {
+        grid-column: 8 / span 5;
+      }
+    }
+    @media (max-width: 1023px) {
+      .hero__side {
+        margin-top: var(--s-7);
       }
     }
     @media (max-width: 639px) {
+      .hero__quote {
+        display: none;
+      }
+      .hero__side {
+        margin-top: var(--s-6);
+      }
       .hero__figures {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--s-4);
-        margin-top: var(--s-7);
-      }
-      .hero__figures > div {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        gap: var(--s-1);
-        padding: var(--s-4) 0 0;
-        border-bottom: 0 !important;
-      }
-      .hero__figures dt {
-        font-size: 13px;
+        margin-top: 0;
       }
       .hero__figures dd {
-        font-size: 32px;
+        font-size: 30px;
       }
     }
     /* the software we work in: each real logo on its own white tile, full colour */
@@ -232,8 +264,8 @@ const quotes = testimonials.slice(1, 4);
       border-radius: 99px;
       font-size: 13px;
       font-weight: 500;
-      background: #e3f2f9;
-      color: #145f86;
+      background: #e1eef5;
+      color: #0f5c84;
       white-space: nowrap;
     }
     .chip::before {
@@ -381,20 +413,28 @@ const quotes = testimonials.slice(1, 4);
               </a>
             </div>
           </div>
-          <dl class="hero__figures span-4 start-9">
-            <div>
-              <dt>Years in practice</dt>
-              <dd>{company.stats.years}</dd>
-            </div>
-            <div>
-              <dt>Clients</dt>
-              <dd>{company.stats.clients}</dd>
-            </div>
-            <div>
-              <dt>Countries served</dt>
-              <dd>{company.stats.countries}</dd>
-            </div>
-          </dl>
+          <div class="hero__side span-4 start-9">
+            <figure class="hero__quote">
+              <blockquote>“{heroQuote.quote}”</blockquote>
+              <figcaption>
+                {heroQuote.name} · {heroQuote.org}
+              </figcaption>
+            </figure>
+            <dl class="hero__figures">
+              <div>
+                <dt>Years in practice</dt>
+                <dd>{company.stats.years}</dd>
+              </div>
+              <div>
+                <dt>Clients</dt>
+                <dd>{company.stats.clients}</dd>
+              </div>
+              <div>
+                <dt>Countries</dt>
+                <dd>{company.stats.countries}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
         <div class="hero-strip">
           <span class="hero-strip__label">Works in</span>
@@ -592,13 +632,12 @@ const quotes = testimonials.slice(1, 4);
         </h2>
         <figure class="quote" data-moment="word-highlight">
           <blockquote class="mo-wh__text">
-            We were very happy with Accounts Point’s responsiveness,{' '}
-            <strong>speed and accuracy</strong>. They are a pleasure to work with and come highly
-            recommended.
+            I am very pleased with Accounts Point. They are professional in their work and
+            <strong>very fast in responding</strong>. You can always catch hold of them online.
           </blockquote>
           <div class="person">
             <span class="avatar" aria-hidden="true">
-              MA
+              YD
             </span>
             <span>
               <span class="person__name">{lead.name}</span>
