@@ -46,27 +46,33 @@ export const company = {
 export const services = [
   {
     name: 'Bookkeeping',
+    icon: 'book-open',
     line: 'Sales, purchases and expenses recorded as they happen',
   },
   {
     name: 'Bank reconciliations',
+    icon: 'landmark',
     line: 'Every bank and card line matched to the ledger',
   },
   {
     name: 'Month and year-end close',
+    icon: 'calendar-check',
     line: 'Accruals, depreciation and a clean set of reports',
   },
   {
     name: 'Payables and receivables',
+    icon: 'receipt-text',
     line: 'Bills scheduled, invoices sent and chased',
   },
   {
     name: 'Payroll and superannuation',
+    icon: 'users',
     line: 'Pay runs, leave and super through clearing houses',
   },
-  { name: 'BAS and GST', line: 'Prepared and reconciled before lodgement' },
+  { name: 'BAS and GST', icon: 'badge-percent', line: 'Prepared and reconciled before lodgement' },
   {
     name: 'Income tax returns',
+    icon: 'file-check',
     line: 'Individuals, companies and trusts',
   },
 ] as const;

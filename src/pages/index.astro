@@ -13,6 +13,15 @@ import { company, services, team } from '../data/company';
 import { testimonials } from '../data/testimonials';
 import { toolLogos, clientLogos } from '../data/logos';
 
+// Lucide line icons (ISC licence), inlined so they take the card's colour.
+const iconFiles = import.meta.glob('../assets/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const icon = (name: string) => iconFiles[`../assets/icons/${name}.svg`] ?? '';
+const [coreService, ...otherServices] = services;
+
 // Maja Antonic's quote sits in the hero; the proof section leads with Yee Meng Kum David's.
 const heroQuote = testimonials[0];
 const lead = testimonials[1];
@@ -153,28 +162,305 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         font-size: 30px;
       }
     }
-    /* the software we work in: each real logo on its own white tile, full colour */
-    .tools {
+    /* services: Bookkeeping as the tall navy core card, six white cards beside it, the software
+       in a slow loop underneath. Each card opens the form with its service chosen. */
+    .svc__head {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: minmax(72px, 1fr);
-      gap: 12px;
-      padding: 32px;
-      border-radius: var(--r-lg);
-      background: var(--surface);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: end;
+      gap: var(--gutter);
+    }
+    .svc__head h2 {
+      grid-column: 1 / span 3;
+      max-width: 15em;
+    }
+    .svc__head p {
+      grid-column: 4;
+      font-size: 17px;
+    }
+    .svc__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--s-4) var(--gutter);
+      margin-top: var(--s-7);
+    }
+    .svc__rest {
+      grid-column: span 3;
+    }
+    .svc__cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-4) var(--gutter);
       height: 100%;
     }
-    .tools > li {
+    .svc-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 188px;
+      padding: var(--s-5);
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #e1e7ee;
+      color: var(--ink);
+      text-decoration: none;
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+    .svc-card__icon {
       display: grid;
       place-items: center;
-      border-radius: 10px;
-      background: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #e4ecf7;
+      color: var(--action);
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
     }
-    .tools img {
-      max-height: 40px;
-      max-width: 120px;
+    .svc-card__icon svg {
+      width: 22px;
+      height: 22px;
+    }
+    .svc-card__name {
+      padding-top: var(--s-5);
+      font: 500 18px/1.3 var(--font-text);
+    }
+    .svc-card__line {
+      margin-top: var(--s-1);
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .svc-card__go {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      color: #a3b3c2;
+      transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+    .svc-card__go svg {
+      width: 18px;
+      height: 18px;
+    }
+    .svc-card:hover,
+    .svc-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--action);
+      box-shadow: 0 18px 36px -20px rgb(11 29 54 / 0.35);
+    }
+    .svc-card:hover .svc-card__icon,
+    .svc-card:focus-visible .svc-card__icon {
+      background: var(--action);
+      color: #fff;
+    }
+    .svc-card:hover .svc-card__go,
+    .svc-card:focus-visible .svc-card__go {
+      color: var(--action);
+      transform: translate(2px, -2px);
+    }
+    .svc-card--core {
+      padding: var(--s-6);
+      border: 0;
+      color: #fff;
+      background:
+        radial-gradient(400px 260px at 100% 0, rgb(29 79 145 / 0.55), transparent 70%), #0b1d36;
+    }
+    .svc-card--core .svc-card__icon {
+      width: 52px;
+      height: 52px;
+      background: rgb(255 255 255 / 0.1);
+      color: #7ea6dd;
+    }
+    .svc-card--core .svc-card__icon svg {
+      width: 26px;
+      height: 26px;
+    }
+    .svc-card__label {
+      margin-top: auto;
+      font: 500 12px/1 var(--font-text);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6f97cf;
+    }
+    .svc-card--core .svc-card__name {
+      margin-top: var(--s-3);
+      padding-top: 0;
+      font: 400 36px/1.1 var(--font-display);
+      letter-spacing: -0.01em;
+    }
+    .svc-card--core .svc-card__line {
+      margin-top: var(--s-3);
+      font-size: 16px;
+      color: rgb(255 255 255 / 0.75);
+    }
+    .svc-card--core .svc-card__go {
+      color: rgb(255 255 255 / 0.45);
+    }
+    .svc-card--core:hover,
+    .svc-card--core:focus-visible {
+      box-shadow: 0 22px 44px -22px rgb(11 29 54 / 0.6);
+    }
+    .svc-card--core:hover .svc-card__icon,
+    .svc-card--core:focus-visible .svc-card__icon {
+      background: #fff;
+      color: var(--action);
+    }
+    .svc-card--core:hover .svc-card__go,
+    .svc-card--core:focus-visible .svc-card__go {
+      color: #fff;
+    }
+    /* the software, looping slowly; paused on hover or focus, still for reduced motion */
+    .tools-marquee {
+      display: flex;
+      align-items: center;
+      gap: var(--s-6);
+      margin-top: var(--s-7);
+      padding-top: var(--s-6);
+      border-top: 1px solid #e1e7ee;
+    }
+    .tools-marquee__label {
+      flex: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tools-marquee__viewport {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .tools-marquee__track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: tools-loop 40s linear infinite;
+    }
+    .tools-marquee:hover .tools-marquee__track,
+    .tools-marquee:focus-within .tools-marquee__track {
+      animation-play-state: paused;
+    }
+    @keyframes tools-loop {
+      to {
+        transform: translateX(calc(-50% - 7px));
+      }
+    }
+    .tool-chip {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 132px;
+      height: 56px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #e1e7ee;
+    }
+    .tool-chip img {
+      max-height: 28px;
+      max-width: 90px;
       width: auto;
       height: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tools-marquee__track {
+        animation: none;
+        flex-wrap: wrap;
+        width: auto;
+      }
+      .tools-marquee__track [aria-hidden='true'] {
+        display: none;
+      }
+      .tools-marquee__viewport {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+    /* 1024 to 1279: the core card runs full width above three columns */
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .svc__head h2 {
+        grid-column: 1 / span 2;
+      }
+      .svc__head p {
+        grid-column: 3 / span 2;
+      }
+      .svc__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .svc__rest {
+        grid-column: auto;
+      }
+      .svc-card--core .svc-card__label {
+        margin-top: var(--s-6);
+      }
+    }
+    @media (max-width: 1023px) {
+      .svc__head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--s-3);
+      }
+      .svc__grid {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: var(--s-6);
+      }
+      .svc__rest {
+        grid-column: auto;
+      }
+      .svc__cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .svc-card {
+        min-height: 0;
+      }
+      .svc-card--core .svc-card__label {
+        margin-top: var(--s-6);
+      }
+      .tools-marquee {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--s-4);
+        margin-top: var(--s-6);
+      }
+      .tools-marquee__viewport {
+        width: 100%;
+      }
+    }
+    @media (max-width: 639px) {
+      .svc__cards {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: var(--s-3);
+        margin-inline: calc(var(--gut, 24px) * -1);
+        padding: 4px var(--gut, 24px) 8px;
+        scroll-padding-inline: var(--gut, 24px);
+        scrollbar-width: none;
+      }
+      .svc__cards::-webkit-scrollbar {
+        display: none;
+      }
+      .svc__cards > li {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+      }
+      .svc-card--core {
+        padding: var(--s-5);
+      }
+      .svc-card--core .svc-card__name {
+        font-size: 30px;
+      }
+      .tool-chip {
+        width: 112px;
+        height: 48px;
+      }
     }
     /* the drawn pages of the handover: plain white sheets on the dark band */
     .sheet {
@@ -293,27 +579,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     .quotes blockquote {
       font: 400 var(--t-body)/1.5 var(--font-text);
     }
-    .rows__name small {
-      display: block;
-      font-weight: 400;
-      color: var(--muted);
-      font-size: var(--t-small);
-    }
-    @media (max-width: 639px) {
-      #services .rows__name small {
-        display: none;
-      }
-      .tools {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        grid-auto-rows: 56px;
-        gap: 8px;
-        padding: 16px;
-      }
-      .tools img {
-        max-height: 24px;
-        max-width: 80%;
-      }
-    }
     .reach {
       display: grid;
       gap: var(--s-2);
@@ -401,41 +666,65 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       </div>
     </section>
 
-    <section class="section" id="services" aria-labelledby="services-h">
-      <div class="wrap grid grid--top">
-        <div class="span-6">
-          <div class="section-head">
-            <h2 id="services-h">Services for your books, payroll and tax</h2>
-          </div>
-          <ul class="rows">
-            {services.map((s) => (
-              <li>
-                <span class="rows__name">
-                  {s.name}
-                  <small>{s.line}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
+    <section class="section svc" id="services" aria-labelledby="services-h">
+      <div class="wrap">
+        <div class="svc__head">
+          <h2 id="services-h">Services for your books, payroll and tax</h2>
+          <p class="muted">Hand over one service or all seven. Each runs in your own software.</p>
         </div>
-        <div class="span-6 start-7">
-          <ul
-            class="tools"
-            role="img"
-            aria-label="Accounting software we work in: Xero, QuickBooks, MYOB, Sage, Zoho Books, FreshBooks, Odoo, Wave, Saasu and Access"
-          >
-            {toolLogos.map((l) => (
-              <li>
-                <img
-                  src={l.src.src}
-                  width={l.src.width}
-                  height={l.src.height}
-                  alt={l.name}
-                  loading="lazy"
-                />
-              </li>
-            ))}
-          </ul>
+        <ul class="svc__grid">
+          <li class="svc__core">
+            <a class="svc-card svc-card--core" href="#consult" data-service={coreService.name}>
+              <span class="svc-card__icon" set:html={icon(coreService.icon)} />
+              <span class="svc-card__label">Core service</span>
+              <span class="svc-card__name">{coreService.name}</span>
+              <span class="svc-card__line">{coreService.line}.</span>
+              <span class="svc-card__go" set:html={icon('arrow-up-right')} />
+            </a>
+          </li>
+          <li class="svc__rest">
+            <ul class="svc__cards" aria-label="More services">
+              {otherServices.map((s) => (
+                <li>
+                  <a class="svc-card" href="#consult" data-service={s.name}>
+                    <span class="svc-card__icon" set:html={icon(s.icon)} />
+                    <span class="svc-card__name">{s.name}</span>
+                    <span class="svc-card__line">{s.line}</span>
+                    <span class="svc-card__go" set:html={icon('arrow-up-right')} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        </ul>
+        <div class="tools-marquee">
+          <p class="tools-marquee__label">Works in the software you already use</p>
+          <div class="tools-marquee__viewport">
+            <ul class="tools-marquee__track" aria-label="Accounting software we work in">
+              {toolLogos.map((l) => (
+                <li class="tool-chip">
+                  <img
+                    src={l.src.src}
+                    width={l.src.width}
+                    height={l.src.height}
+                    alt={l.name}
+                    loading="lazy"
+                  />
+                </li>
+              ))}
+              {toolLogos.map((l) => (
+                <li class="tool-chip" aria-hidden="true">
+                  <img
+                    src={l.src.src}
+                    width={l.src.width}
+                    height={l.src.height}
+                    alt=""
+                    loading="lazy"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -758,11 +1047,18 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 
   <Footer />
 
-  <!-- Every "Book a free call" link lands with the cursor in the form's first field. -->
+  <!-- Every link to the form lands with the cursor in its first field; a service card also picks its service. -->
   <script slot="end" is:inline type="module">
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href$="#consult"]');
       if (!a) return;
+      // a service card picks its service in "What you need"
+      const service = a.dataset.service;
+      const select = document.getElementById('f-service');
+      if (service && select) {
+        select.value = service;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
       setTimeout(() => document.getElementById('f-name')?.focus({ preventScroll: true }), 450);
     });
   </script>
