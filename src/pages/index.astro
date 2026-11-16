@@ -24,6 +24,9 @@ const icon = (name: string) => iconFiles[`../assets/icons/${name}.svg`] ?? '';
 const [coreService, ...otherServices] = services;
 
 // the proof section leads with Yee Meng Kum David's quote
+// the headline plays through kinds of business the firm really looks after (its clients include a
+// vet clinic, a jeweller, a media studio, a sports club and consultancies), then rests on the reader's
+const heroWho = ['vet clinics', 'jewellers', 'media studios', 'sports clubs', 'consultancies'];
 const lead = testimonials[1];
 const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 ---
@@ -90,9 +93,29 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       height: 100%;
     }
     .hero--navy h1 {
-      font: 400 clamp(44px, 5.4vw, 80px) / 1.04 var(--font-display);
+      font: 400 clamp(36px, 4.8vw, 72px) / 1.06 var(--font-display);
       letter-spacing: -0.015em;
       max-width: 15em;
+    }
+    /* "for …" takes its own line, so the changing words never move anything else */
+    .hero__for {
+      display: block;
+      white-space: nowrap;
+    }
+    .hero__who {
+      display: inline-block;
+      transition:
+        opacity 0.32s ease,
+        transform 0.32s ease;
+    }
+    .hero__who.is-out {
+      opacity: 0;
+      transform: translateY(0.18em);
+    }
+    .hero__who.is-in {
+      opacity: 0;
+      transform: translateY(-0.18em);
+      transition: none;
     }
     .hero--navy h1 em {
       font-style: italic;
@@ -370,6 +393,9 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     }
     /* a phone: the map as a strip under the buttons, then the figures on glass */
     @media (max-width: 639px) {
+      .hero--navy h1 {
+        font-size: min(40px, 10.8vw);
+      }
       .hero__side {
         margin-top: var(--s-6);
       }
@@ -393,7 +419,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     /* short screens: the type and gaps tighten so the hero stays one screen */
     @media (min-width: 1024px) and (max-height: 760px) {
       .hero--navy h1 {
-        font-size: min(5.4vw, 10.4svh, 80px);
+        font-size: min(4.8vw, 9.6svh, 72px);
       }
       .hero--navy .btn-row {
         margin-top: var(--s-6);
@@ -407,7 +433,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     }
     @media (max-width: 639px) and (max-height: 800px) {
       .hero--navy h1 {
-        font-size: 40px;
+        font-size: min(38px, 10.4vw);
       }
       .hero--navy .hero__lead {
         margin-top: var(--s-5);
@@ -904,10 +930,10 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         <div class="hero-text grid">
           <div class="hero__text span-6">
             <!-- prettier-ignore -->
-            <h1 id="hero-h"><a class="hero__word" href="#services" data-flash="Bookkeeping">Bookkeeping</a>, <a class="hero__word" href="#services" data-flash="Payroll and superannuation">payroll</a> and <a class="hero__word" href="#services" data-flash="BAS and GST|Income tax returns">tax</a>, <em>handled.</em></h1>
+            <h1 id="hero-h"><a class="hero__word" href="#services" data-flash="Bookkeeping">Bookkeeping</a>, <a class="hero__word" href="#services" data-flash="Payroll and superannuation">payroll</a> and <a class="hero__word" href="#services" data-flash="BAS and GST|Income tax returns">tax</a> <span class="hero__for">for <span class="sr-only">your business.</span><em class="hero__who" aria-hidden="true" data-who={heroWho.join('|')}>your business.</em></span></h1>
             <p class="hero__lead">
-              Accountants who keep your books, run payroll and file your returns, in the software
-              you already use.
+              An accounts team in Bengaluru that works in the software you already use and replies
+              within one working day.
             </p>
             <div class="btn-row">
               <a class="btn btn--primary" href="#consult">
@@ -1366,6 +1392,27 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         }, 600);
       });
     });
+
+    // the headline plays once through the kinds of business, then rests on "your business."
+    const who = document.querySelector('.hero__who');
+    if (who && !still) {
+      const words = [...who.dataset.who.split('|'), who.textContent];
+      who.textContent = words[0];
+      let n = 0;
+      const next = () => {
+        n += 1;
+        if (n >= words.length) return;
+        who.classList.add('is-out');
+        setTimeout(() => {
+          who.textContent = words[n];
+          who.classList.replace('is-out', 'is-in');
+          void who.offsetWidth;
+          who.classList.remove('is-in');
+          setTimeout(next, n === words.length - 1 ? 0 : 1200);
+        }, 320);
+      };
+      setTimeout(next, 1700);
+    }
 
     // the figures count up once, after the hero has risen in
     document.querySelectorAll('.hero [data-count]').forEach((el) => {
