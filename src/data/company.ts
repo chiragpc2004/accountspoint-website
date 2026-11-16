@@ -33,11 +33,6 @@ export const company = {
     'UAE',
     'New Zealand',
   ],
-  pricing: {
-    currency: 'US$',
-    bookkeepingFrom: 10,
-    taxReturnsFrom: 15,
-  },
   replyPromise: 'within one working day',
   social: {
     linkedin: 'https://www.linkedin.com/company/accounts-point/',
@@ -47,37 +42,32 @@ export const company = {
 } as const;
 
 // What the firm does, grouped into the rows the home page lists (from the previous site's ten services).
+// No prices anywhere on the site: fees are agreed on the free call.
 export const services = [
   {
     name: 'Bookkeeping',
     line: 'Sales, purchases and expenses recorded as they happen',
-    value: 'from US$10 an hour',
   },
   {
     name: 'Bank reconciliations',
     line: 'Every bank and card line matched to the ledger',
-    value: '',
   },
   {
     name: 'Month and year-end close',
     line: 'Accruals, depreciation and a clean set of reports',
-    value: '',
   },
   {
     name: 'Payables and receivables',
     line: 'Bills scheduled, invoices sent and chased',
-    value: '',
   },
   {
     name: 'Payroll and superannuation',
     line: 'Pay runs, leave and super through clearing houses',
-    value: '',
   },
-  { name: 'BAS and GST', line: 'Prepared and reconciled before lodgement', value: '' },
+  { name: 'BAS and GST', line: 'Prepared and reconciled before lodgement' },
   {
     name: 'Income tax returns',
     line: 'Individuals, companies and trusts',
-    value: 'from US$15 an hour',
   },
 ] as const;
 

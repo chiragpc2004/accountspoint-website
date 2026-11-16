@@ -15,21 +15,21 @@ Requires Node 22+ and pnpm.
 
 ## Where things live
 
-| What                                                      | Where                                                           |
-| --------------------------------------------------------- | --------------------------------------------------------------- |
-| Company facts (phones, address, stats, prices, countries) | `src/data/company.ts`                                           |
-| Services list and partners                                | `services` and `team` in `src/data/company.ts`                  |
-| Testimonials                                              | `src/data/testimonials.ts`                                      |
-| Software and client logos                                 | `src/assets/logos/` + `src/data/logos.ts`                       |
-| Company logo (placeholder)                                | `src/assets/brand/logo.png`, used by `src/components/Nav.astro` |
-| The home page                                             | `src/pages/index.astro`                                         |
-| Palette and fonts                                         | the `:root` block in `src/layouts/Page.astro`                   |
-| Design kit (do not edit; copied from taste-skill)         | `public/assets/`                                                |
-| Contact form handler                                      | `src/pages/api/contact.ts`                                      |
+| What                                              | Where                                                           |
+| ------------------------------------------------- | --------------------------------------------------------------- |
+| Company facts (phones, address, stats, countries) | `src/data/company.ts`                                           |
+| Services list and partners                        | `services` and `team` in `src/data/company.ts`                  |
+| Testimonials                                      | `src/data/testimonials.ts`                                      |
+| Software and client logos                         | `src/assets/logos/` + `src/data/logos.ts`                       |
+| Company logo (placeholder)                        | `src/assets/brand/logo.png`, used by `src/components/Nav.astro` |
+| The home page                                     | `src/pages/index.astro`                                         |
+| Palette and fonts                                 | the `:root` block in `src/layouts/Page.astro`                   |
+| Design kit (do not edit; copied from taste-skill) | `public/assets/`                                                |
+| Contact form handler                              | `src/pages/api/contact.ts`                                      |
 
 ### Common edits
 
-- **Change a number** (clients, prices, reply time): edit `src/data/company.ts` once and the page updates.
+- **Change a number** (clients, years, reply time): edit `src/data/company.ts` once and the page updates.
 - **Swap in the new logo:** add `logo.svg` to `src/assets/brand/` and change the import in `src/components/Nav.astro`.
 - **Add partner portraits:** replace the initials block in the `#team` section of `src/pages/index.astro` with an `<img>` (4:5).
 

@@ -1,5 +1,6 @@
 ---
-// footer.closing: close-type (row 1), then footer-visit (row 2): where the office is, set large.
+// The footer: the name across the page in the logo blue, then link columns and the legal row.
+// No call to action here: the booking form sits directly above it.
 import { getImage } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import { company } from '../data/company';
@@ -15,22 +16,9 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
 )}`;
 ---
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer closing" id="contact" aria-label="Accounts Point">
   <div class="wrap">
     <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div>
-          <h2 id="close-h">Book a free call</h2>
-          <p class="t-lead">We reply {company.replyPromise}, from India or Australia.</p>
-        </div>
-        <a class="btn btn--primary" href={at('consult')}>
-          Book a free call
-          <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-            <path class="m-arrow__stem" d="M1 6h8"></path>
-            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
-          </svg>
-        </a>
-      </div>
       <p class="close__word" aria-hidden="true">
         Accounts Point
       </p>
