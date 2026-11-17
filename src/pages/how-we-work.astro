@@ -201,32 +201,30 @@ const crumbs = {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify([jsonLd, crumbs])} />
     <style is:inline>
-      /* equal space above (under the bar) and below every section, as on the other pages; a
-         section with more than a screen of content grows rather than overlap */
-      html:root {
-        --padb: calc(var(--padt) - var(--nav));
-        --hpadb: var(--hgap);
-      }
-      main > section > .wrap:not(.grid) {
-        justify-content: center;
-      }
-      main > section.hw-hero > .wrap.grid {
-        align-content: center;
-      }
-      main > section[aria-labelledby] {
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        min-height: calc(var(--h, 1) * 100svh);
-      }
-      main > section[aria-labelledby] > .wrap {
-        flex: 1 0 auto;
+      /* (main#main: above the kit’s own screen sizing on tablets and phones) A page to read through, not a scroll story: unlike the home page, each section is as tall
+         as what it holds, with the same space between them all. The hero is two-thirds of a screen
+         so the steps show beneath it. */
+      main#main > section[aria-labelledby] {
         height: auto;
         min-height: 0;
+        padding: 96px 0;
+      }
+      main#main > section[aria-labelledby] > .wrap {
+        height: auto;
+        min-height: 0;
+      }
+      main#main > section.hw-hero {
+        display: flex;
+        align-items: center;
+        min-height: 68svh;
+        padding: calc(var(--nav) + 64px) 0 64px;
       }
       .hw h2 {
         font: 400 clamp(30px, 2.8vw, 42px) / 1.12 var(--font-display);
         letter-spacing: -0.012em;
+      }
+      .hw h3.hw-sub {
+        font: 400 24px/1.2 var(--font-display);
       }
       .hw-intro {
         margin-top: var(--s-4);
@@ -238,6 +236,9 @@ const crumbs = {
       .hw-label {
         font: 500 13px/1.3 var(--font-text);
         color: var(--muted);
+      }
+      .hw-block {
+        margin-top: var(--s-8);
       }
 
       /* the hero: navy, the intro on the left, the eight steps as an index on glass */
@@ -262,7 +263,7 @@ const crumbs = {
         color: rgb(255 255 255 / 0.78);
       }
       .hw-hero .btn-row {
-        margin-top: var(--s-7);
+        margin-top: var(--s-6);
       }
       .btn--outline {
         background: transparent;
@@ -287,28 +288,28 @@ const crumbs = {
       }
       .hw-index {
         display: grid;
-        gap: var(--s-5);
-        padding: var(--s-6);
+        gap: var(--s-4);
+        padding: var(--s-5) var(--s-6);
       }
       .hw-index__g > span {
-        font: 500 13px/1.3 var(--font-text);
+        font: 500 12.5px/1.3 var(--font-text);
         color: rgb(255 255 255 / 0.6);
       }
       .hw-index ol {
         display: grid;
-        margin: var(--s-2) 0 0;
+        margin: var(--s-1) 0 0;
         padding: 0;
         list-style: none;
       }
       .hw-index a {
         display: grid;
-        grid-template-columns: 34px minmax(0, 1fr);
+        grid-template-columns: 32px minmax(0, 1fr);
         align-items: baseline;
-        padding: 7px 0;
+        padding: 5px 0;
         border-bottom: 1px solid rgb(255 255 255 / 0.1);
         color: var(--ink);
         text-decoration: none;
-        font-size: 16px;
+        font-size: 15px;
       }
       .hw-index li:last-child a {
         border-bottom: 0;
@@ -318,35 +319,39 @@ const crumbs = {
         text-underline-offset: 3px;
       }
       .hw-index .n {
-        font: 400 15px/1 var(--font-display);
+        font: 400 14px/1 var(--font-display);
         color: #7ea6dd;
       }
 
-      /* the eight steps: a group label on the left, its steps in two columns on the right */
-      .hw-group {
-        padding-top: var(--s-6);
-        border-top: 1px solid var(--line);
-        row-gap: var(--s-5);
-      }
-      .hw-group + .hw-group {
+      /* the eight steps on four columns: each group spans as many columns as it has steps, so
+         Getting started fills the first row and Every month with Ongoing fill the second */
+      .hw-flow {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--s-8) var(--gutter);
         margin-top: var(--s-7);
       }
-      .hw-steps-wrap > h2 + .hw-intro {
-        margin-bottom: var(--s-7);
+      .hw-group {
+        grid-column: span var(--n);
       }
-      .hw-group h3 {
-        font: 400 24px/1.2 var(--font-display);
+      .hw-group__head {
+        display: grid;
+        gap: var(--s-1);
+        padding-bottom: var(--s-4);
+        border-bottom: 1px solid var(--line);
       }
-      .hw-group__note {
-        margin-top: var(--s-2);
-        font-size: 15px;
+      .hw-group__head h3 {
+        font: 400 22px/1.2 var(--font-display);
+      }
+      .hw-group__head p {
+        font-size: 14px;
         color: var(--muted);
       }
       .hw-steps {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--n), minmax(0, 1fr));
         gap: var(--s-6) var(--gutter);
-        margin: 0;
+        margin: var(--s-5) 0 0;
         padding: 0;
         list-style: none;
       }
@@ -359,11 +364,11 @@ const crumbs = {
       }
       .hw-step h4 {
         margin-top: var(--s-3);
-        font: 500 19px/1.3 var(--font-text);
+        font: 500 18px/1.3 var(--font-text);
       }
       .hw-step p {
         margin-top: var(--s-2);
-        font-size: 16px;
+        font-size: 15px;
         line-height: 1.6;
         color: var(--muted);
         max-width: 46ch;
@@ -375,22 +380,23 @@ const crumbs = {
         margin: var(--s-4) 0 0;
         padding: 0;
         list-style: none;
-        max-width: 420px;
+        max-width: 360px;
       }
       .hw-review li {
         position: relative;
         display: grid;
         justify-items: start;
         gap: var(--s-2);
-        font-size: 13.5px;
+        font-size: 12.5px;
         line-height: 1.3;
         color: var(--ink);
+        padding-right: var(--s-2);
       }
       .hw-review li::before {
         content: '';
         position: absolute;
-        top: 13px;
-        left: 26px;
+        top: 12px;
+        left: 24px;
         right: 0;
         height: 1px;
         background: var(--line);
@@ -402,8 +408,8 @@ const crumbs = {
         position: relative;
         display: grid;
         place-items: center;
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
         background: #e4ecf7;
         color: var(--action);
@@ -413,11 +419,11 @@ const crumbs = {
         color: #fff;
       }
       .hw-review svg {
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
       }
 
-      /* two ways to work, and sharing documents */
+      /* working together: the two ways, sharing documents, and how files are organised */
       .hw-ways {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -459,17 +465,8 @@ const crumbs = {
         color: #2c4a6e;
         font-size: 14px;
       }
-      .hw-share {
-        margin-top: var(--s-8);
-      }
-      .hw-share__head {
-        display: grid;
-        gap: var(--s-2);
-      }
-      .hw-share__head h3 {
-        font: 400 24px/1.2 var(--font-display);
-      }
-      .hw-share__head p {
+      .hw-block > p {
+        margin-top: var(--s-2);
         font-size: 16px;
         color: var(--muted);
       }
@@ -511,16 +508,14 @@ const crumbs = {
         line-height: 1.55;
         color: var(--muted);
       }
-
-      /* how files are organised: the points, and the folder drawn beside them */
       .hw-files {
         align-items: center;
-        row-gap: var(--s-7);
+        row-gap: var(--s-6);
       }
       .hw-points {
         display: grid;
         gap: var(--s-4);
-        margin: var(--s-6) 0 0;
+        margin: var(--s-5) 0 0;
         padding: 0;
         list-style: none;
         counter-reset: p;
@@ -596,12 +591,12 @@ const crumbs = {
         color: #3b5068;
       }
 
-      /* time zones: office hours on one line in Bengaluru time */
+      /* time zones and staying in touch on the left, office hours drawn on the right */
       .hw-tz {
-        align-items: start;
+        align-items: center;
         row-gap: var(--s-7);
       }
-      .hw-zone + .hw-zone {
+      .hw-zone {
         margin-top: var(--s-5);
       }
       .hw-zone h3 {
@@ -613,6 +608,35 @@ const crumbs = {
         line-height: 1.6;
         color: var(--muted);
         max-width: 44ch;
+      }
+      .hw-talk {
+        margin-top: var(--s-6);
+        padding-top: var(--s-5);
+        border-top: 1px solid var(--line);
+      }
+      .hw-talk ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--s-3) var(--s-5);
+        margin: var(--s-3) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-talk li {
+        display: flex;
+        align-items: center;
+        gap: var(--s-3);
+        font-size: 15px;
+      }
+      .hw-talk svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        color: var(--action);
+      }
+      .hw-talk p {
+        margin-top: var(--s-4);
+        font-size: 16px;
       }
       .hw-chart {
         padding: var(--s-6);
@@ -707,35 +731,6 @@ const crumbs = {
         background: rgb(29 79 145 / 0.08);
         border: 1px dashed rgb(29 79 145 / 0.35);
       }
-      .hw-talk {
-        margin-top: var(--s-8);
-        padding-top: var(--s-6);
-        border-top: 1px solid var(--line);
-      }
-      .hw-talk__row {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: var(--gutter);
-        margin: var(--s-4) 0 0;
-        padding: 0;
-        list-style: none;
-      }
-      .hw-talk__row li {
-        display: flex;
-        align-items: center;
-        gap: var(--s-3);
-        font-size: 16px;
-      }
-      .hw-talk__row svg {
-        flex: none;
-        width: 20px;
-        height: 20px;
-        color: var(--action);
-      }
-      .hw-talk__reply {
-        margin-top: var(--s-5);
-        font-size: 17px;
-      }
 
       /* data security: navy, the commitments on glass */
       .hw-sec {
@@ -766,11 +761,11 @@ const crumbs = {
       }
       .hw-checks {
         display: grid;
-        padding: var(--s-7);
+        padding: var(--s-6);
       }
       .hw-checks__g + .hw-checks__g {
-        margin-top: var(--s-6);
-        padding-top: var(--s-6);
+        margin-top: var(--s-5);
+        padding-top: var(--s-5);
         border-top: 1px solid rgb(255 255 255 / 0.12);
       }
       .hw-checks h3 {
@@ -779,15 +774,15 @@ const crumbs = {
       }
       .hw-checks ul {
         display: grid;
-        gap: var(--s-4);
-        margin: var(--s-4) 0 0;
+        gap: var(--s-3);
+        margin: var(--s-3) 0 0;
         padding: 0;
         list-style: none;
       }
       .hw-checks li {
         display: grid;
-        grid-template-columns: 32px minmax(0, 1fr);
-        font-size: 18px;
+        grid-template-columns: 30px minmax(0, 1fr);
+        font-size: 17px;
         line-height: 1.5;
       }
       .hw-checks svg {
@@ -809,35 +804,26 @@ const crumbs = {
         margin-top: var(--s-6);
       }
 
-      @media (max-width: 1279px) {
-        .hw-steps-wrap > h2 + .hw-intro {
-          margin-bottom: var(--s-6);
-        }
-        .hw-group {
-          padding-top: var(--s-5);
-        }
-        .hw-group + .hw-group {
-          margin-top: var(--s-6);
-        }
-        .hw-steps {
-          row-gap: var(--s-5);
-        }
-        .hw-step p {
-          font-size: 15px;
-          line-height: 1.55;
-        }
-      }
       @media (max-width: 1023px) {
         .hw-hero > .wrap > *,
-        .hw-group > *,
         .hw-files > *,
         .hw-tz > *,
         .hw-sec > .wrap > *,
         .hw-q > * {
           grid-column: 1 / -1;
         }
-        .hw-tiles,
-        .hw-talk__row {
+        /* two columns: each group takes a whole row */
+        .hw-flow {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: var(--s-7);
+        }
+        .hw-group {
+          grid-column: 1 / -1;
+        }
+        .hw-steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hw-tiles {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           row-gap: var(--s-5);
         }
@@ -845,42 +831,34 @@ const crumbs = {
           margin-top: var(--s-6);
         }
       }
-      /* a tablet held upright: the steps one under another, with room to read */
-      @media (min-width: 640px) and (max-width: 1023px) {
-        .hw-steps-wrap > h2 + .hw-intro {
-          margin-bottom: var(--s-7);
-        }
-        .hw-step p {
-          font-size: 17px;
-          line-height: 1.6;
-        }
-        .hw-steps {
-          row-gap: var(--s-6);
-        }
-      }
       @media (max-width: 639px) {
-        .hw-lead {
-          font-size: 18px;
+        main#main > section[aria-labelledby] {
+          padding: 64px 0;
         }
-        .hw-hero .btn-row {
-          margin-top: var(--s-6);
+        main#main > section.hw-hero {
+          min-height: 0;
+          padding: calc(var(--nav) + 56px) 0 56px;
         }
-        .hw-index,
-        .hw-way,
-        .hw-tree,
-        .hw-chart {
-          padding: var(--s-5);
-        }
-        .hw-checks {
-          padding: var(--s-5);
-        }
-        /* a phone: the steps index would push the hero past one screen; the steps follow anyway */
+        /* a phone: the steps follow straight after, so the hero keeps just the intro */
         .hw-hero nav {
           display: none;
         }
+        .hw-lead {
+          font-size: 18px;
+        }
+        .hw-block {
+          margin-top: var(--s-7);
+        }
+        .hw-way,
+        .hw-tree,
+        .hw-chart,
+        .hw-checks {
+          padding: var(--s-5);
+        }
         .hw-steps,
         .hw-ways,
-        .hw-tiles {
+        .hw-tiles,
+        .hw-talk ul {
           grid-template-columns: minmax(0, 1fr);
         }
         .hw-row {
@@ -893,15 +871,9 @@ const crumbs = {
         .hw-band {
           --lab: calc(84px + var(--s-3));
         }
-        /* a phone: midnight and noon only, and one channel per line */
+        /* midnight and noon only */
         .hw-axis span:nth-child(even) {
           display: none;
-        }
-        .hw-talk__row {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .hw-talk__row {
-          gap: var(--s-4);
         }
       }
     </style>
@@ -909,7 +881,7 @@ const crumbs = {
 
   <Nav base="/" />
   <main id="main" class="hw">
-    <section class="hw-hero ground-inverse" aria-labelledby="hw-h">
+    <section class="hw-hero ground-inverse" aria-labelledby="hw-h" data-screen="free">
       <div class="wrap grid">
         <div class="span-6">
           <h1 id="hw-h">How we work</h1>
@@ -924,9 +896,6 @@ const crumbs = {
                 <path class="m-arrow__stem" d="M1 6h8"></path>
                 <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
               </svg>
-            </a>
-            <a class="btn btn--outline" href="#steps">
-              See the eight steps
             </a>
           </div>
         </div>
@@ -952,29 +921,21 @@ const crumbs = {
       </div>
     </section>
 
-    {[groups.slice(0, 1), groups.slice(1)].map((part, k) => (
-      <section
-        class="section hw-steps-sec"
-        id={k === 0 ? 'steps' : undefined}
-        aria-labelledby={k === 0 ? 'steps-h' : `g-${part[0].id}`}
-      >
-        <div class="wrap hw-steps-wrap">
-          {k === 0 && (
-            <>
-              <h2 id="steps-h">Eight steps, every engagement</h2>
-              <p class="hw-intro">
-                The first four happen once. The next three repeat every month, and the last keeps
-                the work right as your business changes.
-              </p>
-            </>
-          )}
-          {part.map((g) => (
-            <div class="grid hw-group">
-              <div class="span-3">
-                <h3 id={`g-${g.id}`}>{g.name}</h3>
-                <p class="hw-group__note">{g.note}</p>
+    <section class="section" id="steps" aria-labelledby="steps-h" data-screen="free">
+      <div class="wrap">
+        <h2 id="steps-h">Eight steps, every engagement</h2>
+        <p class="hw-intro">
+          The first four happen once. The next three repeat every month, and the last keeps the work
+          right as your business changes.
+        </p>
+        <div class="hw-flow">
+          {groups.map((g) => (
+            <div class="hw-group" style={`--n: ${g.steps.length}`}>
+              <div class="hw-group__head">
+                <h3>{g.name}</h3>
+                <p>{g.note}</p>
               </div>
-              <ol class="hw-steps span-8 start-5" role="list">
+              <ol class="hw-steps" role="list">
                 {g.steps.map((s) => (
                   <li class="hw-step" id={`step-${s.n}`}>
                     <span class="n">{s.n}</span>
@@ -996,10 +957,10 @@ const crumbs = {
             </div>
           ))}
         </div>
-      </section>
-    ))}
+      </div>
+    </section>
 
-    <section class="section ground-surface" aria-labelledby="ways-h">
+    <section class="section ground-surface" aria-labelledby="ways-h" data-screen="free">
       <div class="wrap">
         <h2 id="ways-h">Two ways to work with us</h2>
         <ul class="hw-ways" role="list">
@@ -1025,11 +986,10 @@ const crumbs = {
             </p>
           </li>
         </ul>
-        <div class="hw-share">
-          <div class="hw-share__head">
-            <h3>Sharing documents</h3>
-            <p>Whichever way suits you. We fit in with what you already use.</p>
-          </div>
+
+        <div class="hw-block">
+          <h3 class="hw-sub">Sharing documents</h3>
+          <p>Whichever way suits you. We fit in with what you already use.</p>
           <ul class="hw-tiles" role="list">
             {sharing.map((t) => (
               <li class="hw-tile">
@@ -1040,160 +1000,157 @@ const crumbs = {
             ))}
           </ul>
         </div>
+
+        <div class="hw-block grid hw-files">
+          <div class="span-5">
+            <h3 class="hw-sub">How files are organised</h3>
+            <ol class="hw-points" role="list">
+              <li>
+                Each client gets the same folders: To process, In progress, Completed and Queries.
+              </li>
+              <li>
+                Before each month-end or lodgement period, we send a short checklist of what we
+                need.
+              </li>
+              <li>
+                Completed work, workpapers and query lists come back to the same folder, with clear
+                file names.
+              </li>
+              <li>Folder access is removed as soon as an engagement ends.</li>
+            </ol>
+          </div>
+          <figure class="span-6 start-7" aria-label="An example client folder">
+            <div class="hw-tree">
+              <div class="hw-tree__top">
+                <span set:html={icon('folder')} aria-hidden="true" />
+                Your business
+              </div>
+              <ul role="list">
+                <li>
+                  <span class="f">
+                    <span set:html={icon('folder')} aria-hidden="true" />
+                    To process <small>From you</small>
+                  </span>
+                  <ul role="list">
+                    <li>2026-10 Bank statements.pdf</li>
+                    <li>2026-10 Supplier bills.zip</li>
+                    <li>2026-10 Sales invoices.csv</li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="f">
+                    <span set:html={icon('folder')} aria-hidden="true" />
+                    In progress <small>Our team</small>
+                  </span>
+                  <ul role="list">
+                    <li>2026-10 Bank reconciliation.xlsx</li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="f">
+                    <span set:html={icon('folder')} aria-hidden="true" />
+                    Completed <small>Back to you</small>
+                  </span>
+                  <ul role="list">
+                    <li>2026-09 Workpapers.xlsx</li>
+                    <li>2026-09 Review notes.pdf</li>
+                    <li>2026-09 Management report.pdf</li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="f">
+                    <span set:html={icon('folder')} aria-hidden="true" />
+                    Queries <small>One list</small>
+                  </span>
+                  <ul role="list">
+                    <li>2026-10 Query list.xlsx</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="files-h">
-      <div class="wrap grid hw-files">
+    <section class="section" aria-labelledby="tz-h" data-screen="free">
+      <div class="wrap grid hw-tz">
         <div class="span-5">
-          <h2 id="files-h">How files are organised</h2>
-          <ol class="hw-points" role="list">
-            <li>
-              Each client gets the same folders: To process, In progress, Completed and Queries.
-            </li>
-            <li>
-              Before each month-end or lodgement period, we send a short checklist of what we need.
-            </li>
-            <li>
-              Completed work, workpapers and query lists come back to the same folder, with clear
-              file names.
-            </li>
-            <li>Folder access is removed as soon as an engagement ends.</li>
-          </ol>
-        </div>
-        <figure class="span-6 start-7" aria-label="An example client folder">
-          <div class="hw-tree">
-            <div class="hw-tree__top">
-              <span set:html={icon('folder')} aria-hidden="true" />
-              Your business
-            </div>
+          <h2 id="tz-h">Working across time zones</h2>
+          <div class="hw-zone">
+            <h3>Australia</h3>
+            <p>
+              India is 4.5 to 5.5 hours behind eastern Australia, so our mornings overlap your
+              afternoons.
+            </p>
+          </div>
+          <div class="hw-zone">
+            <h3>United States</h3>
+            <p>
+              Our day is your night. Work sent at the end of your day can be ready by your next
+              morning.
+            </p>
+          </div>
+          <div class="hw-talk">
+            <h3 class="hw-label">Staying in touch</h3>
             <ul role="list">
               <li>
-                <span class="f">
-                  <span set:html={icon('folder')} aria-hidden="true" />
-                  To process <small>From you</small>
-                </span>
-                <ul role="list">
-                  <li>2026-10 Bank statements.pdf</li>
-                  <li>2026-10 Supplier bills.zip</li>
-                  <li>2026-10 Sales invoices.csv</li>
-                </ul>
+                <span set:html={icon('mail')} aria-hidden="true" />
+                Email
               </li>
               <li>
-                <span class="f">
-                  <span set:html={icon('folder')} aria-hidden="true" />
-                  In progress <small>Our team</small>
-                </span>
-                <ul role="list">
-                  <li>2026-10 Bank reconciliation.xlsx</li>
-                </ul>
+                <span set:html={icon('monitor')} aria-hidden="true" />
+                Microsoft Teams calls
               </li>
               <li>
-                <span class="f">
-                  <span set:html={icon('folder')} aria-hidden="true" />
-                  Completed <small>Back to you</small>
-                </span>
-                <ul role="list">
-                  <li>2026-09 Workpapers.xlsx</li>
-                  <li>2026-09 Review notes.pdf</li>
-                  <li>2026-09 Management report.pdf</li>
-                </ul>
+                <span set:html={icon('message-circle')} aria-hidden="true" />
+                WhatsApp for quick questions
               </li>
               <li>
-                <span class="f">
-                  <span set:html={icon('folder')} aria-hidden="true" />
-                  Queries <small>One list</small>
-                </span>
-                <ul role="list">
-                  <li>2026-10 Query list.xlsx</li>
-                </ul>
+                <span set:html={icon('file-check')} aria-hidden="true" />A shared status tracker
               </li>
             </ul>
+            <p>Your point of contact replies {company.replyPromise}.</p>
           </div>
+        </div>
+        <figure class="span-6 start-7 hw-chart">
+          <figcaption class="hw-label">Office hours, in Bengaluru time</figcaption>
+          <div class="hw-chart__rows">
+            <span
+              class="hw-band"
+              style={`--a:${overlap[0] / 24};--w:${(overlap[1] - overlap[0]) / 24}`}
+              aria-hidden="true"
+            />
+            {zones.map((z) => (
+              <div class:list={['hw-row', { 'hw-row--ours': z.ours }]}>
+                <div>
+                  <b>{z.city}</b>
+                  <small>{z.hours}</small>
+                </div>
+                <div class="hw-track">
+                  {z.bars.map(([a, b]) => (
+                    <span class="hw-bar" style={`left:${pct(a)};width:${pct(b - a)}`} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="hw-axis" aria-hidden="true">
+            {ticks.map(([h, t]) => (
+              <span style={`left:${pct(h)}`}>{t}</span>
+            ))}
+          </div>
+          <p class="hw-chart__key">
+            <span>
+              <i></i>Overlap with Sydney
+            </span>
+            <span>Sydney and New York on standard time</span>
+          </p>
         </figure>
       </div>
     </section>
 
-    <section class="section ground-surface" aria-labelledby="tz-h">
-      <div class="wrap">
-        <div class="grid hw-tz">
-          <div class="span-5">
-            <h2 id="tz-h">Working across time zones</h2>
-            <div class="hw-zone" style="margin-top: var(--s-6)">
-              <h3>Australia</h3>
-              <p>
-                India is 4.5 to 5.5 hours behind eastern Australia, so our mornings overlap your
-                afternoons.
-              </p>
-            </div>
-            <div class="hw-zone">
-              <h3>United States</h3>
-              <p>
-                Our day is your night. Work sent at the end of your day can be ready by your next
-                morning.
-              </p>
-            </div>
-          </div>
-          <figure class="span-6 start-7 hw-chart">
-            <figcaption class="hw-label">Office hours, in Bengaluru time</figcaption>
-            <div class="hw-chart__rows">
-              <span
-                class="hw-band"
-                style={`--a:${overlap[0] / 24};--w:${(overlap[1] - overlap[0]) / 24}`}
-                aria-hidden="true"
-              />
-              {zones.map((z) => (
-                <div class:list={['hw-row', { 'hw-row--ours': z.ours }]}>
-                  <div>
-                    <b>{z.city}</b>
-                    <small>{z.hours}</small>
-                  </div>
-                  <div class="hw-track">
-                    {z.bars.map(([a, b]) => (
-                      <span class="hw-bar" style={`left:${pct(a)};width:${pct(b - a)}`} />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div class="hw-axis" aria-hidden="true">
-              {ticks.map(([h, t]) => (
-                <span style={`left:${pct(h)}`}>{t}</span>
-              ))}
-            </div>
-            <p class="hw-chart__key">
-              <span>
-                <i></i>Overlap with Sydney
-              </span>
-              <span>Sydney and New York on standard time</span>
-            </p>
-          </figure>
-        </div>
-        <div class="hw-talk">
-          <h3 class="hw-label">Staying in touch</h3>
-          <ul class="hw-talk__row" role="list">
-            <li>
-              <span set:html={icon('mail')} aria-hidden="true" />
-              Email
-            </li>
-            <li>
-              <span set:html={icon('monitor')} aria-hidden="true" />
-              Microsoft Teams calls
-            </li>
-            <li>
-              <span set:html={icon('message-circle')} aria-hidden="true" />
-              WhatsApp for quick questions
-            </li>
-            <li>
-              <span set:html={icon('file-check')} aria-hidden="true" />A shared status tracker
-            </li>
-          </ul>
-          <p class="hw-talk__reply">Your point of contact replies {company.replyPromise}.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="hw-sec section ground-inverse" aria-labelledby="sec-h">
+    <section class="hw-sec section ground-inverse" aria-labelledby="sec-h" data-screen="free">
       <div class="wrap grid">
         <div class="span-5">
           <span class="hw-sec__icon" set:html={icon('shield-check')} aria-hidden="true" />
@@ -1220,7 +1177,7 @@ const crumbs = {
       </div>
     </section>
 
-    <section class="section" id="questions" aria-labelledby="q-h">
+    <section class="section" id="questions" aria-labelledby="q-h" data-screen="free">
       <div class="wrap grid grid--top hw-q">
         <div class="span-5 hw-start">
           <h2 id="q-h">Questions before you start</h2>
