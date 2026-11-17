@@ -114,23 +114,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       font-style: italic;
       color: #7ea6dd;
     }
-    /* the three services in the headline link to their cards: no rule at rest, a sapphire-light one
-       on hover or focus */
-    .hero__word {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.14em;
-      text-decoration-color: transparent;
-      transition:
-        text-decoration-color 0.25s ease,
-        color 0.25s ease;
-    }
-    .hero__word:hover,
-    .hero__word:focus-visible {
-      color: #fff;
-      text-decoration-color: #7ea6dd;
-    }
     .hero--navy .hero__lead {
       margin-top: var(--s-6);
       max-width: 34em;
@@ -552,15 +535,13 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       height: 18px;
     }
     .svc-card:hover,
-    .svc-card:focus-visible,
-    .svc-card.is-flash {
+    .svc-card:focus-visible {
       transform: translateY(-4px);
       border-color: var(--action);
       box-shadow: 0 18px 36px -20px rgb(11 29 54 / 0.35);
     }
     .svc-card:hover .svc-card__icon,
-    .svc-card:focus-visible .svc-card__icon,
-    .svc-card.is-flash .svc-card__icon {
+    .svc-card:focus-visible .svc-card__icon {
       background: var(--action);
       color: #fff;
     }
@@ -934,7 +915,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         <div class="hero-text grid">
           <div class="hero__text span-6">
             <!-- prettier-ignore -->
-            <h1 id="hero-h"><a class="hero__word" href="#services" data-flash="Bookkeeping">Bookkeeping</a>, <a class="hero__word" href="#services" data-flash="Payroll and superannuation">payroll</a> and <a class="hero__word" href="#services" data-flash="BAS and GST|Income tax returns">tax</a> <span class="hero__for">for <em>your business.</em></span></h1>
+            <h1 id="hero-h">Bookkeeping, payroll and tax <span class="hero__for">for <em>your business.</em></span></h1>
             <p class="hero__lead">
               An accounts team in Bengaluru that works in the software you already use and replies
               within one working day.
@@ -1385,21 +1366,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     });
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // the headline's service words: once Services is in view, their cards light up for a moment.
-    // One listener on the page, because the hero's entrance briefly swaps the headline for a copy
-    document.addEventListener('click', (e) => {
-      const word = e.target.closest('.hero__word');
-      if (!word) return;
-      const names = word.dataset.flash.split('|');
-      const cards = [...document.querySelectorAll('.svc-card[data-service]')].filter((c) =>
-        names.includes(c.dataset.service),
-      );
-      setTimeout(() => {
-        cards.forEach((c) => c.classList.add('is-flash'));
-        setTimeout(() => cards.forEach((c) => c.classList.remove('is-flash')), 1600);
-      }, 600);
-    });
 
     // the figures count up once, after the hero has risen in
     document.querySelectorAll('.hero [data-count]').forEach((el) => {
