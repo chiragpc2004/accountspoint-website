@@ -138,32 +138,12 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       height: 100%;
       overflow: visible;
     }
-    /* the dots take their colour from their svg, so the lens copy (a <use>) can be brighter */
-    .hero-map__svg {
+    .hero-map__land {
       stroke: #6f97cf;
       stroke-opacity: 0.42;
-    }
-    .hero-map__lens {
-      stroke: #e6efff;
-      stroke-opacity: 0.95;
-      -webkit-mask-image: radial-gradient(
-        circle 150px at var(--lx, -999px) var(--ly, -999px),
-        #000,
-        rgb(0 0 0 / 0.45) 45%,
-        transparent 100%
-      );
-      mask-image: radial-gradient(
-        circle 150px at var(--lx, -999px) var(--ly, -999px),
-        #000,
-        rgb(0 0 0 / 0.45) 45%,
-        transparent 100%
-      );
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-    }
-    .hero.is-pointing .hero-map__lens {
-      opacity: 1;
+      stroke-width: 0.56;
+      stroke-linecap: round;
+      fill: none;
     }
     .hero-map__arcs path {
       fill: none;
@@ -306,7 +286,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       opacity: 1;
     }
     /* a light that follows the pointer on the boxed cards: a sapphire edge near the pointer and a
-       faint wash inside (service cards and partner tiles; pointer devices only) */
+       faint wash inside (service cards and the How it works frame; pointer devices only) */
     [data-spot] {
       position: relative;
       isolation: isolate;
@@ -915,30 +895,43 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     }
     .how-bg__dots {
       --dot: rgb(111 151 207 / 0.34);
-      -webkit-mask-image: radial-gradient(ellipse 62% 64% at 44% 52%, #000 30%, transparent 85%);
-      mask-image: radial-gradient(ellipse 62% 64% at 44% 52%, #000 30%, transparent 85%);
+      /* faded on every side; on the left it is gone before the frame's edge, so no line shows */
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 4%, #000 26%),
+        radial-gradient(ellipse 62% 64% at 50% 52%, #000 30%, transparent 85%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 4%, #000 26%),
+        radial-gradient(ellipse 62% 64% at 50% 52%, #000 30%, transparent 85%);
+      mask-composite: intersect;
     }
     .how-bg__lens {
       --dot: rgb(230 239 255 / 0.9);
-      -webkit-mask-image: radial-gradient(
-        circle 160px at var(--lx, -999px) var(--ly, -999px),
-        #000,
-        rgb(0 0 0 / 0.4) 45%,
-        transparent 100%
-      );
-      mask-image: radial-gradient(
-        circle 160px at var(--lx, -999px) var(--ly, -999px),
-        #000,
-        rgb(0 0 0 / 0.4) 45%,
-        transparent 100%
-      );
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 4%, #000 26%),
+        radial-gradient(
+          circle 160px at var(--lx, -999px) var(--ly, -999px),
+          #000,
+          rgb(0 0 0 / 0.4) 45%,
+          transparent 100%
+        );
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 4%, #000 26%),
+        radial-gradient(
+          circle 160px at var(--lx, -999px) var(--ly, -999px),
+          #000,
+          rgb(0 0 0 / 0.4) 45%,
+          transparent 100%
+        );
+      mask-composite: intersect;
       opacity: 0;
       transition: opacity 0.4s ease;
     }
     #how.is-pointing .how-bg__lens {
       opacity: 1;
     }
-    /* a soft light that follows the pointer anywhere in a navy section, margins included */
+    /* a soft light that follows the pointer anywhere in How it works, margins included */
     .pointer-light {
       position: absolute;
       inset: 0;
@@ -951,13 +944,8 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       opacity: 0;
       transition: opacity 0.5s ease;
     }
-    .is-pointing > .pointer-light,
     .is-pointing .how-bg > .pointer-light {
       opacity: 1;
-    }
-    .hero--navy > .wrap {
-      position: relative;
-      z-index: 1;
     }
     /* the frame as glass (pinned), or each sheet's own frame as glass (stacked) */
     #how .frame,
@@ -1204,7 +1192,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 
   <main id="top">
     <section class="hero hero--navy ground-inverse" data-enter aria-labelledby="hero-h">
-      <i class="pointer-light" aria-hidden="true"></i>
       <div class="wrap">
         <div class="hero-text grid">
           <div class="hero__text span-6">
@@ -1489,7 +1476,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         <div class="grid">
           {team.map((m) => (
             <article class="tile span-4">
-              <div class="tile__media" data-spot data-source="stand-in" data-subject="portrait">
+              <div class="tile__media" data-source="stand-in" data-subject="portrait">
                 <span class="initials" aria-hidden="true">
                   {m.initials}
                 </span>
@@ -1810,14 +1797,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         el.style.setProperty(x, `${e.clientX - r.left}px`);
         el.style.setProperty(y, `${e.clientY - r.top}px`);
       };
-
-      // the hero: the light, and the map's dots brightening around the pointer
-      const hero = document.querySelector('.hero--navy');
-      const heroMap = document.getElementById('hero-map');
-      const heroLight = hero?.querySelector(':scope > .pointer-light');
-      if (hero && heroMap && heroLight) {
-        lit(hero, heroLight, (e) => e && at(heroMap, e, '--lx', '--ly'));
-      }
 
       // How it works: the light, the dots brightening near the frame, and the open sheet shifting a
       // few pixels against the pointer for depth

@@ -54,28 +54,12 @@ const label = `A map of the countries Accounts Point has clients in: ${company.c
     aria-hidden="true"
     focusable="false"
   >
-    <path
-      id="hero-land"
-      class="hero-map__land"
-      d={map.d}
-      stroke-width="0.56"
-      stroke-linecap="round"
-      fill="none"
-    ></path>
+    <path class="hero-map__land" d={map.d}></path>
     <g class="hero-map__arcs">
       {pins.map((p) => (
         <path d={p.arc} pathLength="1" style={`--i:${p.i}`} />
       ))}
     </g>
-  </svg>
-  <!-- the same dots again, brighter, shown only in a soft circle around the pointer -->
-  <svg
-    class="hero-map__svg hero-map__lens"
-    viewBox={`0 0 ${map.cols} ${map.rows}`}
-    aria-hidden="true"
-    focusable="false"
-  >
-    <use href="#hero-land"></use>
   </svg>
   <span
     class="hero-map__pin hero-map__pin--home"
