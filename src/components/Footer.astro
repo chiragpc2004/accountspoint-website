@@ -18,7 +18,7 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
   <div class="wrap">
     <div class="closing__cta close--word">
       <p class="close__word" aria-hidden="true">
-        Accounts Point
+        {[...'Accounts Point'].map((c) => (c === ' ' ? ' ' : <span class="cw">{c}</span>))}
       </p>
     </div>
     <div class="closing__links">
@@ -102,6 +102,11 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
     padding-block: 0.12em;
     /* "Accounts Point" is longer than the kit's sample name: sized so it always fits the container */
     font-size: min(calc((100vw - 2 * var(--gut, 80px)) / 6.8), 188px);
+  }
+  /* each letter of the name eases between weights as the pointer passes (set by the page script) */
+  .close__word .cw {
+    font-variation-settings: 'wght' 400;
+    transition: font-variation-settings 0.35s ease;
   }
   .legal-links {
     display: flex;
