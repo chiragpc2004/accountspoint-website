@@ -990,6 +990,17 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         0 24px 48px -24px rgb(0 0 0 / 0.55);
     }
     /* the sheet's sub-line keeps its grey: the kit colours every step paragraph white */
+    /* the one link in the steps, to the full How we work page */
+    #how .mo-pc__step p a {
+      color: #9fc0ea;
+      text-decoration: underline;
+      text-decoration-color: rgb(159 192 234 / 0.5);
+      text-underline-offset: 3px;
+    }
+    #how .mo-pc__step p a:hover {
+      color: #fff;
+      text-decoration-color: currentColor;
+    }
     #how .sheet .sheet__sub {
       color: #566c80;
       max-width: none;
@@ -1480,7 +1491,8 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
                 Access to your Xero or QuickBooks
               </h3>
               <p>
-                You invite us as a user in Xero, QuickBooks or MYOB. There is nothing to install.
+                After a free call, you invite us as a user in Xero, QuickBooks or MYOB. Nothing to
+                install.
               </p>
               <figure class="mo-pc__visual">
                 <div
@@ -1521,7 +1533,8 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
                 Bookkeeping and bank reconciliation
               </h3>
               <p>
-                Bills, sales and expenses go in, and every bank line is matched to its statement.
+                Every bank line is matched to its statement, and each file is reviewed and signed
+                off.
               </p>
               <figure class="mo-pc__visual">
                 <div
@@ -1561,7 +1574,10 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
                 </span>
                 Profit and loss, balance sheet and cash
               </h3>
-              <p>A profit and loss, a balance sheet and a cash summary arrive after each close.</p>
+              <p>
+                A profit and loss, a balance sheet and a cash summary after each close.{' '}
+                <a href="/how-we-work">See how we work</a>.
+              </p>
               <figure class="mo-pc__visual">
                 <div
                   class="sheet"
