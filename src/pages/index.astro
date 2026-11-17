@@ -138,12 +138,32 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       height: 100%;
       overflow: visible;
     }
-    .hero-map__land {
+    /* the dots take their colour from their svg, so the lens copy (a <use>) can be brighter */
+    .hero-map__svg {
       stroke: #6f97cf;
       stroke-opacity: 0.42;
-      stroke-width: 0.56;
-      stroke-linecap: round;
-      fill: none;
+    }
+    .hero-map__lens {
+      stroke: #e6efff;
+      stroke-opacity: 0.95;
+      -webkit-mask-image: radial-gradient(
+        circle 150px at var(--lx, -999px) var(--ly, -999px),
+        #000,
+        rgb(0 0 0 / 0.45) 45%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        circle 150px at var(--lx, -999px) var(--ly, -999px),
+        #000,
+        rgb(0 0 0 / 0.45) 45%,
+        transparent 100%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .hero.is-pointing .hero-map__lens {
+      opacity: 1;
     }
     .hero-map__arcs path {
       fill: none;
@@ -1797,6 +1817,17 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         el.style.setProperty(x, `${e.clientX - r.left}px`);
         el.style.setProperty(y, `${e.clientY - r.top}px`);
       };
+
+      // the hero: the map's dots brighten around the pointer
+      const hero = document.querySelector('.hero--navy');
+      const heroMap = document.getElementById('hero-map');
+      if (hero && heroMap) {
+        hero.addEventListener('pointermove', (e) => {
+          at(heroMap, e, '--lx', '--ly');
+          hero.classList.add('is-pointing');
+        });
+        hero.addEventListener('pointerleave', () => hero.classList.remove('is-pointing'));
+      }
 
       // How it works: the light, the dots brightening near the frame, and the open sheet shifting a
       // few pixels against the pointer for depth
