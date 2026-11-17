@@ -10,7 +10,7 @@ import Page from '../layouts/Page.astro';
 import Nav from '../components/Nav.astro';
 import HeroMap from '../components/HeroMap.astro';
 import Footer from '../components/Footer.astro';
-import { company, services, serviceUrl, team } from '../data/company';
+import { company, services, serviceUrl, software, team } from '../data/company';
 import { testimonials } from '../data/testimonials';
 import { toolLogos, clientLogos } from '../data/logos';
 
@@ -23,6 +23,13 @@ const iconFiles = import.meta.glob('../assets/icons/*.svg', {
 const icon = (name: string) => iconFiles[`../assets/icons/${name}.svg`] ?? '';
 const [coreService, ...otherServices] = services;
 
+// Every package a service page names must be in the one software list (payroll providers aside).
+const missing = services
+  .flatMap((s) => s.software as readonly string[])
+  .filter((n) => n !== 'ADP' && !(software as readonly string[]).includes(n));
+if (missing.length)
+  throw new Error(`Add to software in company.ts: ${[...new Set(missing)].join(', ')}`);
+
 // the proof section leads with Yee Meng Kum David's quote
 const lead = testimonials[1];
 const quotes = [testimonials[2], testimonials[3], testimonials[5]];
@@ -30,7 +37,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 
 <Page
   title="Accounts Point: outsourced bookkeeping, payroll and tax from Bengaluru"
-  description={`Outsourced bookkeeping, payroll, BAS and tax returns from Bengaluru for ${company.stats.clients} clients in ${company.stats.countries} countries, in Xero, QuickBooks, MYOB and seven more.`}
+  description={`Outsourced bookkeeping, payroll, BAS and tax returns from Bengaluru for ${company.stats.clients} clients in ${company.stats.countries} countries, in Xero, QuickBooks, MYOB and ${software.length - 3} more.`}
   moments={['pinned-chapters', 'word-highlight']}
 >
   <style slot="head" is:inline>
@@ -460,7 +467,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         font-size: 28px;
       }
       .hero-map__name {
-        font-size: 11px;
+        font-size: 12px;
         padding: 2px 6px;
       }
     }
@@ -1672,8 +1679,8 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         </h2>
         <figure class="quote" data-moment="word-highlight">
           <blockquote class="mo-wh__text">
-            I am very pleased with Accounts Point. They are professional in their work and
-            <strong>very fast in responding</strong>. You can always catch hold of them online.
+            “I am very pleased with Accounts Point. They are professional in their work and
+            <strong>very fast in responding</strong>. You can always catch hold of them online.”
           </blockquote>
           <div class="person">
             <span class="avatar" aria-hidden="true">
@@ -1735,7 +1742,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
           </div>
           <div class="faq__item">
             <h3>Which accounting software do you use?</h3>
-            <p>{toolLogos.map((l) => l.name).join(', ')}.</p>
+            <p>{software.join(', ')}.</p>
           </div>
           <div class="faq__item">
             <h3>Which countries do you cover?</h3>
@@ -1802,11 +1809,12 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
               type="email"
               autocomplete="email"
               inputmode="email"
+              pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
               required
               aria-describedby="f-email-err"
             />
             <p class="field__error" id="f-email-err" hidden>
-              Write an email address with an @, like name@company.com.
+              Write a full email address, like name@company.com.
             </p>
           </div>
           <div class="field">
