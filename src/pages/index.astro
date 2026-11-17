@@ -10,7 +10,7 @@ import Page from '../layouts/Page.astro';
 import Nav from '../components/Nav.astro';
 import HeroMap from '../components/HeroMap.astro';
 import Footer from '../components/Footer.astro';
-import { company, services, team } from '../data/company';
+import { company, services, serviceUrl, team } from '../data/company';
 import { testimonials } from '../data/testimonials';
 import { toolLogos, clientLogos } from '../data/logos';
 
@@ -508,8 +508,8 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         opacity: 1;
       }
     }
-    /* services: Bookkeeping as the tall navy core card, six white cards beside it, the software
-       in a slow loop underneath. Each card opens the form with its service chosen. */
+    /* services: eight cards, Bookkeeping first as the navy core card, the software in a slow loop
+       underneath. Each card opens its service page. */
     .svc__head {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -524,20 +524,17 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       grid-column: 4;
       font-size: 17px;
     }
+    /* eight cards, four by two (two by four on tablets): the core card is simply the first, and
+       the rest list joins the same grid */
     .svc__grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--s-4) var(--gutter);
-      margin-top: var(--s-7);
+      margin-top: var(--s-6);
     }
-    .svc__rest {
-      grid-column: span 3;
-    }
+    .svc__rest,
     .svc__cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--s-4) var(--gutter);
-      height: 100%;
+      display: contents;
     }
     .svc-card {
       position: relative;
@@ -638,12 +635,12 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     .svc-card--core .svc-card__name {
       margin-top: var(--s-3);
       padding-top: 0;
-      font: 400 36px/1.1 var(--font-display);
+      font: 400 30px/1.1 var(--font-display);
       letter-spacing: -0.01em;
     }
     .svc-card--core .svc-card__line {
       margin-top: var(--s-3);
-      font-size: 16px;
+      font-size: 14.5px;
       color: rgb(255 255 255 / 0.75);
     }
     .svc-card--core .svc-card__go {
@@ -728,7 +725,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         mask-image: none;
       }
     }
-    /* 1024 to 1279: the core card runs full width above three columns */
     @media (min-width: 1024px) and (max-width: 1279px) {
       .svc__head h2 {
         grid-column: 1 / span 2;
@@ -736,14 +732,11 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       .svc__head p {
         grid-column: 3 / span 2;
       }
-      .svc__grid {
-        grid-template-columns: minmax(0, 1fr);
+      .svc-card--core {
+        padding: var(--s-5);
       }
-      .svc__rest {
-        grid-column: auto;
-      }
-      .svc-card--core .svc-card__label {
-        margin-top: var(--s-6);
+      .svc-card--core .svc-card__name {
+        font-size: min(26px, 2.15vw);
       }
     }
     @media (max-width: 1023px) {
@@ -754,14 +747,8 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
         gap: var(--s-3);
       }
       .svc__grid {
-        grid-template-columns: minmax(0, 1fr);
-        margin-top: var(--s-6);
-      }
-      .svc__rest {
-        grid-column: auto;
-      }
-      .svc__cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: var(--s-6);
       }
       .svc-card {
         min-height: 0;
@@ -780,6 +767,12 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       }
     }
     @media (max-width: 639px) {
+      .svc__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .svc__rest {
+        display: block;
+      }
       .svc__cards {
         display: flex;
         overflow-x: auto;
@@ -1403,20 +1396,15 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       <div class="wrap">
         <div class="svc__head">
           <h2 id="services-h">Services for your books, payroll and tax</h2>
-          <p class="muted">Hand over one service or all seven. Each runs in your own software.</p>
+          <p class="muted">Hand over one service or all eight. Each runs in your own software.</p>
         </div>
         <ul class="svc__grid">
           <li class="svc__core">
-            <a
-              data-spot
-              class="svc-card svc-card--core"
-              href="#consult"
-              data-service={coreService.name}
-            >
+            <a data-spot class="svc-card svc-card--core" href={serviceUrl(coreService)}>
               <span class="svc-card__icon" set:html={icon(coreService.icon)} />
               <span class="svc-card__label">Core service</span>
               <span class="svc-card__name">{coreService.name}</span>
-              <span class="svc-card__line">{coreService.line}.</span>
+              <span class="svc-card__line">{coreService.tagline}</span>
               <span class="svc-card__go" set:html={icon('arrow-up-right')} />
             </a>
           </li>
@@ -1424,10 +1412,10 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
             <ul class="svc__cards" aria-label="More services">
               {otherServices.map((s) => (
                 <li>
-                  <a data-spot class="svc-card" href="#consult" data-service={s.name}>
+                  <a data-spot class="svc-card" href={serviceUrl(s)}>
                     <span class="svc-card__icon" set:html={icon(s.icon)} />
                     <span class="svc-card__name">{s.name}</span>
-                    <span class="svc-card__line">{s.line}</span>
+                    <span class="svc-card__line">{s.tagline}</span>
                     <span class="svc-card__go" set:html={icon('arrow-up-right')} />
                   </a>
                 </li>
@@ -1724,8 +1712,9 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
           <div class="faq__item">
             <h3>Which services can we hand over?</h3>
             <p>
-              Bookkeeping, bank reconciliations, month and year-end close, payables and receivables,
-              payroll and superannuation, BAS and GST, and income tax returns. One, or all seven.
+              Bookkeeping, tax returns and BAS, bank and account reconciliations, accounts payable
+              and receivable, month-end close, catch-up and clean-up, payroll and STP, and
+              management reporting. One, or all eight.
             </p>
           </div>
           <div class="faq__item">
@@ -1856,6 +1845,14 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       }
       setTimeout(() => document.getElementById('f-name')?.focus({ preventScroll: true }), 450);
     });
+
+    // arriving from a service page (/?service=<name>#consult): that service is already chosen
+    const wanted = new URLSearchParams(location.search).get('service');
+    const serviceSelect = document.getElementById('f-service');
+    if (wanted && serviceSelect && [...serviceSelect.options].some((o) => o.value === wanted)) {
+      serviceSelect.value = wanted;
+      serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

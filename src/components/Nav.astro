@@ -2,7 +2,7 @@
 // The bar, navy on every page: the client's white logo on the left (52px tall, 198x71, their own file),
 // the four section links, then the main action on the right.
 import logo from '../assets/brand/logo-white.png';
-import { services } from '../data/company';
+import { services, serviceUrl } from '../data/company';
 
 interface Props {
   /** '' on the home page, '/' on inner pages, so every link reaches a section on the home page. */
@@ -39,21 +39,25 @@ const at = (id: string) => `${base}#${id}`;
           <div class="wrap grid">
             <div class="menu-col span-4">
               <p class="t-label">Books</p>
-              {services.slice(0, 4).map((s) => (
-                <a href={at('services')}>
-                  {s.name}
-                  <span>{s.line}</span>
-                </a>
-              ))}
+              {services
+                .filter((s) => s.group === 'books')
+                .map((s) => (
+                  <a href={serviceUrl(s)}>
+                    {s.name}
+                    <span>{s.tagline}</span>
+                  </a>
+                ))}
             </div>
             <div class="menu-col span-4">
-              <p class="t-label">Payroll and tax</p>
-              {services.slice(4).map((s) => (
-                <a href={at('services')}>
-                  {s.name}
-                  <span>{s.line}</span>
-                </a>
-              ))}
+              <p class="t-label">Tax, payroll and reporting</p>
+              {services
+                .filter((s) => s.group === 'tax')
+                .map((s) => (
+                  <a href={serviceUrl(s)}>
+                    {s.name}
+                    <span>{s.tagline}</span>
+                  </a>
+                ))}
             </div>
           </div>
         </div>

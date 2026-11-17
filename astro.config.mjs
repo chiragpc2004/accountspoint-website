@@ -16,23 +16,17 @@ export default defineConfig({
   // The kit's markup relies on spaces between inline elements.
   compressHTML: false,
   integrations: [sitemap()],
-  // The site is one page. Old URLs (previous site and the first rebuild) land on its sections.
+  // Old URLs (previous site and the first rebuild) land on the matching page or section.
   redirects: {
     '/services': '/#services',
-    ...Object.fromEntries(
-      [
-        'accounting-bookkeeping',
-        'bank-reconciliations',
-        'bas-preparation',
-        'budgeting-forecasting',
-        'income-tax-returns',
-        'invoice-management',
-        'month-year-end-reporting',
-        'payroll-processing',
-        'receivables-payables',
-        'superannuation',
-      ].map((s) => [`/services/${s}`, '/#services']),
-    ),
+    '/services/bas-preparation': '/services/tax-returns-bas',
+    '/services/income-tax-returns': '/services/tax-returns-bas',
+    '/services/receivables-payables': '/services/accounts-payable-receivable',
+    '/services/invoice-management': '/services/accounts-payable-receivable',
+    '/services/month-year-end-reporting': '/services/month-end-close',
+    '/services/payroll-processing': '/services/payroll-stp',
+    '/services/superannuation': '/services/payroll-stp',
+    '/services/budgeting-forecasting': '/services/management-reporting-virtual-cfo',
     '/about': '/#team',
     '/why-choose-us': '/#team',
     '/careers': '/#contact',

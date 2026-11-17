@@ -2,7 +2,7 @@
 // The footer: the name across the page in the logo blue, then link columns and the legal row.
 // No call to action here: the booking form sits directly above it.
 import logo from '../assets/brand/logo.png';
-import { company } from '../data/company';
+import { company, services, serviceUrl } from '../data/company';
 
 interface Props {
   base?: string;
@@ -32,14 +32,16 @@ const area = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
         <div class="span-2 footer__col">
           <h3>Services</h3>
           <ul>
+            {['accounting-bookkeeping', 'tax-returns-bas', 'payroll-stp'].map((slug) => {
+              const s = services.find((x) => x.slug === slug)!;
+              return (
+                <li>
+                  <a href={serviceUrl(s)}>{s.name}</a>
+                </li>
+              );
+            })}
             <li>
-              <a href={at('services')}>Bookkeeping</a>
-            </li>
-            <li>
-              <a href={at('services')}>Payroll</a>
-            </li>
-            <li>
-              <a href={at('services')}>Tax returns</a>
+              <a href={at('services')}>All services</a>
             </li>
           </ul>
         </div>

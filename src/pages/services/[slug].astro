@@ -1,0 +1,557 @@
+---
+// One page per service, from the client's Services document. Navy hero with the service and what's
+// included on glass, then what we do, the software, how we start, and the other services.
+// The one booking form stays on the home page: "Book a free call" opens it with this service chosen.
+import Page from '../../layouts/Page.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { company, services, serviceUrl, type Service } from '../../data/company';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props as { service: Service };
+const others = services.filter((s) => s.slug !== service.slug);
+
+const iconFiles = import.meta.glob('../../assets/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const icon = (name: string) => iconFiles[`../../assets/icons/${name}.svg`] ?? '';
+
+const book = `/?service=${encodeURIComponent(service.name)}#consult`;
+// hyphenated words ("Day-to-day", "clean-up") never break at their hyphen in the heading
+const titleWords = service.title.split(' ');
+const site = Astro.site!;
+const pageUrl = new URL(serviceUrl(service), site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.seo.description,
+    serviceType: service.title,
+    url: pageUrl,
+    provider: { '@type': 'AccountingService', name: company.name, url: site.href },
+    areaServed: company.countries,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.href },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Services',
+        item: new URL('/#services', site).href,
+      },
+      { '@type': 'ListItem', position: 3, name: service.name, item: pageUrl },
+    ],
+  },
+];
+---
+
+<Page title={service.seo.title} description={service.seo.description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style is:inline>
+      /* every section one screen with the same space above (under the bar) as below, its content
+         in the middle, as on the home page; a section with more grows rather than overlap */
+      html:root {
+        --padb: calc(var(--padt) - var(--nav));
+        --hpadb: var(--hgap);
+      }
+      main > section > .wrap:not(.grid) {
+        justify-content: center;
+      }
+      main > section.sv-hero > .wrap.grid {
+        align-content: center;
+      }
+      @media (min-width: 1280px) {
+        main > section[aria-labelledby] {
+          display: flex;
+          flex-direction: column;
+          height: auto;
+          min-height: calc(var(--h, 1) * 100svh);
+        }
+        main > section[aria-labelledby] > .wrap {
+          flex: 1 0 auto;
+          height: auto;
+          min-height: 0;
+        }
+      }
+      /* the hero: navy, the service on the left, what's included on glass on the right */
+      .sv-hero {
+        background:
+          radial-gradient(900px 520px at 85% 15%, rgb(29 79 145 / 0.35), transparent 60%), var(--bg);
+        color: var(--ink);
+      }
+      .sv-hero > .wrap {
+        align-items: center;
+        row-gap: var(--s-7);
+      }
+      .sv-crumbs {
+        display: flex;
+        gap: var(--s-2);
+        font-size: 14px;
+        color: rgb(255 255 255 / 0.6);
+      }
+      .sv-crumbs a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .sv-crumbs a:hover {
+        color: #fff;
+      }
+      .sv-icon {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        margin-top: var(--s-6);
+        border-radius: 14px;
+        background: rgb(255 255 255 / 0.1);
+        color: #7ea6dd;
+      }
+      .sv-icon svg {
+        width: 26px;
+        height: 26px;
+      }
+      .sv-hero h1 {
+        margin-top: var(--s-5);
+        font: 400 clamp(38px, 4.4vw, 64px) / 1.06 var(--font-display);
+        letter-spacing: -0.015em;
+        max-width: 14em;
+      }
+      .nw {
+        white-space: nowrap;
+      }
+      .sv-lead {
+        margin-top: var(--s-5);
+        max-width: 32em;
+        font-size: 20px;
+        line-height: 1.55;
+        color: rgb(255 255 255 / 0.78);
+      }
+      .sv-hero .btn-row {
+        margin-top: var(--s-7);
+      }
+      .btn--outline {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid rgb(255 255 255 / 0.32);
+      }
+      .btn--outline:hover {
+        border-color: rgb(255 255 255 / 0.6);
+      }
+      .glass {
+        position: relative;
+        isolation: isolate;
+        border-radius: 18px;
+        background-color: rgb(255 255 255 / 0.03);
+        background-image: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+        border: 1px solid rgb(255 255 255 / 0.16);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 0.18),
+          0 30px 60px -30px rgb(0 0 0 / 0.6);
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        backdrop-filter: blur(12px) saturate(140%);
+      }
+      .sv-included {
+        padding: var(--s-6);
+      }
+      .sv-included h2 {
+        font: 500 13px/1.3 var(--font-text);
+        letter-spacing: 0;
+        color: rgb(255 255 255 / 0.62);
+      }
+      .sv-checks {
+        display: grid;
+        gap: var(--s-4);
+        margin: var(--s-5) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .sv-checks li {
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: var(--s-3);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .sv-checks svg {
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+        color: #7ea6dd;
+      }
+
+      /* what we do, and the software */
+      .sv-do {
+        align-items: start;
+      }
+      .sv-do h2,
+      .sv-more h2 {
+        font: 400 clamp(28px, 2.6vw, 38px) / 1.15 var(--font-display);
+        letter-spacing: -0.01em;
+      }
+      .sv-body p {
+        margin-top: var(--s-4);
+        font-size: 18px;
+        line-height: 1.65;
+        max-width: 56ch;
+      }
+      .sv-body p:first-of-type {
+        margin-top: var(--s-5);
+      }
+      .sv-works {
+        margin-top: var(--s-6);
+      }
+      .sv-works h3,
+      .sv-start__h {
+        font: 500 13px/1.3 var(--font-text);
+        color: var(--muted);
+      }
+      .sv-start {
+        margin-top: var(--s-8);
+      }
+      .sv-facts {
+        display: grid;
+        gap: var(--s-5);
+        padding: var(--s-6);
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e1e7ee;
+      }
+      .sv-facts h3 {
+        font: 500 13px/1.3 var(--font-text);
+        color: var(--muted);
+      }
+      .sv-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s-2);
+        margin: var(--s-3) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .sv-tags li {
+        padding: 5px 12px;
+        border-radius: 99px;
+        background: #e9eff7;
+        color: #2c4a6e;
+        font-size: 14px;
+      }
+      .sv-facts p {
+        margin-top: var(--s-2);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .sv-facts > div + div {
+        padding-top: var(--s-5);
+        border-top: 1px solid #e1e7ee;
+      }
+
+      /* how we start: three steps in a row */
+      .sv-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--gutter);
+        margin: var(--s-4) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .sv-steps li {
+        padding-top: var(--s-5);
+        border-top: 1px solid var(--line);
+      }
+      .sv-steps .n {
+        font: 400 15px/1 var(--font-display);
+        color: var(--brand-blue);
+      }
+      .sv-steps h4 {
+        margin-top: var(--s-3);
+        font: 500 18px/1.3 var(--font-text);
+      }
+      .sv-steps p {
+        margin-top: var(--s-2);
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .sv-start__more {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: var(--s-6);
+        font-weight: 500;
+        color: var(--action);
+        text-decoration: none;
+      }
+      .sv-start__more svg {
+        width: 16px;
+        height: 16px;
+      }
+      .sv-start__more:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* the other services: compact cards */
+      .sv-others {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--s-4) var(--gutter);
+        margin: var(--s-7) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .sv-other {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s-3);
+        height: 100%;
+        padding: var(--s-5);
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e1e7ee;
+        color: var(--ink);
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .sv-other:hover,
+      .sv-other:focus-visible {
+        transform: translateY(-3px);
+        border-color: var(--action);
+      }
+      .sv-other__icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: #e4ecf7;
+        color: var(--action);
+      }
+      .sv-other__icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .sv-other b {
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .sv-other span:last-child {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .sv-other--all {
+        border: 0;
+        color: #fff;
+        background:
+          radial-gradient(300px 200px at 100% 0, rgb(29 79 145 / 0.55), transparent 70%), #0b1d36;
+      }
+      .sv-other--all .sv-other__icon {
+        background: rgb(255 255 255 / 0.1);
+        color: #7ea6dd;
+      }
+      .sv-other--all span:last-child {
+        color: rgb(255 255 255 / 0.72);
+      }
+
+      @media (max-width: 1023px) {
+        .sv-hero > .wrap > *,
+        .sv-do > * {
+          grid-column: 1 / -1;
+        }
+        .sv-facts {
+          margin-top: var(--s-6);
+        }
+        .sv-others {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 639px) {
+        .sv-lead {
+          font-size: 18px;
+        }
+        .sv-hero .btn-row {
+          margin-top: var(--s-6);
+        }
+        .sv-included {
+          padding: var(--s-5);
+        }
+        .sv-steps {
+          grid-template-columns: minmax(0, 1fr);
+          gap: var(--s-5);
+        }
+        /* a phone: the other services as a compact two-up grid, names only */
+        .sv-others {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--s-3);
+          margin-top: var(--s-5);
+        }
+        .sv-other {
+          gap: var(--s-2);
+          padding: var(--s-4);
+        }
+        .sv-other b {
+          font-size: 14.5px;
+          line-height: 1.35;
+        }
+        .sv-other span:last-child {
+          display: none;
+        }
+      }
+    </style>
+  </Fragment>
+
+  <Nav base="/" />
+  <main id="main">
+    <section class="sv-hero ground-inverse" aria-labelledby="sv-h">
+      <div class="wrap grid">
+        <div class="span-6">
+          <nav class="sv-crumbs" aria-label="Breadcrumb">
+            <a href="/#services">Services</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{service.name}</span>
+          </nav>
+          <span class="sv-icon" set:html={icon(service.icon)} aria-hidden="true" />
+          <h1 id="sv-h">
+            {titleWords.map((w, i) => (
+              <>
+                {w.includes('-') ? <span class="nw">{w}</span> : w}
+                {i < titleWords.length - 1 ? ' ' : ''}
+              </>
+            ))}
+          </h1>
+          <p class="sv-lead">{service.tagline}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={book}>
+              Book a free call
+              <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="m-arrow__stem" d="M1 6h8"></path>
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="/#services">
+              All services
+            </a>
+          </div>
+        </div>
+        <div class="span-5 start-8">
+          <div class="sv-included glass">
+            <h2>What’s included</h2>
+            <ul class="sv-checks" role="list">
+              {service.included.map((item) => (
+                <li>
+                  <span set:html={icon('check')} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="do-h" style="--hm: 2">
+      <div class="wrap">
+        <div class="grid sv-do">
+          <div class="sv-body span-7">
+            <h2 id="do-h">What we do</h2>
+            {service.body.map((p) => (
+              <p>{p}</p>
+            ))}
+            {service.software.length > 0 && (
+              <div class="sv-works">
+                <h3>Works in</h3>
+                <ul class="sv-tags" role="list">
+                  {service.software.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <aside class="sv-facts span-4 start-9" aria-label="At a glance">
+            <div>
+              <h3>Quality</h3>
+              <p>
+                Every file is checked by the preparer, reviewed by a senior accountant and signed
+                off by a manager before it reaches you.
+              </p>
+            </div>
+            <div>
+              <h3>Replies</h3>
+              <p>Your point of contact replies {company.replyPromise}.</p>
+            </div>
+          </aside>
+        </div>
+        <div class="sv-start">
+          <h3 class="sv-start__h">How we start</h3>
+          <ol class="sv-steps" role="list">
+            <li>
+              <span class="n">01</span>
+              <h4>A free discovery call</h4>
+              <p>
+                20 to 30 minutes on your business, the work you need, your software, volumes and
+                deadlines.
+              </p>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <h4>Secure onboarding and a trial job</h4>
+              <p>
+                An NDA and engagement letter, a login to your software, then a small first batch for
+                you to review.
+              </p>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <h4>Steady monthly delivery</h4>
+              <p>
+                Your dedicated team does the work to your checklists, and every file passes three
+                reviews before it reaches you.
+              </p>
+            </li>
+          </ol>
+          <a class="sv-start__more" href="/#how">
+            See how we work <span set:html={icon('arrow-right')} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-surface sv-more" aria-labelledby="more-h">
+      <div class="wrap">
+        <h2 id="more-h">Other services</h2>
+        <ul class="sv-others" role="list">
+          {others.map((s) => (
+            <li>
+              <a class="sv-other" href={serviceUrl(s)}>
+                <span class="sv-other__icon" set:html={icon(s.icon)} aria-hidden="true" />
+                <b>{s.name}</b>
+                <span>{s.tagline}</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="sv-other sv-other--all" href="/#services">
+              <span class="sv-other__icon" set:html={icon('arrow-right')} aria-hidden="true" />
+              <b>All services</b>
+              <span>All eight on one page, with the software we work in.</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer base="/" />
+</Page>
