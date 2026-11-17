@@ -24,9 +24,6 @@ const icon = (name: string) => iconFiles[`../assets/icons/${name}.svg`] ?? '';
 const [coreService, ...otherServices] = services;
 
 // the proof section leads with Yee Meng Kum David's quote
-// kinds of business the firm really looks after, from its own clients (a vet clinic, a jeweller,
-// a media studio, a sports club and consultancies), named quietly under the hero's buttons
-const heroWho = ['vet clinics', 'jewellers', 'media studios', 'sports clubs', 'consultancies'];
 const lead = testimonials[1];
 const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 ---
@@ -101,14 +98,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     .hero__for {
       display: block;
       white-space: nowrap;
-    }
-    /* a quiet line under the buttons: the kinds of business the firm looks after */
-    .hero--navy .hero__who {
-      margin-top: var(--s-5);
-      max-width: 34em;
-      font-size: 14px;
-      line-height: 1.5;
-      color: rgb(255 255 255 / 0.55);
     }
     .hero--navy h1 em {
       font-style: italic;
@@ -375,10 +364,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       }
       .hero--navy .btn-row {
         margin-top: var(--s-5);
-      }
-      .hero--navy .hero__who {
-        margin-top: var(--s-4);
-        font-size: 13px;
       }
       .hero--navy h1 {
         font-size: min(40px, 10.8vw);
@@ -932,9 +917,6 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
                 See the services
               </a>
             </div>
-            <p class="hero__who">
-              Looking after {heroWho.slice(0, -1).join(', ')} and {heroWho.at(-1)}, among others.
-            </p>
           </div>
           <div class="hero__side span-6 start-7">
             <HeroMap />
