@@ -1,0 +1,1253 @@
+---
+// How we work, from the client's How_we_work document: the eight steps, the two ways to work,
+// sharing documents, how files are organised, time zones and communication, data security, the
+// questions, then a link to the one booking form on the home page.
+import Page from '../layouts/Page.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../data/company';
+
+const iconFiles = import.meta.glob('../assets/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const icon = (name: string) => iconFiles[`../assets/icons/${name}.svg`] ?? '';
+
+const groups = [
+  {
+    id: 'start',
+    name: 'Getting started',
+    note: 'Once, at the beginning.',
+    steps: [
+      {
+        n: '01',
+        short: 'Discovery call',
+        title: 'A discovery call',
+        text: 'A 20 to 30 minute call about your business, the services you need, your software, monthly volumes, deadlines and how you like work prepared for review.',
+      },
+      {
+        n: '02',
+        short: 'Proposal and agreement',
+        title: 'Proposal and agreement',
+        text: 'A written proposal covering the scope, turnaround times and how we’ll charge. Once you approve it, we sign an engagement letter and an NDA.',
+      },
+      {
+        n: '03',
+        short: 'Secure onboarding',
+        title: 'Secure onboarding',
+        text: 'You give us a user login to your software or remote access to your server. We agree a secure shared folder, record your process notes and checklists, and you get one point of contact.',
+      },
+      {
+        n: '04',
+        short: 'Trial job',
+        title: 'A trial job',
+        text: 'A small batch first, such as one month of bookkeeping or a few tax returns. You review it and tell us your preferences, and we adjust before taking on the full workload.',
+      },
+    ],
+  },
+  {
+    id: 'monthly',
+    name: 'Every month',
+    note: 'The regular rhythm.',
+    steps: [
+      {
+        n: '05',
+        short: 'Processing',
+        title: 'Processing',
+        text: 'Your dedicated team prepares the work using your checklists. Questions are collected in one query list and sent together, not one email at a time.',
+      },
+      {
+        n: '06',
+        short: 'Three-level review',
+        title: 'Three-level quality review',
+        text: 'Every file is checked by the preparer, reviewed by a senior accountant and signed off by the manager before it reaches you.',
+        review: true,
+      },
+      {
+        n: '07',
+        short: 'Delivery and reporting',
+        title: 'Delivery and reporting',
+        text: 'Completed work, workpapers and review notes arrive within the agreed turnaround. A shared status tracker shows what’s received, in progress and done.',
+      },
+    ],
+  },
+  {
+    id: 'ongoing',
+    name: 'Ongoing',
+    note: 'As the work changes.',
+    steps: [
+      {
+        n: '08',
+        short: 'Ongoing review',
+        title: 'Ongoing review',
+        text: 'Regular check-ins on quality and turnaround. We scale the team up for busy periods such as tax season and the end of the financial year, and back down afterwards.',
+      },
+    ],
+  },
+];
+
+const software = ['Xero', 'QuickBooks', 'MYOB', 'NetSuite', 'HandiLedger', 'Wave'];
+
+const sharing = [
+  {
+    icon: 'folder',
+    name: 'A shared cloud folder',
+    text: 'A dedicated Dropbox, Google Drive, OneDrive or SharePoint folder, with access limited to your team and ours.',
+  },
+  {
+    icon: 'monitor',
+    name: 'Your own portal',
+    text: 'We log in to your portal or document system, such as XPM, Karbon or FuseSign, to pick up files and return completed work.',
+  },
+  {
+    icon: 'receipt-text',
+    name: 'Receipt capture apps',
+    text: 'Dext or Hubdoc send receipts and bills straight into Xero or QuickBooks for us to process.',
+  },
+  {
+    icon: 'mail',
+    name: 'Email',
+    text: 'Fine for small or one-off items.',
+  },
+];
+
+const security = [
+  {
+    when: 'Before we start',
+    items: ['An NDA and engagement letter, signed before we receive any data'],
+  },
+  {
+    when: 'While we work',
+    items: [
+      'Access limited to the team assigned to your work',
+      'Work done only inside your systems or our secured network, never on personal devices',
+      'Firewalls, licensed antivirus, scanning of all email, and daily backups',
+    ],
+  },
+  { when: 'When an engagement ends', items: ['Access removed straight away'] },
+];
+
+const faqs = [
+  ['How quickly can we start?', 'Usually within one to two weeks of the discovery call.'],
+  [
+    'What does it cost?',
+    'It depends on volume and complexity. You get a fixed quote after the discovery call, before any work starts.',
+  ],
+  [
+    'Will we deal with the same people?',
+    'Yes. You have a dedicated team and one point of contact.',
+  ],
+  ['Do you sign an NDA?', 'Yes, before we receive any of your data.'],
+  [
+    'What if we’re not happy with the work?',
+    'We’ll fix it at no extra cost. The trial job means you can check the quality before committing.',
+  ],
+];
+
+// The time-zone chart: typical office hours on a 24-hour line in Bengaluru time (IST).
+// Sydney on standard time (AEST, IST + 4.5); New York on standard time (EST, IST − 10.5).
+const pct = (h: number) => `${((h / 24) * 100).toFixed(3)}%`;
+const zones = [
+  { city: 'Bengaluru', hours: '9am to 6pm', bars: [[9, 18]], ours: true },
+  { city: 'Sydney', hours: '9am to 5pm', bars: [[4.5, 12.5]] },
+  {
+    city: 'New York',
+    hours: '9am to 5pm',
+    bars: [
+      [19.5, 24],
+      [0, 3.5],
+    ],
+  },
+];
+const overlap = [9, 12.5];
+const ticks = [
+  [0, '12am'],
+  [6, '6am'],
+  [12, '12pm'],
+  [18, '6pm'],
+  [24, '12am'],
+] as const;
+
+const site = Astro.site!;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+const crumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.href },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'How we work',
+      item: new URL('/how-we-work', site).href,
+    },
+  ],
+};
+---
+
+<Page
+  title="How we work | Accounts Point"
+  description="Every engagement follows the same eight steps, from a free discovery call and a trial job to monthly work with a three-level review. How documents are shared, kept secure and returned."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify([jsonLd, crumbs])} />
+    <style is:inline>
+      /* equal space above (under the bar) and below every section, as on the other pages; a
+         section with more than a screen of content grows rather than overlap */
+      html:root {
+        --padb: calc(var(--padt) - var(--nav));
+        --hpadb: var(--hgap);
+      }
+      main > section > .wrap:not(.grid) {
+        justify-content: center;
+      }
+      main > section.hw-hero > .wrap.grid {
+        align-content: center;
+      }
+      main > section[aria-labelledby] {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: calc(var(--h, 1) * 100svh);
+      }
+      main > section[aria-labelledby] > .wrap {
+        flex: 1 0 auto;
+        height: auto;
+        min-height: 0;
+      }
+      .hw h2 {
+        font: 400 clamp(30px, 2.8vw, 42px) / 1.12 var(--font-display);
+        letter-spacing: -0.012em;
+      }
+      .hw-intro {
+        margin-top: var(--s-4);
+        max-width: 38em;
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .hw-label {
+        font: 500 13px/1.3 var(--font-text);
+        color: var(--muted);
+      }
+
+      /* the hero: navy, the intro on the left, the eight steps as an index on glass */
+      .hw-hero {
+        background:
+          radial-gradient(900px 520px at 85% 15%, rgb(29 79 145 / 0.35), transparent 60%), var(--bg);
+        color: var(--ink);
+      }
+      .hw-hero > .wrap {
+        align-items: center;
+        row-gap: var(--s-7);
+      }
+      .hw-hero h1 {
+        font: 400 clamp(42px, 5vw, 72px) / 1.04 var(--font-display);
+        letter-spacing: -0.018em;
+      }
+      .hw-lead {
+        margin-top: var(--s-5);
+        max-width: 30em;
+        font-size: 20px;
+        line-height: 1.55;
+        color: rgb(255 255 255 / 0.78);
+      }
+      .hw-hero .btn-row {
+        margin-top: var(--s-7);
+      }
+      .btn--outline {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid rgb(255 255 255 / 0.32);
+      }
+      .btn--outline:hover {
+        border-color: rgb(255 255 255 / 0.6);
+      }
+      .glass {
+        position: relative;
+        isolation: isolate;
+        border-radius: 18px;
+        background-color: rgb(255 255 255 / 0.03);
+        background-image: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+        border: 1px solid rgb(255 255 255 / 0.16);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 0.18),
+          0 30px 60px -30px rgb(0 0 0 / 0.6);
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        backdrop-filter: blur(12px) saturate(140%);
+      }
+      .hw-index {
+        display: grid;
+        gap: var(--s-5);
+        padding: var(--s-6);
+      }
+      .hw-index__g > span {
+        font: 500 13px/1.3 var(--font-text);
+        color: rgb(255 255 255 / 0.6);
+      }
+      .hw-index ol {
+        display: grid;
+        margin: var(--s-2) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-index a {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        align-items: baseline;
+        padding: 7px 0;
+        border-bottom: 1px solid rgb(255 255 255 / 0.1);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 16px;
+      }
+      .hw-index li:last-child a {
+        border-bottom: 0;
+      }
+      .hw-index a:hover span:last-child {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .hw-index .n {
+        font: 400 15px/1 var(--font-display);
+        color: #7ea6dd;
+      }
+
+      /* the eight steps: a group label on the left, its steps in two columns on the right */
+      .hw-group {
+        padding-top: var(--s-6);
+        border-top: 1px solid var(--line);
+        row-gap: var(--s-5);
+      }
+      .hw-group + .hw-group {
+        margin-top: var(--s-7);
+      }
+      .hw-steps-wrap > h2 + .hw-intro {
+        margin-bottom: var(--s-7);
+      }
+      .hw-group h3 {
+        font: 400 24px/1.2 var(--font-display);
+      }
+      .hw-group__note {
+        margin-top: var(--s-2);
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .hw-steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--s-6) var(--gutter);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-step {
+        scroll-margin-top: calc(var(--nav) + var(--s-6));
+      }
+      .hw-step .n {
+        font: 400 15px/1 var(--font-display);
+        color: var(--brand-blue);
+      }
+      .hw-step h4 {
+        margin-top: var(--s-3);
+        font: 500 19px/1.3 var(--font-text);
+      }
+      .hw-step p {
+        margin-top: var(--s-2);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 46ch;
+      }
+      /* the three reviews: three marks on a line */
+      .hw-review {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: var(--s-4) 0 0;
+        padding: 0;
+        list-style: none;
+        max-width: 420px;
+      }
+      .hw-review li {
+        position: relative;
+        display: grid;
+        justify-items: start;
+        gap: var(--s-2);
+        font-size: 13.5px;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+      .hw-review li::before {
+        content: '';
+        position: absolute;
+        top: 13px;
+        left: 26px;
+        right: 0;
+        height: 1px;
+        background: var(--line);
+      }
+      .hw-review li:last-child::before {
+        display: none;
+      }
+      .hw-review i {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #e4ecf7;
+        color: var(--action);
+      }
+      .hw-review li:last-child i {
+        background: var(--action);
+        color: #fff;
+      }
+      .hw-review svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* two ways to work, and sharing documents */
+      .hw-ways {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gutter);
+        margin: var(--s-6) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-way {
+        display: grid;
+        align-content: start;
+        gap: var(--s-3);
+        height: 100%;
+        padding: var(--s-6);
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e1e7ee;
+      }
+      .hw-way h3 {
+        font: 400 24px/1.2 var(--font-display);
+      }
+      .hw-way p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .hw-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s-2);
+        margin: var(--s-2) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-tags li {
+        padding: 5px 12px;
+        border-radius: 99px;
+        background: #e9eff7;
+        color: #2c4a6e;
+        font-size: 14px;
+      }
+      .hw-share {
+        margin-top: var(--s-8);
+      }
+      .hw-share__head {
+        display: grid;
+        gap: var(--s-2);
+      }
+      .hw-share__head h3 {
+        font: 400 24px/1.2 var(--font-display);
+      }
+      .hw-share__head p {
+        font-size: 16px;
+        color: var(--muted);
+      }
+      .hw-tiles {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--gutter);
+        margin: var(--s-5) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-tile {
+        display: grid;
+        align-content: start;
+        gap: var(--s-2);
+        padding-top: var(--s-5);
+        border-top: 1px solid var(--line);
+      }
+      .hw-tile__icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: var(--s-2);
+        border-radius: 11px;
+        background: #e4ecf7;
+        color: var(--action);
+      }
+      .hw-tile__icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .hw-tile b {
+        font-weight: 500;
+        font-size: 17px;
+      }
+      .hw-tile p {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      /* how files are organised: the points, and the folder drawn beside them */
+      .hw-files {
+        align-items: center;
+        row-gap: var(--s-7);
+      }
+      .hw-points {
+        display: grid;
+        gap: var(--s-4);
+        margin: var(--s-6) 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: p;
+      }
+      .hw-points li {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        font-size: 17px;
+        line-height: 1.55;
+        counter-increment: p;
+      }
+      .hw-points li::before {
+        content: counter(p, decimal-leading-zero);
+        font: 400 15px/1.75 var(--font-display);
+        color: var(--brand-blue);
+      }
+      .hw-tree {
+        padding: var(--s-6);
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e1e7ee;
+        box-shadow: 0 30px 60px -40px rgb(11 29 54 / 0.35);
+        font-size: 15px;
+      }
+      .hw-tree__top {
+        display: flex;
+        align-items: center;
+        gap: var(--s-3);
+        padding-bottom: var(--s-4);
+        border-bottom: 1px solid #e1e7ee;
+        font-weight: 500;
+      }
+      .hw-tree ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-tree > ul {
+        display: grid;
+        gap: var(--s-4);
+        margin-top: var(--s-4);
+      }
+      .hw-tree .f {
+        display: flex;
+        align-items: center;
+        gap: var(--s-3);
+        font-weight: 500;
+      }
+      .hw-tree svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        color: var(--action);
+      }
+      .hw-tree .f svg {
+        fill: #e4ecf7;
+      }
+      .hw-tree .f small {
+        margin-left: auto;
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .hw-tree ul ul {
+        display: grid;
+        gap: 4px;
+        margin: var(--s-2) 0 0 8px;
+        padding-left: 22px;
+        border-left: 1px solid #e1e7ee;
+      }
+      .hw-tree ul ul li {
+        font: 400 14px/1.5 var(--font-text);
+        color: #3b5068;
+      }
+
+      /* time zones: office hours on one line in Bengaluru time */
+      .hw-tz {
+        align-items: start;
+        row-gap: var(--s-7);
+      }
+      .hw-zone + .hw-zone {
+        margin-top: var(--s-5);
+      }
+      .hw-zone h3 {
+        font: 500 17px/1.3 var(--font-text);
+      }
+      .hw-zone p {
+        margin-top: var(--s-2);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 44ch;
+      }
+      .hw-chart {
+        padding: var(--s-6);
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e1e7ee;
+      }
+      .hw-chart__rows {
+        position: relative;
+        display: grid;
+        gap: var(--s-5);
+        margin-top: var(--s-5);
+      }
+      .hw-row {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        align-items: center;
+        gap: var(--s-4);
+      }
+      .hw-row b {
+        display: block;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .hw-row small {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .hw-track {
+        position: relative;
+        height: 14px;
+        border-radius: 99px;
+        background: #eef2f7;
+      }
+      .hw-bar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-radius: 99px;
+        background: #9db7d9;
+      }
+      .hw-row--ours .hw-bar {
+        background: var(--action);
+      }
+      /* the overlap with Sydney: one column across the Bengaluru and Sydney rows */
+      .hw-band {
+        --lab: calc(110px + var(--s-4));
+        position: absolute;
+        top: -8px;
+        height: calc((100% - 2 * var(--s-5)) / 3 * 2 + var(--s-5) + 16px);
+        left: calc(var(--lab) + (100% - var(--lab)) * var(--a));
+        width: calc((100% - var(--lab)) * var(--w));
+        border-radius: 8px;
+        background: rgb(29 79 145 / 0.08);
+        border: 1px dashed rgb(29 79 145 / 0.35);
+      }
+      .hw-axis {
+        position: relative;
+        height: 18px;
+        margin: var(--s-3) 0 0 calc(110px + var(--s-4));
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .hw-axis span {
+        position: absolute;
+        top: 0;
+        transform: translateX(-50%);
+        white-space: nowrap;
+      }
+      .hw-axis span:first-child {
+        transform: none;
+      }
+      .hw-axis span:last-child {
+        transform: translateX(-100%);
+      }
+      .hw-chart__key {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s-2) var(--s-5);
+        margin-top: var(--s-5);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .hw-chart__key i {
+        display: inline-block;
+        width: 18px;
+        height: 10px;
+        margin-right: 6px;
+        border-radius: 3px;
+        vertical-align: -1px;
+        background: rgb(29 79 145 / 0.08);
+        border: 1px dashed rgb(29 79 145 / 0.35);
+      }
+      .hw-talk {
+        margin-top: var(--s-8);
+        padding-top: var(--s-6);
+        border-top: 1px solid var(--line);
+      }
+      .hw-talk__row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--gutter);
+        margin: var(--s-4) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-talk__row li {
+        display: flex;
+        align-items: center;
+        gap: var(--s-3);
+        font-size: 16px;
+      }
+      .hw-talk__row svg {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        color: var(--action);
+      }
+      .hw-talk__reply {
+        margin-top: var(--s-5);
+        font-size: 17px;
+      }
+
+      /* data security: navy, the commitments on glass */
+      .hw-sec {
+        background:
+          radial-gradient(800px 480px at 15% 85%, rgb(29 79 145 / 0.32), transparent 60%), var(--bg);
+        color: var(--ink);
+      }
+      .hw-sec > .wrap {
+        align-items: center;
+        row-gap: var(--s-7);
+      }
+      .hw-sec__icon {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        margin-bottom: var(--s-5);
+        border-radius: 14px;
+        background: rgb(255 255 255 / 0.1);
+        color: #7ea6dd;
+      }
+      .hw-sec__icon svg {
+        width: 26px;
+        height: 26px;
+      }
+      .hw-sec .hw-intro {
+        color: rgb(255 255 255 / 0.72);
+      }
+      .hw-checks {
+        display: grid;
+        padding: var(--s-7);
+      }
+      .hw-checks__g + .hw-checks__g {
+        margin-top: var(--s-6);
+        padding-top: var(--s-6);
+        border-top: 1px solid rgb(255 255 255 / 0.12);
+      }
+      .hw-checks h3 {
+        font: 500 13px/1.3 var(--font-text);
+        color: rgb(255 255 255 / 0.6);
+      }
+      .hw-checks ul {
+        display: grid;
+        gap: var(--s-4);
+        margin: var(--s-4) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hw-checks li {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr);
+        font-size: 18px;
+        line-height: 1.5;
+      }
+      .hw-checks svg {
+        width: 18px;
+        height: 18px;
+        margin-top: 4px;
+        color: #7ea6dd;
+      }
+
+      /* questions, and the way to start */
+      .hw-start p {
+        margin-top: var(--s-4);
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 30em;
+      }
+      .hw-start .btn-row {
+        margin-top: var(--s-6);
+      }
+
+      @media (max-width: 1279px) {
+        .hw-steps-wrap > h2 + .hw-intro {
+          margin-bottom: var(--s-6);
+        }
+        .hw-group {
+          padding-top: var(--s-5);
+        }
+        .hw-group + .hw-group {
+          margin-top: var(--s-6);
+        }
+        .hw-steps {
+          row-gap: var(--s-5);
+        }
+        .hw-step p {
+          font-size: 15px;
+          line-height: 1.55;
+        }
+      }
+      @media (max-width: 1023px) {
+        .hw-hero > .wrap > *,
+        .hw-group > *,
+        .hw-files > *,
+        .hw-tz > *,
+        .hw-sec > .wrap > *,
+        .hw-q > * {
+          grid-column: 1 / -1;
+        }
+        .hw-tiles,
+        .hw-talk__row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: var(--s-5);
+        }
+        .hw-q .faq {
+          margin-top: var(--s-6);
+        }
+      }
+      /* a tablet held upright: the steps one under another, with room to read */
+      @media (min-width: 640px) and (max-width: 1023px) {
+        .hw-steps-wrap > h2 + .hw-intro {
+          margin-bottom: var(--s-7);
+        }
+        .hw-step p {
+          font-size: 17px;
+          line-height: 1.6;
+        }
+        .hw-steps {
+          row-gap: var(--s-6);
+        }
+      }
+      @media (max-width: 639px) {
+        .hw-lead {
+          font-size: 18px;
+        }
+        .hw-hero .btn-row {
+          margin-top: var(--s-6);
+        }
+        .hw-index,
+        .hw-way,
+        .hw-tree,
+        .hw-chart {
+          padding: var(--s-5);
+        }
+        .hw-checks {
+          padding: var(--s-5);
+        }
+        /* a phone: the steps index would push the hero past one screen; the steps follow anyway */
+        .hw-hero nav {
+          display: none;
+        }
+        .hw-steps,
+        .hw-ways,
+        .hw-tiles {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hw-row {
+          grid-template-columns: 84px minmax(0, 1fr);
+          gap: var(--s-3);
+        }
+        .hw-axis {
+          margin-left: calc(84px + var(--s-3));
+        }
+        .hw-band {
+          --lab: calc(84px + var(--s-3));
+        }
+        /* a phone: midnight and noon only, and one channel per line */
+        .hw-axis span:nth-child(even) {
+          display: none;
+        }
+        .hw-talk__row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hw-talk__row {
+          gap: var(--s-4);
+        }
+      }
+    </style>
+  </Fragment>
+
+  <Nav base="/" />
+  <main id="main" class="hw">
+    <section class="hw-hero ground-inverse" aria-labelledby="hw-h">
+      <div class="wrap grid">
+        <div class="span-6">
+          <h1 id="hw-h">How we work</h1>
+          <p class="hw-lead">
+            From the first call to steady monthly delivery, every engagement follows the same eight
+            steps. You always know who is working on your files, what’s been done and what’s next.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/#consult">
+              Book a free call
+              <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="m-arrow__stem" d="M1 6h8"></path>
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="#steps">
+              See the eight steps
+            </a>
+          </div>
+        </div>
+        <nav class="span-5 start-8" aria-label="The eight steps">
+          <div class="hw-index glass">
+            {groups.map((g) => (
+              <div class="hw-index__g">
+                <span>{g.name}</span>
+                <ol role="list">
+                  {g.steps.map((s) => (
+                    <li>
+                      <a href={`#step-${s.n}`}>
+                        <span class="n">{s.n}</span>
+                        <span>{s.short}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    {[groups.slice(0, 1), groups.slice(1)].map((part, k) => (
+      <section
+        class="section hw-steps-sec"
+        id={k === 0 ? 'steps' : undefined}
+        aria-labelledby={k === 0 ? 'steps-h' : `g-${part[0].id}`}
+      >
+        <div class="wrap hw-steps-wrap">
+          {k === 0 && (
+            <>
+              <h2 id="steps-h">Eight steps, every engagement</h2>
+              <p class="hw-intro">
+                The first four happen once. The next three repeat every month, and the last keeps
+                the work right as your business changes.
+              </p>
+            </>
+          )}
+          {part.map((g) => (
+            <div class="grid hw-group">
+              <div class="span-3">
+                <h3 id={`g-${g.id}`}>{g.name}</h3>
+                <p class="hw-group__note">{g.note}</p>
+              </div>
+              <ol class="hw-steps span-8 start-5" role="list">
+                {g.steps.map((s) => (
+                  <li class="hw-step" id={`step-${s.n}`}>
+                    <span class="n">{s.n}</span>
+                    <h4>{s.title}</h4>
+                    <p>{s.text}</p>
+                    {'review' in s && s.review && (
+                      <ol class="hw-review" role="list" aria-label="The three reviews">
+                        {['Preparer', 'Senior accountant', 'Manager signs off'].map((r) => (
+                          <li>
+                            <i set:html={icon('check')} aria-hidden="true" />
+                            {r}
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="section ground-surface" aria-labelledby="ways-h">
+      <div class="wrap">
+        <h2 id="ways-h">Two ways to work with us</h2>
+        <ul class="hw-ways" role="list">
+          <li class="hw-way">
+            <span class="hw-label">Option one</span>
+            <h3>We work in your software</h3>
+            <p>
+              You give us a user login to your cloud software or remote access to your server. All
+              data stays in your systems.
+            </p>
+            <ul class="hw-tags" role="list" aria-label="Software we work in">
+              {software.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </li>
+          <li class="hw-way">
+            <span class="hw-label">Option two</span>
+            <h3>You send, we process</h3>
+            <p>
+              You upload source documents to a secure shared folder. We process them and return the
+              completed files and reports.
+            </p>
+          </li>
+        </ul>
+        <div class="hw-share">
+          <div class="hw-share__head">
+            <h3>Sharing documents</h3>
+            <p>Whichever way suits you. We fit in with what you already use.</p>
+          </div>
+          <ul class="hw-tiles" role="list">
+            {sharing.map((t) => (
+              <li class="hw-tile">
+                <span class="hw-tile__icon" set:html={icon(t.icon)} aria-hidden="true" />
+                <b>{t.name}</b>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="files-h">
+      <div class="wrap grid hw-files">
+        <div class="span-5">
+          <h2 id="files-h">How files are organised</h2>
+          <ol class="hw-points" role="list">
+            <li>
+              Each client gets the same folders: To process, In progress, Completed and Queries.
+            </li>
+            <li>
+              Before each month-end or lodgement period, we send a short checklist of what we need.
+            </li>
+            <li>
+              Completed work, workpapers and query lists come back to the same folder, with clear
+              file names.
+            </li>
+            <li>Folder access is removed as soon as an engagement ends.</li>
+          </ol>
+        </div>
+        <figure class="span-6 start-7" aria-label="An example client folder">
+          <div class="hw-tree">
+            <div class="hw-tree__top">
+              <span set:html={icon('folder')} aria-hidden="true" />
+              Your business
+            </div>
+            <ul role="list">
+              <li>
+                <span class="f">
+                  <span set:html={icon('folder')} aria-hidden="true" />
+                  To process <small>From you</small>
+                </span>
+                <ul role="list">
+                  <li>2026-10 Bank statements.pdf</li>
+                  <li>2026-10 Supplier bills.zip</li>
+                  <li>2026-10 Sales invoices.csv</li>
+                </ul>
+              </li>
+              <li>
+                <span class="f">
+                  <span set:html={icon('folder')} aria-hidden="true" />
+                  In progress <small>Our team</small>
+                </span>
+                <ul role="list">
+                  <li>2026-10 Bank reconciliation.xlsx</li>
+                </ul>
+              </li>
+              <li>
+                <span class="f">
+                  <span set:html={icon('folder')} aria-hidden="true" />
+                  Completed <small>Back to you</small>
+                </span>
+                <ul role="list">
+                  <li>2026-09 Workpapers.xlsx</li>
+                  <li>2026-09 Review notes.pdf</li>
+                  <li>2026-09 Management report.pdf</li>
+                </ul>
+              </li>
+              <li>
+                <span class="f">
+                  <span set:html={icon('folder')} aria-hidden="true" />
+                  Queries <small>One list</small>
+                </span>
+                <ul role="list">
+                  <li>2026-10 Query list.xlsx</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section ground-surface" aria-labelledby="tz-h">
+      <div class="wrap">
+        <div class="grid hw-tz">
+          <div class="span-5">
+            <h2 id="tz-h">Working across time zones</h2>
+            <div class="hw-zone" style="margin-top: var(--s-6)">
+              <h3>Australia</h3>
+              <p>
+                India is 4.5 to 5.5 hours behind eastern Australia, so our mornings overlap your
+                afternoons.
+              </p>
+            </div>
+            <div class="hw-zone">
+              <h3>United States</h3>
+              <p>
+                Our day is your night. Work sent at the end of your day can be ready by your next
+                morning.
+              </p>
+            </div>
+          </div>
+          <figure class="span-6 start-7 hw-chart">
+            <figcaption class="hw-label">Office hours, in Bengaluru time</figcaption>
+            <div class="hw-chart__rows">
+              <span
+                class="hw-band"
+                style={`--a:${overlap[0] / 24};--w:${(overlap[1] - overlap[0]) / 24}`}
+                aria-hidden="true"
+              />
+              {zones.map((z) => (
+                <div class:list={['hw-row', { 'hw-row--ours': z.ours }]}>
+                  <div>
+                    <b>{z.city}</b>
+                    <small>{z.hours}</small>
+                  </div>
+                  <div class="hw-track">
+                    {z.bars.map(([a, b]) => (
+                      <span class="hw-bar" style={`left:${pct(a)};width:${pct(b - a)}`} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div class="hw-axis" aria-hidden="true">
+              {ticks.map(([h, t]) => (
+                <span style={`left:${pct(h)}`}>{t}</span>
+              ))}
+            </div>
+            <p class="hw-chart__key">
+              <span>
+                <i></i>Overlap with Sydney
+              </span>
+              <span>Sydney and New York on standard time</span>
+            </p>
+          </figure>
+        </div>
+        <div class="hw-talk">
+          <h3 class="hw-label">Staying in touch</h3>
+          <ul class="hw-talk__row" role="list">
+            <li>
+              <span set:html={icon('mail')} aria-hidden="true" />
+              Email
+            </li>
+            <li>
+              <span set:html={icon('monitor')} aria-hidden="true" />
+              Microsoft Teams calls
+            </li>
+            <li>
+              <span set:html={icon('message-circle')} aria-hidden="true" />
+              WhatsApp for quick questions
+            </li>
+            <li>
+              <span set:html={icon('file-check')} aria-hidden="true" />A shared status tracker
+            </li>
+          </ul>
+          <p class="hw-talk__reply">Your point of contact replies {company.replyPromise}.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hw-sec section ground-inverse" aria-labelledby="sec-h">
+      <div class="wrap grid">
+        <div class="span-5">
+          <span class="hw-sec__icon" set:html={icon('shield-check')} aria-hidden="true" />
+          <h2 id="sec-h">Data security and confidentiality</h2>
+          <p class="hw-intro">Your data is handled the same way on every engagement.</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="hw-checks glass">
+            {security.map((g) => (
+              <div class="hw-checks__g">
+                <h3>{g.when}</h3>
+                <ul role="list">
+                  {g.items.map((s) => (
+                    <li>
+                      <span set:html={icon('check')} aria-hidden="true" />
+                      <span>{s}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="q-h">
+      <div class="wrap grid grid--top hw-q">
+        <div class="span-5 hw-start">
+          <h2 id="q-h">Questions before you start</h2>
+          <p>
+            The first step is a 20-minute discovery call. Tell us about your business in the form
+            and we reply {company.replyPromise} to set a time.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/#consult">
+              Book a free call
+              <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="m-arrow__stem" d="M1 6h8"></path>
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          {faqs.map(([q, a]) => (
+            <div class="faq__item">
+              <h3>{q}</h3>
+              <p>{a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer base="/" />
+</Page>
