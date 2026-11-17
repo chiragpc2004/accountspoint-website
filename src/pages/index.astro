@@ -885,8 +885,10 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 
     /* How it works, in the hero's language: a soft drifting glow, dots behind glass, a light that
        follows the pointer, accent numerals and figures that settle once */
+    /* clip both ways: the pinned background layer can otherwise slide a screen past the section's
+       end, over Team (clip, not hidden, so the pinning still works) */
     #how {
-      overflow-x: clip;
+      overflow: clip;
     }
     /* the background is the section's own first layer, one screen tall and pinned like the steps
        (the pinned grid clips to the content column, so it can't live in there); the grid sits above */
@@ -1131,11 +1133,104 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       letter-spacing: -0.02em;
       color: var(--brand-blue);
     }
-    .team .tile {
-      --tile-ratio: 3 / 2;
+    /* the partners: the heading on the left, two profile cards on columns 7 to 12 */
+    .team__grid {
+      align-items: center;
     }
-    .team .tile .t-card {
-      font-weight: 500;
+    .team__intro {
+      margin-top: var(--s-4);
+      font-size: 18px;
+      max-width: 24em;
+    }
+    .team__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gutter);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .partner__photo {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--r-lg);
+      background:
+        radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / 0.7), transparent 60%), #e6eef8;
+      overflow: hidden;
+    }
+    .partner__photo .initials {
+      font-size: clamp(48px, 5vw, 76px);
+    }
+    .partner__body {
+      margin-top: var(--s-5);
+    }
+    .partner__role {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .partner__name {
+      margin-top: var(--s-1);
+      font: 400 clamp(22px, 1.9vw, 27px) / 1.2 var(--font-display);
+      letter-spacing: -0.01em;
+    }
+    .partner__years {
+      display: flex;
+      align-items: baseline;
+      gap: var(--s-2);
+      margin-top: var(--s-4);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .partner__fig {
+      font: 400 clamp(32px, 3vw, 42px) / 1 var(--font-display);
+      letter-spacing: -0.01em;
+      color: var(--brand-blue);
+      font-variant-numeric: tabular-nums;
+    }
+    .partner__line {
+      margin-top: var(--s-3);
+      max-width: 30ch;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    @media (max-width: 1023px) {
+      .team__head,
+      .team__list {
+        grid-column: 1 / -1;
+      }
+      .team__list {
+        margin-top: var(--s-7);
+      }
+    }
+    /* a phone: each partner as a compact row, a small portrait beside the words */
+    @media (max-width: 639px) {
+      .team__list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-6);
+        margin-top: var(--s-6);
+      }
+      .partner {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: var(--s-5);
+        align-items: start;
+      }
+      .partner__body {
+        margin-top: 0;
+      }
+      .partner__photo .initials {
+        font-size: 40px;
+      }
+      .partner__years {
+        margin-top: var(--s-3);
+      }
+      .partner__fig {
+        font-size: 30px;
+      }
+      .partner__line {
+        margin-top: var(--s-2);
+        font-size: 14px;
+      }
     }
     /* the clients whose books we keep, small and in their own colours */
     .clients {
@@ -1489,25 +1584,30 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     </section>
 
     <section class="section team" id="team" aria-labelledby="team-h">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap grid team__grid">
+        <div class="team__head span-5">
           <h2 id="team-h">The partners who look after your books</h2>
+          <p class="team__intro muted">Two partners lead the team in Bengaluru.</p>
         </div>
-        <div class="grid">
+        <ul class="team__list span-6 start-7" role="list">
           {team.map((m) => (
-            <article class="tile span-4">
-              <div class="tile__media" data-source="stand-in" data-subject="portrait">
+            <li class="partner">
+              <div class="partner__photo" data-source="stand-in" data-subject="portrait">
                 <span class="initials" aria-hidden="true">
                   {m.initials}
                 </span>
               </div>
-              <p class="t-card">{m.name}</p>
-              <p class="muted">
-                {m.years}. {m.line}
-              </p>
-            </article>
+              <div class="partner__body">
+                <p class="partner__role">Partner</p>
+                <h3 class="partner__name">{m.name}</h3>
+                <p class="partner__years">
+                  <span class="partner__fig">{m.years}</span> years in practice
+                </p>
+                <p class="partner__line">{m.line}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
 

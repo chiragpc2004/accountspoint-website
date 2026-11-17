@@ -77,24 +77,19 @@ export const services = [
   },
 ] as const;
 
-// The three partners, from the previous site.
+// The partners, from the previous site (N. Raveendranath Kaushik has left the firm).
+// years: the figure shown large; the card adds "years in practice".
 export const team = [
   {
     name: 'Chidanand Poojarikodi',
     initials: 'CP',
-    years: '15+ years',
+    years: '15+',
     line: 'Accounts, audit and tax across IT, FMCG and manufacturing.',
   },
   {
     name: 'Chandrakanth Mendon',
     initials: 'CM',
-    years: '13 years',
+    years: '13',
     line: 'Leads the finance directors who report to clients.',
-  },
-  {
-    name: 'N. Raveendranath Kaushik',
-    initials: 'RK',
-    years: '11+ years',
-    line: 'Costing, budgets, MIS and system migrations.',
   },
 ] as const;
