@@ -1133,35 +1133,33 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       letter-spacing: -0.02em;
       color: var(--brand-blue);
     }
-    /* the partners: the heading on the left, two profile cards on columns 7 to 12 */
-    .team__grid {
-      align-items: center;
-    }
+    /* the partners: the heading, then one editorial row per partner (portrait, who, about) */
     .team__intro {
       margin-top: var(--s-4);
       font-size: 18px;
-      max-width: 24em;
     }
     .team__list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--gutter);
-      margin: 0;
+      margin: var(--s-6) 0 0;
       padding: 0;
       list-style: none;
     }
+    .partner {
+      align-items: start;
+      padding: var(--s-5) 0;
+      border-top: 1px solid var(--line);
+    }
+    .partner:last-child {
+      border-bottom: 1px solid var(--line);
+    }
     .partner__photo {
       aspect-ratio: 4 / 5;
-      border-radius: var(--r-lg);
+      border-radius: var(--r-md);
       background:
         radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / 0.7), transparent 60%), #e6eef8;
       overflow: hidden;
     }
     .partner__photo .initials {
-      font-size: clamp(48px, 5vw, 76px);
-    }
-    .partner__body {
-      margin-top: var(--s-5);
+      font-size: clamp(36px, 3.2vw, 52px);
     }
     .partner__role {
       font-size: 13px;
@@ -1186,50 +1184,89 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       color: var(--brand-blue);
       font-variant-numeric: tabular-nums;
     }
-    .partner__line {
-      margin-top: var(--s-3);
-      max-width: 30ch;
-      font-size: 15px;
-      line-height: 1.5;
+    .partner__in {
+      display: inline-flex;
+      gap: 4px;
+      margin-top: var(--s-4);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+    .partner__in:hover,
+    .partner__in:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .partner__bio {
+      font-size: 17px;
+      line-height: 1.6;
+      max-width: 52ch;
+    }
+    .partner__works-label {
+      margin-top: var(--s-5);
+      font-size: 13px;
       color: var(--muted);
     }
+    .partner__works {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-2);
+      margin: var(--s-2) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .partner__works li {
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #e9eff7;
+      color: #2c4a6e;
+      font-size: 13px;
+    }
+    /* under 1024: portrait and who side by side, the about across the row below */
     @media (max-width: 1023px) {
-      .team__head,
-      .team__list {
-        grid-column: 1 / -1;
+      .partner__photo {
+        grid-column: span 3;
       }
-      .team__list {
-        margin-top: var(--s-7);
+      .partner__who {
+        grid-column: span 9;
+        align-self: center;
+      }
+      .partner__about {
+        grid-column: 1 / -1;
+        margin-top: var(--s-5);
       }
     }
-    /* a phone: each partner as a compact row, a small portrait beside the words */
     @media (max-width: 639px) {
       .team__list {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--s-6);
         margin-top: var(--s-6);
       }
       .partner {
-        display: grid;
-        grid-template-columns: 112px minmax(0, 1fr);
-        gap: var(--s-5);
-        align-items: start;
+        grid-template-columns: 96px minmax(0, 1fr);
+        column-gap: var(--s-4);
+        padding: var(--s-5) 0;
       }
-      .partner__body {
-        margin-top: 0;
+      .partner__photo,
+      .partner__who {
+        grid-column: auto;
       }
       .partner__photo .initials {
-        font-size: 40px;
+        font-size: 32px;
       }
       .partner__years {
-        margin-top: var(--s-3);
+        margin-top: var(--s-2);
       }
       .partner__fig {
-        font-size: 30px;
+        font-size: 28px;
       }
-      .partner__line {
+      .partner__in {
         margin-top: var(--s-2);
-        font-size: 14px;
+      }
+      .partner__about {
+        margin-top: var(--s-4);
+      }
+      .partner__bio {
+        font-size: 15px;
       }
     }
     /* the clients whose books we keep, small and in their own colours */
@@ -1584,26 +1621,39 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
     </section>
 
     <section class="section team" id="team" aria-labelledby="team-h">
-      <div class="wrap grid team__grid">
-        <div class="team__head span-5">
+      <div class="wrap">
+        <div class="team__head">
           <h2 id="team-h">The partners who look after your books</h2>
           <p class="team__intro muted">Two partners lead the team in Bengaluru.</p>
         </div>
-        <ul class="team__list span-6 start-7" role="list">
+        <ul class="team__list" role="list">
           {team.map((m) => (
-            <li class="partner">
-              <div class="partner__photo" data-source="stand-in" data-subject="portrait">
+            <li class="partner grid">
+              <div class="partner__photo span-2" data-source="stand-in" data-subject="portrait">
                 <span class="initials" aria-hidden="true">
                   {m.initials}
                 </span>
               </div>
-              <div class="partner__body">
+              <div class="partner__who span-3">
                 <p class="partner__role">Partner</p>
                 <h3 class="partner__name">{m.name}</h3>
                 <p class="partner__years">
                   <span class="partner__fig">{m.years}</span> years in practice
                 </p>
-                <p class="partner__line">{m.line}</p>
+                <a class="partner__in" href={m.linkedin} rel="noopener" target="_blank">
+                  LinkedIn
+                  <span class="sr-only">: {m.name} (opens in a new tab)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div class="partner__about span-6 start-7">
+                <p class="partner__bio">{m.bio}</p>
+                <p class="partner__works-label">Works across</p>
+                <ul class="partner__works" role="list">
+                  {m.works.map((w) => (
+                    <li>{w}</li>
+                  ))}
+                </ul>
               </div>
             </li>
           ))}

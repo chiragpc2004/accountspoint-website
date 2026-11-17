@@ -77,19 +77,23 @@ export const services = [
   },
 ] as const;
 
-// The partners, from the previous site (N. Raveendranath Kaushik has left the firm).
-// years: the figure shown large; the card adds "years in practice".
+// The partners. Bios are from the previous site's About page (N. Raveendranath Kaushik has left the
+// firm). years: the figure shown large, with "years in practice"; works: tags taken from the bio.
 export const team = [
   {
     name: 'Chidanand Poojarikodi',
     initials: 'CP',
     years: '15+',
-    line: 'Accounts, audit and tax across IT, FMCG and manufacturing.',
+    bio: 'Experienced across IT, FMCG and manufacturing, Chidanand specialises in accounts, auditing, taxation and financial services, and helps businesses move their accounting to us smoothly.',
+    works: ['Accounts', 'Audit', 'Tax', 'Financial services', 'IT', 'FMCG', 'Manufacturing'],
+    linkedin: 'https://in.linkedin.com/in/chidanand-poojarikodi',
   },
   {
     name: 'Chandrakanth Mendon',
     initials: 'CM',
     years: '13',
-    line: 'Leads the finance directors who report to clients.',
+    bio: 'Chandrakanth brings finance leadership experience helping companies scale. He leads our team of finance directors, improving visibility, efficiency and growth for clients.',
+    works: ['Finance leadership', 'Finance directors', 'Scaling companies'],
+    linkedin: 'https://in.linkedin.com/in/chandrakanth-mendon-45754b14',
   },
 ] as const;
