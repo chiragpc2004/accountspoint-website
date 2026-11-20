@@ -65,9 +65,9 @@ export const services = [
     ],
     software: ['QuickBooks', 'Xero', 'MYOB', 'NetSuite', 'HandiLedger', 'Wave'],
     seo: {
-      title: 'Outsourced Bookkeeping Services for Accounting Firms & Businesses | Accounts Point',
+      title: 'Outsourced bookkeeping services | Accounts Point',
       description:
-        'Day-to-day bookkeeping in Xero, QuickBooks, MYOB, NetSuite and Wave for Australian and US accounting firms and businesses. Accurate, on time, fully reviewed.',
+        'Day-to-day bookkeeping for Australian and US businesses, in Xero, QuickBooks, MYOB, NetSuite and Wave. Kept up to date every week and reviewed before it reaches you.',
     },
   },
   {
@@ -90,9 +90,9 @@ export const services = [
     ],
     software: ['HandiTax', 'HandiLedger', 'Xero', 'MYOB'],
     seo: {
-      title: 'Tax Return, BAS & IAS Preparation for Accountants | Accounts Point',
+      title: 'Tax return, BAS and IAS preparation | Accounts Point',
       description:
-        'Outsourced tax return, BAS and IAS preparation for Australian accounting firms. Lodge-ready files with workpapers, prepared in your software for your review.',
+        'Tax returns, BAS and IAS prepared for Australian businesses, with workpapers, in your software and ready for you or your tax agent to review and lodge.',
     },
   },
   {
@@ -114,7 +114,7 @@ export const services = [
     ],
     software: ['Xero', 'QuickBooks', 'MYOB', 'NetSuite'],
     seo: {
-      title: 'Bank & Account Reconciliation Services | Accounts Point',
+      title: 'Bank and account reconciliations | Accounts Point',
       description:
         'Monthly bank, credit card, loan and clearing account reconciliations in Xero, QuickBooks, MYOB and NetSuite, with clear reports of outstanding items.',
     },
@@ -138,9 +138,9 @@ export const services = [
     ],
     software: ['Xero', 'QuickBooks', 'MYOB'],
     seo: {
-      title: 'Accounts Payable & Receivable Outsourcing | Accounts Point',
+      title: 'Outsourced accounts payable and receivable | Accounts Point',
       description:
-        'Outsourced accounts payable and receivable for Australian and US businesses and accounting firms. Bills, payment runs, invoicing and debtor follow-up.',
+        'Outsourced accounts payable and receivable for Australian and US businesses: bills, payment runs, invoicing and debtor follow-up.',
     },
   },
   {
@@ -162,9 +162,9 @@ export const services = [
     ],
     software: ['QuickBooks', 'Xero', 'NetSuite'],
     seo: {
-      title: 'Outsourced Month-End Close & Financial Statements | Accounts Point',
+      title: 'Month-end close and financial statements | Accounts Point',
       description:
-        'Month-end close and monthly financial statements for US CPA firms and businesses, in QuickBooks, Xero and NetSuite. Checklist-driven and reviewed.',
+        'Month-end close and monthly financial statements for Australian and US businesses, in QuickBooks, Xero and NetSuite. Checklist-driven and reviewed.',
     },
   },
   {
@@ -186,7 +186,7 @@ export const services = [
     ],
     software: ['Xero', 'QuickBooks', 'MYOB'],
     seo: {
-      title: 'Catch-Up & Clean-Up Bookkeeping Services | Accounts Point',
+      title: 'Catch-up and clean-up bookkeeping | Accounts Point',
       description:
         'Behind on your books? We clear backlogs, fix errors and migrate files to Xero, QuickBooks or MYOB, so your accounts are clean and reconciled again.',
     },
@@ -210,7 +210,7 @@ export const services = [
     ],
     software: ['Xero', 'MYOB', 'ADP'],
     seo: {
-      title: 'Outsourced Payroll & STP Services | Accounts Point',
+      title: 'Outsourced payroll and STP | Accounts Point',
       description:
         'Outsourced payroll processing and Single Touch Payroll (STP) for Australian employers, plus payroll accounting for US businesses using ADP.',
     },
@@ -235,12 +235,30 @@ export const services = [
     ],
     software: [],
     seo: {
-      title: 'Management Reporting & Virtual CFO Services | Accounts Point',
+      title: 'Management reporting and virtual CFO | Accounts Point',
       description:
         'Monthly management packs, budgets, forecasts and part-time finance controller support for growing businesses, without the cost of a full-time hire.',
     },
     draft: true,
   },
+] as const;
+
+// Every accounting package the site names, in one list: the home page's software answer uses it, so it
+// always covers what the service pages list. Payroll providers (ADP) are named on the payroll page only.
+export const software = [
+  'Xero',
+  'QuickBooks',
+  'MYOB',
+  'NetSuite',
+  'Sage',
+  'Zoho Books',
+  'FreshBooks',
+  'Odoo',
+  'Wave',
+  'Saasu',
+  'Access',
+  'HandiLedger',
+  'HandiTax',
 ] as const;
 
 export type Service = (typeof services)[number];

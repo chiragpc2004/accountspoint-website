@@ -150,10 +150,10 @@ const faqs = [
 const pct = (h: number) => `${((h / 24) * 100).toFixed(3)}%`;
 const zones = [
   { city: 'Bengaluru', hours: '9am to 6pm', bars: [[9, 18]], ours: true },
-  { city: 'Sydney', hours: '9am to 5pm', bars: [[4.5, 12.5]] },
+  { city: 'Sydney', hours: '9am to 5pm local', bars: [[4.5, 12.5]] },
   {
     city: 'New York',
-    hours: '9am to 5pm',
+    hours: '9am to 5pm local',
     bars: [
       [19.5, 24],
       [0, 3.5],
@@ -1182,8 +1182,8 @@ const crumbs = {
         <div class="span-5 hw-start">
           <h2 id="q-h">Questions before you start</h2>
           <p>
-            The first step is a 20-minute discovery call. Tell us about your business in the form
-            and we reply {company.replyPromise} to set a time.
+            The first step is a free discovery call of 20 to 30 minutes. Tell us about your business
+            in the form and we reply {company.replyPromise} to set a time.
           </p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/#consult">

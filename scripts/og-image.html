@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  The share image (public/og-image.png, 1200x630). It repeats the hero line. To regenerate after a
+  copy change, from the repo root:
+  google-chrome --headless --hide-scrollbars --window-size=1200,630 \
+    --screenshot=public/og-image.png scripts/og-image.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Source Serif 4';
+        src: url('../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 200 900;
+      }
+      @font-face {
+        font-family: 'Source Serif 4';
+        font-style: italic;
+        src: url('../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2')
+          format('woff2');
+        font-weight: 200 900;
+      }
+      @font-face {
+        font-family: 'Inter Tight';
+        src: url('../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background:
+          radial-gradient(520px 360px at 1060px 70px, rgb(29 79 145 / 0.45), transparent 70%),
+          #0b1d36;
+        color: #f6f9fb;
+        font-family: 'Inter Tight', sans-serif;
+      }
+      img {
+        position: absolute;
+        left: 80px;
+        top: 60px;
+        height: 64px;
+      }
+      h1 {
+        position: absolute;
+        left: 80px;
+        bottom: 112px;
+        margin: 0;
+        font-family: 'Source Serif 4', serif;
+        font-weight: 400;
+        font-size: 72px;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+      }
+      em {
+        color: #8fb4e6;
+      }
+      p {
+        position: absolute;
+        left: 80px;
+        bottom: 60px;
+        margin: 0;
+        font-size: 24px;
+        color: rgb(246 249 251 / 0.72);
+      }
+    </style>
+  </head>
+  <body>
+    <img src="../src/assets/brand/logo-white.png" alt="" />
+    <h1>Bookkeeping, payroll and tax<br />for <em>your business.</em></h1>
+    <p>15+ years · 200+ clients · 7 countries</p>
+  </body>
+</html>
