@@ -41,15 +41,40 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
   moments={['pinned-chapters', 'word-highlight']}
 >
   <style slot="head" is:inline>
-    /* scroll lock: each section settles flush with the top of the screen. A section taller than the
-       screen (How it works holds two screens; some sections on phones) scrolls freely inside itself
-       before the next one locks. */
+    /* scroll lock: each section settles flush with the top of the screen, however hard the visitor
+       scrolls. snap-stop: always means a long flick stops at the next section instead of sailing past
+       it. A section taller than the screen (some sections on phones and short screens) still scrolls
+       freely inside itself, so nothing in it is out of reach, before the next one locks. */
     html {
       scroll-snap-type: y mandatory;
     }
     main > section,
     body > footer {
       scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    /* How it works while pinned is two screens tall, and a browser lets a scroll stop anywhere inside
+       a snap target taller than the screen. So the section itself is not a target: three markers are,
+       one where each step opens (the scrub opens step n over the n-th third of the one-screen hold; the
+       4px puts the marker just inside its third). Stacked (phones, tablets, short screens, reduced
+       motion) the markers go and the section locks like any other. */
+    #how.is-live {
+      position: relative;
+      scroll-snap-align: none;
+    }
+    #how > .how-snap {
+      display: none;
+    }
+    #how.is-live > .how-snap {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: calc(var(--i) * 100svh / 3 + 4px * min(var(--i), 1));
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
     /* equal space above and below: every section pads the same under the nav bar as at its foot,
        and content shorter than the screen sits in the middle of the room the bar leaves */
@@ -1480,6 +1505,10 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       data-moment="pinned-chapters"
       aria-labelledby="how-h"
     >
+      <!-- where the scroll locks while the section is pinned: one marker per step (see .how-snap) -->
+      <i class="how-snap" style="--i: 0" aria-hidden="true"></i>
+      <i class="how-snap" style="--i: 1" aria-hidden="true"></i>
+      <i class="how-snap" style="--i: 2" aria-hidden="true"></i>
       <!-- behind the section: the hero's soft glow, and a field of dots for the glass frame to blur -->
       <div class="how-bg" aria-hidden="true">
         <i class="pointer-light"></i>

@@ -58,6 +58,16 @@ const jsonLd = [
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <style is:inline>
+      /* scroll lock, as on the home page: each section settles flush with the top of the screen and
+         a long flick stops at the next one; a section taller than the screen scrolls freely inside */
+      html {
+        scroll-snap-type: y mandatory;
+      }
+      main > section,
+      body > footer {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
       /* every section one screen with the same space above (under the bar) as below, its content
          in the middle, as on the home page; a section with more grows rather than overlap */
       html:root {
