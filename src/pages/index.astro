@@ -58,7 +58,8 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
        a snap target taller than the screen. So the section itself is not a target: markers are, one
        where each step opens (the scrub opens step n over the n-th third of the one-screen hold; the
        4px puts the marker just inside its third) and one at the end of the hold, so no gap between
-       lock points is more than a screen. Stacked (phones, tablets, short screens, reduced motion) the
+       lock points is more than a screen for a touch swipe (the wheel skips it: it shows the same step
+       as the marker before). Stacked (phones, tablets, short screens, reduced motion) the
        markers go and the section locks like any other. The wheel goes one marker at a time
        (ScrollLock.astro). */
     #how.is-live {
@@ -1512,7 +1513,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       <i class="how-snap" style="--i: 0; --o: 0px" aria-hidden="true"></i>
       <i class="how-snap" style="--i: 1" aria-hidden="true"></i>
       <i class="how-snap" style="--i: 2" aria-hidden="true"></i>
-      <i class="how-snap" style="--i: 3; --o: 0px" aria-hidden="true"></i>
+      <i class="how-snap how-snap--end" style="--i: 3; --o: 0px" aria-hidden="true"></i>
       <!-- behind the section: the hero's soft glow, and a field of dots for the glass frame to blur -->
       <div class="how-bg" aria-hidden="true">
         <i class="pointer-light"></i>
