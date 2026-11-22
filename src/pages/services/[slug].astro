@@ -5,6 +5,7 @@
 import Page from '../../layouts/Page.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import ScrollLock from '../../components/ScrollLock.astro';
 import { company, services, serviceUrl, type Service } from '../../data/company';
 
 export function getStaticPaths() {
@@ -564,4 +565,5 @@ const jsonLd = [
     </section>
   </main>
   <Footer base="/" />
+  <ScrollLock />
 </Page>

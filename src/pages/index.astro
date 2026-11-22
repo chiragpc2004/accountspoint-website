@@ -10,6 +10,7 @@ import Page from '../layouts/Page.astro';
 import Nav from '../components/Nav.astro';
 import HeroMap from '../components/HeroMap.astro';
 import Footer from '../components/Footer.astro';
+import ScrollLock from '../components/ScrollLock.astro';
 import { company, services, serviceUrl, software, team } from '../data/company';
 import { testimonials } from '../data/testimonials';
 import { toolLogos, clientLogos } from '../data/logos';
@@ -54,10 +55,12 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       scroll-snap-stop: always;
     }
     /* How it works while pinned is two screens tall, and a browser lets a scroll stop anywhere inside
-       a snap target taller than the screen. So the section itself is not a target: three markers are,
-       one where each step opens (the scrub opens step n over the n-th third of the one-screen hold; the
-       4px puts the marker just inside its third). Stacked (phones, tablets, short screens, reduced
-       motion) the markers go and the section locks like any other. */
+       a snap target taller than the screen. So the section itself is not a target: markers are, one
+       where each step opens (the scrub opens step n over the n-th third of the one-screen hold; the
+       4px puts the marker just inside its third) and one at the end of the hold, so no gap between
+       lock points is more than a screen. Stacked (phones, tablets, short screens, reduced motion) the
+       markers go and the section locks like any other. The wheel goes one marker at a time
+       (ScrollLock.astro). */
     #how.is-live {
       position: relative;
       scroll-snap-align: none;
@@ -69,7 +72,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       display: block;
       position: absolute;
       left: 0;
-      top: calc(var(--i) * 100svh / 3 + 4px * min(var(--i), 1));
+      top: calc(var(--i) * 100svh / 3 + var(--o, 4px));
       width: 1px;
       height: 1px;
       pointer-events: none;
@@ -1506,9 +1509,10 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
       aria-labelledby="how-h"
     >
       <!-- where the scroll locks while the section is pinned: one marker per step (see .how-snap) -->
-      <i class="how-snap" style="--i: 0" aria-hidden="true"></i>
+      <i class="how-snap" style="--i: 0; --o: 0px" aria-hidden="true"></i>
       <i class="how-snap" style="--i: 1" aria-hidden="true"></i>
       <i class="how-snap" style="--i: 2" aria-hidden="true"></i>
+      <i class="how-snap" style="--i: 3; --o: 0px" aria-hidden="true"></i>
       <!-- behind the section: the hero's soft glow, and a field of dots for the glass frame to blur -->
       <div class="how-bg" aria-hidden="true">
         <i class="pointer-light"></i>
@@ -1883,6 +1887,7 @@ const quotes = [testimonials[2], testimonials[3], testimonials[5]];
   </main>
 
   <Footer />
+  <ScrollLock />
 
   <!-- Every link to the form lands with the cursor in its first field; a service card also picks its service. -->
   <script slot="end" is:inline type="module">
