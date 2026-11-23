@@ -159,6 +159,8 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       position: relative;
       flex: none;
       height: 330px;
+      /* the side sheets never widen the page (clip keeps the shadows above and below) */
+      overflow-x: clip;
     }
     .hs__dots {
       position: absolute;
