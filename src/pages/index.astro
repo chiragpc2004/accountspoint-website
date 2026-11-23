@@ -34,18 +34,18 @@ if (missing.length)
 const lead = testimonials[1];
 const quotes = [testimonials[2], testimonials[3], testimonials[5]];
 
-// the hero's foot shows the wordmark-style client logos (the square ones read poorly in white)
-const heroNames = [
-  'ONL',
-  'Swing Point Media',
-  'Jewelry This',
-  'Caring Hands Veterinary Clinic',
-  'Heyday',
-  'iCX',
+// the hero's foot shows the client logos that read cleanly in white (the others have solid
+// backgrounds or a solid mark), each at a height that balances its shape
+const heroLogos: [string, number][] = [
+  ['ONL', 22],
+  ['Swing Point Media', 30],
+  ['Jewelry This', 22],
+  ['MicroBiz', 32],
 ];
-const heroClients = heroNames
-  .map((n) => clientLogos.find((l) => l.name === n))
-  .filter((l) => l !== undefined);
+const heroClients = heroLogos.flatMap(([name, h]) => {
+  const l = clientLogos.find((c) => c.name === name);
+  return l ? [{ ...l, h }] : [];
+});
 ---
 
 <Page
@@ -109,6 +109,7 @@ const heroClients = heroNames
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 0;
       text-align: center;
     }
     .hero--navy h1 {
@@ -148,8 +149,7 @@ const heroClients = heroNames
       --side: min(340px, 27vw);
       position: relative;
       width: 100%;
-      flex: 1 1 auto;
-      min-height: 0;
+      flex: 1 0 auto;
       display: flex;
       flex-direction: column;
       margin-top: var(--s-6);
@@ -337,16 +337,7 @@ const heroClients = heroNames
       height: 24px;
       width: auto;
       filter: brightness(0) invert(1);
-      opacity: 0.62;
-    }
-    .hero__clients li:nth-child(n + 7) {
-      display: none;
-    }
-
-    @media (max-width: 1279px) {
-      .hero__clients li:nth-child(n + 5) {
-        display: none;
-      }
+      opacity: 0.72;
     }
     /* tablets and phones: the side sheets step out of view and the front one carries on alone;
        the figures and logos stack */
@@ -398,12 +389,12 @@ const heroClients = heroNames
       .hero__clients img {
         height: 20px;
       }
-      .hero__clients li:nth-child(n + 4) {
+      .hero__clients li:nth-child(n + 3) {
         display: none;
       }
     }
     /* short screens: the type and the sheets tighten so the hero stays one screen */
-    @media (min-width: 640px) and (max-height: 860px) {
+    @media (min-width: 640px) and (max-height: 940px) {
       .hero--navy h1 {
         font-size: min(4.6vw, 7.4svh, 68px);
       }
@@ -418,11 +409,13 @@ const heroClients = heroNames
         margin-top: var(--s-5);
       }
       .hs__stage {
-        min-height: 0;
+        min-height: 272px;
       }
       .hs__slide {
-        transform-origin: 50% 0;
         scale: 0.86;
+      }
+      .hs__bar {
+        margin-top: var(--s-3);
       }
       .hero__foot {
         margin-top: var(--s-4);
@@ -1400,7 +1393,13 @@ const heroClients = heroNames
           <ul class="hero__clients" aria-label="Some of the clients whose books we keep">
             {heroClients.map((l) => (
               <li>
-                <img src={l.src.src} width={l.src.width} height={l.src.height} alt={l.name} />
+                <img
+                  src={l.src.src}
+                  width={l.src.width}
+                  height={l.src.height}
+                  alt={l.name}
+                  style={`height: ${l.h}px`}
+                />
               </li>
             ))}
           </ul>
