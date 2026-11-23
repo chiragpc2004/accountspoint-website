@@ -1,0 +1,276 @@
+---
+// The hero's carousel: three drawn sheets (the Xero invite, a bank reconciliation, the month-end
+// pack) that take turns at the front. Each finishes its job as it arrives: Pending turns Active,
+// the ledger counts up to agree with the statement, the pack's last line turns Ready. Example
+// figures only. It pauses on hover, on focus, off screen and with its own button; with reduced
+// motion it holds still on the finished sheets.
+const slides = [
+  {
+    label: 'An example invitation: Accounts Point added as an adviser in Xero, status active',
+    caption: 'We join your Xero or QuickBooks as an adviser.',
+  },
+  {
+    label:
+      'An example bank reconciliation for March: statement and ledger balances agree, no lines unmatched',
+    caption: 'Every bank line matched, reviewed and signed off.',
+  },
+  {
+    label:
+      'An example month-end pack for March: profit and loss, balance sheet and cash summary, all ready',
+    caption: 'Your profit and loss, balance sheet and cash after each close.',
+  },
+];
+const start = 1;
+---
+
+<div
+  class="hs"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Examples of the work"
+  data-front={start}
+>
+  <div class="hs__stage">
+    <i class="hs__dots" aria-hidden="true"></i>
+    <i class="hs__glass glass" aria-hidden="true"></i>
+
+    <div
+      class="hs__slide"
+      role="group"
+      aria-roledescription="slide"
+      aria-label={`1 of 3: ${slides[0].label}`}
+      data-i="0"
+    >
+      <div class="sheet" aria-hidden="true">
+        <div class="sheet__head">
+          <b>Your software</b>
+          <span class="chip hs__chip" data-working="Pending" data-done="Active">
+            Active
+          </span>
+        </div>
+        <p class="sheet__sub">Invitation accepted</p>
+        <div class="sheet__ln">
+          <span>User</span>
+          <b>Accounts Point</b>
+        </div>
+        <div class="sheet__ln">
+          <span>Software</span>
+          <b>Xero</b>
+        </div>
+        <div class="sheet__ln">
+          <span>Role</span>
+          <b>Adviser</b>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="hs__slide"
+      role="group"
+      aria-roledescription="slide"
+      aria-label={`2 of 3: ${slides[1].label}`}
+      data-i="1"
+    >
+      <div class="sheet" aria-hidden="true">
+        <div class="sheet__head">
+          <b>Bank reconciliation</b>
+          <span class="chip hs__chip" data-working="Reconciling" data-done="Balanced">
+            Balanced
+          </span>
+        </div>
+        <p class="sheet__sub">Business account, March</p>
+        <div class="sheet__ln">
+          <span>Statement balance</span>
+          <b>48,210.40</b>
+        </div>
+        <div class="sheet__ln">
+          <span>Ledger balance</span>
+          <b data-from="47962.15">48,210.40</b>
+        </div>
+        <div class="sheet__ln">
+          <span>Unmatched lines</span>
+          <b data-from="3">0</b>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="hs__slide"
+      role="group"
+      aria-roledescription="slide"
+      aria-label={`3 of 3: ${slides[2].label}`}
+      data-i="2"
+    >
+      <div class="sheet" aria-hidden="true">
+        <div class="sheet__head">
+          <b>Month-end pack</b>
+          <span class="chip hs__chip" data-working="Preparing" data-done="Sent">
+            Sent
+          </span>
+        </div>
+        <p class="sheet__sub">March</p>
+        <div class="sheet__ln">
+          <span>Profit and loss</span>
+          <b class="hs__ready">Ready</b>
+        </div>
+        <div class="sheet__ln">
+          <span>Balance sheet</span>
+          <b class="hs__ready">Ready</b>
+        </div>
+        <div class="sheet__ln">
+          <span>Cash summary</span>
+          <b class="hs__ready" data-working="Preparing" data-done="Ready">
+            Ready
+          </b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hs__bar">
+    <p class="hs__caption" aria-live="off">
+      {slides[start].caption}
+    </p>
+    <div class="hs__dotnav">
+      {slides.map((s, i) => (
+        <button
+          class="hs__dot"
+          type="button"
+          data-go={i}
+          data-caption={s.caption}
+          aria-label={`Show example ${i + 1} of 3`}
+          aria-current={i === start ? 'true' : 'false'}
+        >
+          <span></span>
+        </button>
+      ))}
+    </div>
+    <button class="hs__pause" type="button" aria-label="Pause the examples" aria-pressed="false">
+      <svg class="hs__icon-pause" viewBox="0 0 12 12" aria-hidden="true">
+        <rect x="2.5" y="1.5" width="2.4" height="9" rx="0.6"></rect>
+        <rect x="7.1" y="1.5" width="2.4" height="9" rx="0.6"></rect>
+      </svg>
+      <svg class="hs__icon-play" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M3 1.5v9l7.5-4.5z"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.hs');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('.hs__slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.hs__dot')];
+    const caption = root.querySelector<HTMLElement>('.hs__caption')!;
+    const pauseBtn = root.querySelector<HTMLButtonElement>('.hs__pause')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const EVERY = 4500;
+    const SETTLE = 1100;
+
+    let front = Number(root.dataset.front ?? 1);
+    let paused = still;
+    let hovering = false;
+    let focused = false;
+    let visible = true;
+    let timer = 0;
+    let settleTimer = 0;
+
+    const fmt = (v: number, dp: number) =>
+      v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+
+    // a sheet in its working state: chips and the pack's last line show their first word, the
+    // reconciliation's figures sit at their starting values
+    const working = (slide: HTMLElement, on: boolean) => {
+      slide.classList.toggle('is-working', on);
+      slide.querySelectorAll<HTMLElement>('[data-working]').forEach((el) => {
+        el.textContent = (on ? el.dataset.working : el.dataset.done) ?? el.textContent;
+      });
+      slide.querySelectorAll<HTMLElement>('[data-from]').forEach((el) => {
+        el.dataset.to ??= el.textContent!.replace(/,/g, '');
+        const dp = (el.dataset.to.split('.')[1] ?? '').length;
+        el.textContent = fmt(Number(on ? el.dataset.from : el.dataset.to), dp);
+      });
+    };
+
+    // the figures count to agree, then the chip turns
+    const settle = (slide: HTMLElement) => {
+      const t0 = performance.now();
+      const figs = [...slide.querySelectorAll<HTMLElement>('[data-from]')];
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / SETTLE);
+        const e = 1 - Math.pow(1 - k, 3);
+        figs.forEach((el) => {
+          const from = Number(el.dataset.from);
+          const to = Number(el.dataset.to);
+          const dp = (el.dataset.to!.split('.')[1] ?? '').length;
+          el.textContent = fmt(from + (to - from) * e, dp);
+        });
+        if (k < 1) requestAnimationFrame(step);
+        else working(slide, false);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const show = (i: number, animate: boolean) => {
+      front = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => {
+        const slot = (n - front + slides.length) % slides.length;
+        s.dataset.slot = String(slot);
+        s.setAttribute('aria-hidden', slot === 0 ? 'false' : 'true');
+        working(s, false);
+      });
+      dots.forEach((d, n) => d.setAttribute('aria-current', n === front ? 'true' : 'false'));
+      caption.textContent = dots[front].dataset.caption ?? '';
+      clearTimeout(settleTimer);
+      if (animate && !still) {
+        const s = slides[front];
+        working(s, true);
+        settleTimer = window.setTimeout(() => settle(s), 700);
+      }
+    };
+
+    const running = () => !paused && !hovering && !focused && visible;
+    const schedule = () => {
+      clearTimeout(timer);
+      if (running()) timer = window.setTimeout(() => (show(front + 1, true), schedule()), EVERY);
+    };
+
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        caption.setAttribute('aria-live', 'polite');
+        show(Number(d.dataset.go), true);
+        schedule();
+      }),
+    );
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.setAttribute('aria-label', paused ? 'Play the examples' : 'Pause the examples');
+      caption.setAttribute('aria-live', paused ? 'polite' : 'off');
+      schedule();
+    });
+    root.addEventListener('pointerenter', () => ((hovering = true), schedule()));
+    root.addEventListener('pointerleave', () => ((hovering = false), schedule()));
+    root.addEventListener('focusin', () => ((focused = true), schedule()));
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget as Node)) ((focused = false), schedule());
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && document.visibilityState === 'visible';
+      schedule();
+    }).observe(root);
+    document.addEventListener('visibilitychange', () => {
+      visible = document.visibilityState === 'visible';
+      schedule();
+    });
+
+    if (still) {
+      pauseBtn.setAttribute('aria-pressed', 'true');
+      pauseBtn.setAttribute('aria-label', 'Play the examples');
+    }
+    show(front, !still);
+    root.classList.add('is-ready');
+    schedule();
+  }
+</script>
