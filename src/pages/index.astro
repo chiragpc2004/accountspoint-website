@@ -152,12 +152,13 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       flex: 1 0 auto;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       margin-top: var(--s-6);
     }
     .hs__stage {
       position: relative;
-      flex: 1 1 auto;
-      min-height: 330px;
+      flex: none;
+      height: 330px;
     }
     .hs__dots {
       position: absolute;
@@ -361,7 +362,7 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
         --side: 70%;
       }
       .hs__stage {
-        min-height: 290px;
+        height: 290px;
       }
       .hs__slide[data-slot='1'],
       .hs__slide[data-slot='2'] {
@@ -409,7 +410,7 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
         margin-top: var(--s-5);
       }
       .hs__stage {
-        min-height: 272px;
+        height: 272px;
       }
       .hs__slide {
         scale: 0.86;
