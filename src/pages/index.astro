@@ -3,8 +3,8 @@
   type: service (site-kind other)
   deal: hero word, nav nav-split, close close-type, footer footer-visit, rhythm dark-band,
         buttons tonal, mark dots (unused: the client's own logo), palette cool-white-slate, type red-hat
-  moments: pinned-chapters (#how), word-highlight (#proof)
-  screens: hero 1, services 1, how 2, team 1, proof 1, questions 1, consult 1, footer 1
+  moments: word-highlight (#proof)
+  screens: hero 1, services 1, team 1, proof 1, consult 1, footer 1
 */
 import Page from '../layouts/Page.astro';
 import Nav from '../components/Nav.astro';
@@ -64,7 +64,7 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
 <Page
   title="Accounts Point: outsourced bookkeeping, payroll and tax from Bengaluru"
   description={`Outsourced bookkeeping, payroll, BAS and tax returns from Bengaluru for ${company.stats.clients} clients in ${company.stats.countries} countries, in Xero, QuickBooks, MYOB and ${software.length - 3} more.`}
-  moments={['pinned-chapters', 'word-highlight']}
+  moments={['word-highlight']}
 >
   <style slot="head" is:inline>
     /* scroll lock: each section settles flush with the top of the screen. A section taller than the
@@ -103,14 +103,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
         height: auto;
         min-height: 0;
       }
-    }
-    /* How it works: while it is pinned its screen stays one screen tall (it must not stretch to the
-       section's two); stacked, its rows sit in the middle like every other section */
-    #how.is-live > .mo-pc__grid {
-      flex: none;
-    }
-    #how:not(.is-live) > .mo-pc__grid {
-      align-content: center;
     }
     /* the hero: navy with one soft glow; the headline, lead and buttons centred over a carousel of
        drawn sheets, then the three figures and a few client logos along the foot. One screen. */
@@ -877,272 +869,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       border-radius: 50%;
       background: currentColor;
     }
-    .mo-pc__visual {
-      display: grid;
-      place-items: center;
-      background: var(--p-inv-surface);
-      border-radius: var(--r-lg);
-      min-height: 100%;
-    }
-    @media (max-width: 639px) {
-      #how .mo-pc__visual {
-        padding: 40px 0;
-        min-height: 0;
-      }
-    }
-
-    /* How it works, in the hero's language: a soft drifting glow, dots behind glass, a light that
-       follows the pointer, accent numerals and figures that settle once */
-    /* clip both ways: the pinned background layer can otherwise slide a screen past the section's
-       end, over Team (clip, not hidden, so the pinning still works) */
-    #how {
-      overflow: clip;
-    }
-    /* the background is the section's own first layer, one screen tall and pinned like the steps
-       (the pinned grid clips to the content column, so it can't live in there); the grid sits above */
-    #how:not(.is-live) > .mo-pc__grid {
-      position: relative;
-    }
-    #how > .mo-pc__grid {
-      z-index: 1;
-    }
-    .how-bg {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      margin-bottom: -100svh;
-      overflow: hidden;
-      pointer-events: none;
-      background: radial-gradient(820px 560px at 22% 30%, rgb(29 79 145 / 0.3), transparent 62%);
-    }
-    /* the dots sit on the right half only, around the sheet frame, never under the words */
-    .how-bg__dots,
-    .how-bg__lens {
-      position: absolute;
-      inset: 0 0 0 50%;
-      background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.7px);
-      background-size: 14px 14px;
-    }
-    .how-bg__dots {
-      --dot: rgb(111 151 207 / 0.34);
-      /* faded on every side; on the left it is gone before the frame's edge, so no line shows */
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 4%, #000 26%),
-        radial-gradient(ellipse 62% 64% at 50% 52%, #000 30%, transparent 85%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to right, transparent 4%, #000 26%),
-        radial-gradient(ellipse 62% 64% at 50% 52%, #000 30%, transparent 85%);
-      mask-composite: intersect;
-    }
-    .how-bg__lens {
-      --dot: rgb(230 239 255 / 0.9);
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 4%, #000 26%),
-        radial-gradient(
-          circle 160px at var(--lx, -999px) var(--ly, -999px),
-          #000,
-          rgb(0 0 0 / 0.4) 45%,
-          transparent 100%
-        );
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to right, transparent 4%, #000 26%),
-        radial-gradient(
-          circle 160px at var(--lx, -999px) var(--ly, -999px),
-          #000,
-          rgb(0 0 0 / 0.4) 45%,
-          transparent 100%
-        );
-      mask-composite: intersect;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    #how.is-pointing .how-bg__lens {
-      opacity: 1;
-    }
-    /* a soft light that follows the pointer anywhere in How it works, margins included */
-    .pointer-light {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(
-        560px circle at var(--cx, 50%) var(--cy, 50%),
-        rgb(56 108 184 / 0.22),
-        transparent 70%
-      );
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-    .is-pointing .how-bg > .pointer-light {
-      opacity: 1;
-    }
-    /* the frame as glass (pinned), or each sheet's own frame as glass (stacked) */
-    #how .frame,
-    #how:not(.is-live) .mo-pc__visual {
-      background: linear-gradient(160deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
-      border: 1px solid rgb(255 255 255 / 0.14);
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.16),
-        0 40px 80px -40px rgb(0 0 0 / 0.6);
-      -webkit-backdrop-filter: blur(10px) saturate(140%);
-      backdrop-filter: blur(10px) saturate(140%);
-    }
-    #how.is-live .mo-pc__visual {
-      background: transparent;
-    }
-    #how .frame[data-spot] {
-      --spot-edge: rgb(126 166 221 / 0.9);
-      --spot-wash: rgb(255 255 255 / 0.06);
-    }
-    #how .frame[data-spot]::after {
-      inset: 0;
-    }
-    /* the sheet sits a little forward of the glass */
-    #how .sheet {
-      box-shadow:
-        0 1px 0 rgb(0 0 0 / 0.04),
-        0 24px 48px -24px rgb(0 0 0 / 0.55);
-    }
-    /* the sheet's sub-line keeps its grey: the kit colours every step paragraph white */
-    /* the one link in the steps, to the full How we work page */
-    #how .mo-pc__step p a {
-      color: #9fc0ea;
-      text-decoration: underline;
-      text-decoration-color: rgb(159 192 234 / 0.5);
-      text-underline-offset: 3px;
-    }
-    #how .mo-pc__step p a:hover {
-      color: #fff;
-      text-decoration-color: currentColor;
-    }
-    #how .sheet .sheet__sub {
-      color: #566c80;
-      max-width: none;
-    }
-    /* step numerals in the serif, in the hero's accent; the open step's rule turns the accent too */
-    #how .mo-pc__step h3 {
-      display: flex;
-      align-items: baseline;
-    }
-    #how .step-n {
-      flex: none;
-      min-width: 2.2em;
-      font: 400 0.82em/1 var(--font-display);
-      color: #7ea6dd;
-      font-variant-numeric: tabular-nums;
-    }
-    #how.is-live .mo-pc__step.is-on {
-      border-left-color: #7ea6dd;
-    }
-    /* stacked (tablets, phones): the dots move inside each glass frame, behind its sheet */
-    #how:not(.is-live) .how-bg__dots,
-    #how:not(.is-live) .how-bg__lens {
-      display: none;
-    }
-    #how:not(.is-live) .mo-pc__visual {
-      background:
-        radial-gradient(circle, rgb(111 151 207 / 0.3) 1.1px, transparent 1.7px) 0 0 / 14px 14px,
-        linear-gradient(160deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
-    }
-
-    /* the sheets come alive when their step opens: rows slide in one by one, statuses flip, and the
-       sheet shifts a few pixels with the pointer. Stacked or with reduced motion, they show their
-       final state */
-    .swap {
-      display: inline-grid;
-    }
-    .swap > i {
-      grid-area: 1 / 1;
-      font-style: inherit;
-      justify-self: end;
-    }
-    .chip.swap {
-      display: inline-flex;
-    }
-    .chip.swap > i {
-      display: none;
-    }
-    .chip.swap > i:last-child {
-      display: inline;
-    }
-    .swap > i:first-child {
-      visibility: hidden;
-    }
-    #how.is-live .sheet__ln {
-      opacity: 0;
-      transform: translateY(8px);
-      transition:
-        opacity 0.35s ease,
-        transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    #how.is-live .mo-pc__visual.is-on .sheet__ln {
-      opacity: 1;
-      transform: none;
-    }
-    #how.is-live .mo-pc__visual.is-on .sheet__ln:nth-of-type(1) {
-      transition-delay: 0.15s;
-    }
-    #how.is-live .mo-pc__visual.is-on .sheet__ln:nth-of-type(2) {
-      transition-delay: 0.27s;
-    }
-    #how.is-live .mo-pc__visual.is-on .sheet__ln:nth-of-type(3) {
-      transition-delay: 0.39s;
-    }
-    /* a status starts on its first word and turns to its second after --d */
-    #how.is-live .swap > i {
-      visibility: visible;
-      transition:
-        opacity 0.3s ease,
-        transform 0.3s ease;
-    }
-    #how.is-live .chip.swap {
-      display: inline-grid;
-    }
-    #how.is-live .chip.swap > i {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    #how.is-live .chip.swap::before {
-      display: none;
-    }
-    #how.is-live .chip.swap > i::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-    #how.is-live .swap > i:last-child {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    #how.is-live .mo-pc__visual.is-on .swap > i:first-child {
-      opacity: 0;
-      transform: translateY(-4px);
-      transition-delay: var(--d);
-    }
-    #how.is-live .mo-pc__visual.is-on .swap > i:last-child {
-      opacity: 1;
-      transform: none;
-      transition-delay: var(--d);
-    }
-    /* the first word of a chip in the muted pending colours */
-    #how.is-live .chip.swap {
-      transition:
-        background-color 0.3s ease var(--d),
-        color 0.3s ease var(--d);
-    }
-    #how.is-live .mo-pc__visual:not(.is-on) .chip.swap {
-      background: #eef1f4;
-      color: #5b6d7e;
-      transition: none;
-    }
-    #how.is-live .mo-pc__visual.is-on .sheet {
-      transform: translate(var(--px, 0px), var(--py, 0px));
-      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
     /* the partners: initials stand in for portraits until the client sends them */
     .initials {
       display: grid;
@@ -1305,14 +1031,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       gap: clamp(var(--s-7), 6.4svh, var(--s-8));
       align-content: center;
       height: 100%;
-    }
-    @media (min-width: 1024px) {
-      #questions .faq > .faq__item {
-        padding-block: clamp(var(--s-4), 2.4svh, var(--s-5));
-      }
-      #questions .faq > .faq__item:first-child {
-        padding-top: 0;
-      }
     }
     .proof .quote {
       display: grid;
@@ -1480,164 +1198,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       </div>
     </section>
 
-    <section
-      class="section ground-inverse"
-      id="how"
-      style="--h: 2; --hm: 2"
-      data-moment="pinned-chapters"
-      aria-labelledby="how-h"
-    >
-      <!-- behind the section: the hero's soft glow, and a field of dots for the glass frame to blur -->
-      <div class="how-bg" aria-hidden="true">
-        <i class="pointer-light"></i>
-        <i class="how-bg__dots"></i>
-        <i class="how-bg__lens"></i>
-      </div>
-      <div class="wrap mo-pc__grid">
-        <div class="mo-pc__text">
-          <h2 id="how-h">How the handover works in 3 steps</h2>
-          <ol class="mo-pc__steps">
-            <li class="mo-pc__step">
-              <h3>
-                <span class="step-n" aria-hidden="true">
-                  01
-                </span>
-                Access to your Xero or QuickBooks
-              </h3>
-              <p>
-                After a free call, you invite us as a user in Xero, QuickBooks or MYOB. Nothing to
-                install.
-              </p>
-              <figure class="mo-pc__visual">
-                <div
-                  class="sheet"
-                  role="img"
-                  aria-label="An example invitation: Accounts Point added as an adviser in Xero, status active"
-                >
-                  <div class="sheet__head" aria-hidden="true">
-                    <b>Users</b>
-                    <span class="chip swap" style="--d: 0.75s">
-                      <i>Pending</i>
-                      <i>Active</i>
-                    </span>
-                  </div>
-                  <p class="sheet__sub" aria-hidden="true">
-                    Invitation accepted
-                  </p>
-                  <div class="sheet__ln" aria-hidden="true">
-                    <span>User</span>
-                    <b>Accounts Point</b>
-                  </div>
-                  <div class="sheet__ln" aria-hidden="true">
-                    <span>Software</span>
-                    <b>Xero</b>
-                  </div>
-                  <div class="sheet__ln" aria-hidden="true">
-                    <span>Role</span>
-                    <b>Adviser</b>
-                  </div>
-                </div>
-              </figure>
-            </li>
-            <li class="mo-pc__step">
-              <h3>
-                <span class="step-n" aria-hidden="true">
-                  02
-                </span>
-                Bookkeeping and bank reconciliation
-              </h3>
-              <p>
-                Every bank line is matched to its statement, and each file is reviewed and signed
-                off.
-              </p>
-              <figure class="mo-pc__visual">
-                <div
-                  class="sheet"
-                  role="img"
-                  aria-label="An example bank reconciliation for March: statement and ledger balances agree, no lines unmatched"
-                >
-                  <div class="sheet__head" aria-hidden="true">
-                    <b>Bank reconciliation</b>
-                    <span class="chip swap" style="--d: 1.45s">
-                      <i>Reconciling</i>
-                      <i>Balanced</i>
-                    </span>
-                  </div>
-                  <p class="sheet__sub" aria-hidden="true">
-                    Business account, March
-                  </p>
-                  <div class="sheet__ln" aria-hidden="true">
-                    <span>Statement balance</span>
-                    <b data-tally>48,210.40</b>
-                  </div>
-                  <div class="sheet__ln" aria-hidden="true">
-                    <span>Ledger balance</span>
-                    <b data-tally>48,210.40</b>
-                  </div>
-                  <div class="sheet__ln sheet__ln--sum" aria-hidden="true">
-                    <span>Unmatched lines</span>
-                    <b data-tally-from="14">0</b>
-                  </div>
-                </div>
-              </figure>
-            </li>
-            <li class="mo-pc__step">
-              <h3>
-                <span class="step-n" aria-hidden="true">
-                  03
-                </span>
-                Profit and loss, balance sheet and cash
-              </h3>
-              <p>
-                A profit and loss, a balance sheet and a cash summary after each close.{' '}
-                <a href="/how-we-work">See how we work</a>.
-              </p>
-              <figure class="mo-pc__visual">
-                <div
-                  class="sheet"
-                  role="img"
-                  aria-label="An example month-end pack for March: profit and loss, balance sheet and cash summary, all ready"
-                >
-                  <div class="sheet__head" aria-hidden="true">
-                    <b>Month-end pack</b>
-                    <span class="chip swap" style="--d: 1.55s">
-                      <i>Preparing</i>
-                      <i>Sent</i>
-                    </span>
-                  </div>
-                  <p class="sheet__sub" aria-hidden="true">
-                    March
-                  </p>
-                  <div class="sheet__ln" aria-hidden="true">
-                    <span>Profit and loss</span>
-                    <b class="swap" style="--d: 0.7s">
-                      <i>Preparing</i>
-                      <i>Ready</i>
-                    </b>
-                  </div>
-                  <div class="sheet__ln" aria-hidden="true">
-                    <span>Balance sheet</span>
-                    <b class="swap" style="--d: 1.0s">
-                      <i>Preparing</i>
-                      <i>Ready</i>
-                    </b>
-                  </div>
-                  <div class="sheet__ln" aria-hidden="true">
-                    <span>Cash summary</span>
-                    <b class="swap" style="--d: 1.3s">
-                      <i>Preparing</i>
-                      <i>Ready</i>
-                    </b>
-                  </div>
-                </div>
-              </figure>
-            </li>
-          </ol>
-        </div>
-        <div class="mo-pc__visuals frame" data-spot></div>
-      </div>
-    </section>
-
     <section class="section team" id="team" aria-labelledby="team-h">
       <div class="wrap">
         <div class="team__head">
@@ -1722,48 +1282,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-
-    <section class="section" id="questions" aria-labelledby="questions-h">
-      <div class="wrap grid grid--top">
-        <div class="span-5 stack-4">
-          <h2 id="questions-h">Questions before you hand over</h2>
-          <p class="muted">Anything else, ask us in the form below.</p>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item">
-            <h3>How does the work start?</h3>
-            <p>
-              Tell us about your books in the form below. We reply within one working day to set up
-              a free call.
-            </p>
-          </div>
-          <div class="faq__item">
-            <h3>Which services can we hand over?</h3>
-            <p>
-              Bookkeeping, tax returns and BAS, bank and account reconciliations, accounts payable
-              and receivable, month-end close, catch-up and clean-up, payroll and STP, and
-              management reporting. One, or all eight.
-            </p>
-          </div>
-          <div class="faq__item">
-            <h3>Which accounting software do you use?</h3>
-            <p>{software.join(', ')}.</p>
-          </div>
-          <div class="faq__item">
-            <h3>Which countries do you cover?</h3>
-            <p>{company.countries.join(', ')}.</p>
-          </div>
-          <div class="faq__item">
-            <h3>Do you prepare BAS and superannuation?</h3>
-            <p>Yes. BAS monthly or quarterly, and super through clearing houses.</p>
-          </div>
-          <div class="faq__item">
-            <h3>How fast does the team reply?</h3>
-            <p>Within one working day, by email or phone.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1905,36 +1423,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       }, 500);
     });
 
-    // the reconciliation sheet's figures settle each time its step opens: the balances count up to
-    // agree, and the unmatched lines count down to none (the status turns Balanced as they land)
-    const tallySheet = document.querySelector('#how [data-tally]')?.closest('.mo-pc__visual');
-    if (tallySheet && !still) {
-      const run = () => {
-        const t0 = performance.now();
-        tallySheet.querySelectorAll('[data-tally], [data-tally-from]').forEach((el) => {
-          const end = Number(el.textContent.replace(/,/g, ''));
-          const from = Number(el.dataset.tallyFrom ?? 0);
-          const dp = (el.textContent.split('.')[1] ?? '').length;
-          const fmt = (v) =>
-            v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
-          const step = (t) => {
-            const k = Math.min(1, Math.max(0, (t - t0) / 1100));
-            el.textContent = fmt(from + (end - from) * (1 - Math.pow(1 - k, 3)));
-            if (k < 1) requestAnimationFrame(step);
-          };
-          el.textContent = fmt(from);
-          requestAnimationFrame(step);
-        });
-      };
-      let wasOn = false;
-      const seen = new MutationObserver(() => {
-        const on = tallySheet.classList.contains('is-on');
-        if (on && !wasOn) run();
-        wasOn = on;
-      });
-      seen.observe(tallySheet, { attributes: true, attributeFilter: ['class'] });
-    }
-
     // pointer effects: only with a mouse or trackpad, and never with reduced motion
     if (matchMedia('(hover: hover) and (pointer: fine)').matches && !still) {
       // the glass strip and the boxed cards: their light sits under the pointer
@@ -1945,69 +1433,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
         el.style.setProperty('--mx', `${e.clientX - r.left}px`);
         el.style.setProperty('--my', `${e.clientY - r.top}px`);
       });
-
-      // the navy sections: a soft light follows the pointer anywhere in them, margins included,
-      // easing behind it rather than snapping
-      const lit = (section, layer, extra) => {
-        let tx = 0,
-          ty = 0,
-          cx = 0,
-          cy = 0,
-          raf = 0,
-          on = false;
-        const glide = () => {
-          cx += (tx - cx) * 0.14;
-          cy += (ty - cy) * 0.14;
-          layer.style.setProperty('--cx', `${cx.toFixed(1)}px`);
-          layer.style.setProperty('--cy', `${cy.toFixed(1)}px`);
-          raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5 ? requestAnimationFrame(glide) : 0;
-        };
-        section.addEventListener('pointermove', (e) => {
-          const r = layer.getBoundingClientRect();
-          tx = e.clientX - r.left;
-          ty = e.clientY - r.top;
-          if (!on) {
-            cx = tx;
-            cy = ty;
-            on = true;
-          }
-          section.classList.add('is-pointing');
-          extra?.(e);
-          if (!raf) raf = requestAnimationFrame(glide);
-        });
-        section.addEventListener('pointerleave', () => {
-          section.classList.remove('is-pointing');
-          on = false;
-          extra?.(null);
-        });
-      };
-      const at = (el, e, x, y) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty(x, `${e.clientX - r.left}px`);
-        el.style.setProperty(y, `${e.clientY - r.top}px`);
-      };
-
-      // How it works: the light, the dots brightening near the frame, and the open sheet shifting a
-      // few pixels against the pointer for depth
-      const how = document.getElementById('how');
-      const howBg = how?.querySelector('.how-bg');
-      const howLens = how?.querySelector('.how-bg__lens');
-      const frame = how?.querySelector('.frame');
-      if (how && howBg && howLens && frame) {
-        lit(how, howBg.querySelector('.pointer-light'), (e) => {
-          if (!e) {
-            frame.style.setProperty('--px', '0px');
-            frame.style.setProperty('--py', '0px');
-            return;
-          }
-          at(howLens, e, '--lx', '--ly');
-          const f = frame.getBoundingClientRect();
-          const dx = (e.clientX - (f.left + f.width / 2)) / f.width;
-          const dy = (e.clientY - (f.top + f.height / 2)) / f.height;
-          frame.style.setProperty('--px', `${(Math.max(-1, Math.min(1, dx)) * -10).toFixed(1)}px`);
-          frame.style.setProperty('--py', `${(Math.max(-1, Math.min(1, dy)) * -8).toFixed(1)}px`);
-        });
-      }
 
       // the footer name: letters near the pointer thicken, in a wave that fades with distance
       const word = document.querySelector('.close__word');
