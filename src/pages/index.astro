@@ -23,6 +23,17 @@ const iconFiles = import.meta.glob('../assets/icons/*.svg', {
 const icon = (name: string) => iconFiles[`../assets/icons/${name}.svg`] ?? '';
 const [coreService, ...otherServices] = services;
 
+// Software logos come in every shape, from a wordmark to a round badge to an icon over a name.
+// One height cap made the stacked ones tiny, so each is sized to about the same area instead,
+// within the chip (at most 100 wide and 40 tall; a round badge at most 32, as it reads heavier).
+const chipSize = ({ width, height }: { width: number; height: number }) => {
+  const ratio = width / height;
+  let h = Math.min(ratio < 1.3 ? 32 : 40, Math.sqrt(2600 / ratio));
+  let w = h * ratio;
+  if (w > 100) [w, h] = [100, 100 / ratio];
+  return `width:${w.toFixed(1)}px;height:${h.toFixed(1)}px`;
+};
+
 // Every package a service page names must be in the one software list (payroll providers aside).
 const missing = services
   .flatMap((s) => s.software as readonly string[])
@@ -716,10 +727,7 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       border: 1px solid #e1e7ee;
     }
     .tool-chip img {
-      max-height: 28px;
-      max-width: 90px;
-      width: auto;
-      height: auto;
+      object-fit: contain;
     }
     @media (prefers-reduced-motion: reduce) {
       .tools-marquee__track {
@@ -809,6 +817,10 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       .tool-chip {
         width: 112px;
         height: 48px;
+      }
+      .tool-chip img {
+        max-width: 88px;
+        max-height: 30px;
       }
     }
     /* the drawn pages of the handover: plain white sheets on the dark band */
@@ -1451,6 +1463,7 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
                     src={l.src.src}
                     width={l.src.width}
                     height={l.src.height}
+                    style={chipSize(l.src)}
                     alt={l.name}
                     loading="lazy"
                   />
@@ -1462,6 +1475,7 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
                     src={l.src.src}
                     width={l.src.width}
                     height={l.src.height}
+                    style={chipSize(l.src)}
                     alt=""
                     loading="lazy"
                   />
