@@ -22,6 +22,8 @@ const iconFiles = import.meta.glob('../assets/icons/*.svg', {
 }) as Record<string, string>;
 const icon = (name: string) => iconFiles[`../assets/icons/${name}.svg`] ?? '';
 const [coreService, ...otherServices] = services;
+// Keep hyphenated words whole ("clean-up" never breaks after its hyphen), as on the service pages.
+const nw = (t: string) => t.replace(/(\S+-\S+)/g, '<span class="nw">$1</span>');
 
 // Software logos come in every shape, from a wordmark to a round badge to an icon over a name.
 // One height cap made the stacked ones tiny, so each is sized to about the same area instead,
@@ -594,6 +596,9 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       padding-top: var(--s-5);
       font: 500 18px/1.3 var(--font-text);
     }
+    .svc-card__name .nw {
+      white-space: nowrap;
+    }
     .svc-card__line {
       margin-top: var(--s-1);
       font-size: 14.5px;
@@ -629,25 +634,20 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       color: var(--action);
       transform: translate(2px, -2px);
     }
+    /* the core card keeps the other cards' padding, icon size and spacing, so its icon and text
+       line up with theirs across the row; navy, the label and the serif name set it apart */
     .svc-card--core {
-      padding: var(--s-6);
-      border: 0;
+      border-color: transparent;
       color: #fff;
       background:
         radial-gradient(400px 260px at 100% 0, rgb(29 79 145 / 0.55), transparent 70%), #0b1d36;
     }
     .svc-card--core .svc-card__icon {
-      width: 52px;
-      height: 52px;
       background: rgb(255 255 255 / 0.1);
       color: #7ea6dd;
     }
-    .svc-card--core .svc-card__icon svg {
-      width: 26px;
-      height: 26px;
-    }
     .svc-card__label {
-      margin-top: auto;
+      margin-top: var(--s-5);
       font: 500 12px/1 var(--font-text);
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -668,7 +668,9 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       color: rgb(255 255 255 / 0.45);
     }
     .svc-card--core:hover,
-    .svc-card--core:focus-visible {
+    .svc-card--core:focus-visible,
+    .svc-card--core.svc-card[data-spot]:hover:not(:focus-visible) {
+      border-color: transparent;
       box-shadow: 0 22px 44px -22px rgb(11 29 54 / 0.6);
     }
     .svc-card--core:hover .svc-card__icon,
@@ -750,9 +752,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       .svc__head p {
         grid-column: 3 / span 2;
       }
-      .svc-card--core {
-        padding: var(--s-5);
-      }
       .svc-card--core .svc-card__name {
         font-size: min(26px, 2.15vw);
       }
@@ -770,9 +769,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       }
       .svc-card {
         min-height: 0;
-      }
-      .svc-card--core .svc-card__label {
-        margin-top: var(--s-6);
       }
       .tools-marquee {
         flex-direction: column;
@@ -807,9 +803,6 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
       .svc__cards > li {
         flex: 0 0 78%;
         scroll-snap-align: start;
-      }
-      .svc-card--core {
-        padding: var(--s-5);
       }
       .svc-card--core .svc-card__name {
         font-size: 30px;
@@ -1444,7 +1437,7 @@ const heroClients = heroLogos.flatMap(([name, h]) => {
                 <li>
                   <a data-spot class="svc-card" href={serviceUrl(s)}>
                     <span class="svc-card__icon" set:html={icon(s.icon)} />
-                    <span class="svc-card__name">{s.name}</span>
+                    <span class="svc-card__name" set:html={nw(s.name)} />
                     <span class="svc-card__line">{s.tagline}</span>
                     <span class="svc-card__go" set:html={icon('arrow-up-right')} />
                   </a>
