@@ -11,7 +11,7 @@ pnpm build      # production build into .vercel/output
 pnpm check      # type and content checks
 ```
 
-Requires Node 22+ and pnpm.
+Requires Node 22 and pnpm.
 
 ## Where things live
 
